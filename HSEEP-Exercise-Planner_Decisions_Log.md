@@ -83,6 +83,13 @@ the chosen exercise type** (a seminar shows far fewer steps/documents than an FS
 types serves the mission while progressive delivery + complexity-scaling keeps simple exercises simple
 (serves F10).
 
+### F13 — Exercise type is changeable at any time, without starting over
+The user can change the exercise type after starting; the app keeps all compatible data and only
+adds/hides the type-specific parts. Never force a restart because of an initial wrong choice. **Why:**
+Jim explicitly does not want to redo everything over an error; it also lowers the stakes of the very
+first decision (supports F10). Implication for the data model: type is a mutable attribute, and
+type-specific data (e.g., MSEL/injects) is stored so it survives switching away and back where possible.
+
 ---
 
 ## Build decisions

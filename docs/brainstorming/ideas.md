@@ -43,6 +43,21 @@ Decisions Log and mark it here as **Decided → F#/D#**.
 7. **Generate documents** — pick which, export to Word/PDF.
 8. **(After the exercise)** enter findings → AAR/IP + corrective-action tracker.
 
+## Screen 1 design — choose exercise type (mockup: `mockups/screen1-new-exercise.html`)
+Two doors: **"Not sure? Let's figure it out"** helper + **pick directly** ladder. Type is changeable
+anytime without losing work (→ F13). Reworked helper into a plain 2-question tree with concrete examples
+and "not sure?" nudges (Jim: earlier wording was still confusing for a newcomer):
+- **Q1: What do you mainly want to do?** "Talk it through" (discuss plans/what-ifs, nobody leaves their
+  chair) vs "Practice actually doing it" (people/equipment actually used).
+- **Q2 (talk-through):** just explain a plan → Seminar · build/update something together → Workshop ·
+  walk through a pretend emergency & discuss → Tabletop (most common).
+- **Q2 (practice):** one specific task → Drill · decision-makers coordinate from EOC, no field deploy →
+  Functional · everyone deploys for real → Full-Scale.
+- Each result shows a plain "what this is" + "what you'll produce" + a "What's a __?" link. Coaching:
+  "pick the simplest type that meets your goal — you can run a bigger one next time" (teaches the
+  progressive approach invisibly).
+- OPEN: is the Q-tree wording now clear enough for a true novice? (Jim reviewing the mockup.)
+
 ## Open questions (need a call before/while building)
 - **Product name.** "HSEEP Exercise Planner" is a working title; FEMA's own tool is "Exercise Builder"
   (avoid clashing). Ideas: _(add candidates here)_.

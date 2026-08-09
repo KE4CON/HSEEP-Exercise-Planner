@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Screen 1: Start a new exercise</title>
+<style>
+  :root{
+    --navy:#0f2d52; --blue:#2d6ab4; --blue-lt:#eaf1fa; --line:#d7e0ec;
+    --ink:#1a2330; --muted:#5a6b82; --bg:#f4f7fb; --card:#ffffff;
+    --green:#1a7a3a; --green-bg:#e6f4ea; --amber:#c8760a; --amber-bg:#fdf3df;
+    --shadow:0 1px 3px rgba(16,42,82,.08),0 4px 14px rgba(16,42,82,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .win{max-width:1060px;margin:22px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .titlebar{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  .titlebar .dot{width:10px;height:10px;border-radius:50%;background:#ffffff55}
+  .titlebar h1{font-size:14px;margin:0;font-weight:600;letter-spacing:.02em}
+  .titlebar .sub{margin-left:auto;font-size:12px;color:#ffffffaa}
+  .body{display:grid;grid-template-columns:210px 1fr;min-height:560px}
+  /* steps rail */
+  .rail{background:#f7f9fc;border-right:1px solid var(--line);padding:16px 12px}
+  .rail .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 6px 8px}
+  .step{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+  .step .n{width:22px;height:22px;border-radius:50%;background:#e3e9f2;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .step.active{background:var(--blue-lt);color:var(--navy);font-weight:700}
+  .step.active .n{background:var(--blue);color:#fff}
+  .step.dim{opacity:.65}
+  .rail .note{font-size:11px;color:var(--muted);margin:14px 8px 0;line-height:1.4}
+  /* main */
+  .main{padding:24px 28px}
+  .crumb{font-size:12px;color:var(--muted);letter-spacing:.03em}
+  .h{font-size:24px;font-weight:800;color:var(--navy);margin:4px 0 6px}
+  .lede{color:var(--muted);margin:0 0 10px}
+  .reassure{display:inline-flex;align-items:center;gap:7px;background:var(--green-bg);color:var(--green);
+    border:1px solid #bfe3ca;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;margin-bottom:18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+  .panel h2{font-size:15px;margin:0 0 3px;color:var(--navy)}
+  .panel .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  /* helper */
+  .q{font-weight:700;font-size:14px;margin:12px 0 8px}
+  .choice{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+    border-radius:9px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+  .choice.sel{border-color:var(--blue);background:var(--blue-lt)}
+  .choice .t{font-weight:700;font-size:13.5px}
+  .choice .eg{font-size:12px;color:var(--muted);margin-top:3px}
+  .nudge{font-size:12px;color:var(--muted);font-style:italic;margin:-2px 0 10px}
+  .arrow{color:var(--blue);font-weight:700;font-size:12px;margin:6px 0 2px}
+  .result{margin-top:12px;background:var(--amber-bg);border:1px solid #f0d59a;border-radius:9px;padding:12px 13px}
+  .result .t{font-weight:800;color:#8a5206}
+  .result .row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .btn{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .whatis{color:var(--blue);font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none}
+  /* ladder */
+  .group{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:4px 0 8px}
+  .group.ops{margin-top:14px}
+  .type{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;margin-bottom:8px;cursor:pointer}
+  .type:hover{border-color:var(--blue)}
+  .type.sel{border-color:var(--blue);background:var(--blue-lt)}
+  .type .ic{font-size:18px;line-height:1;margin-top:1px}
+  .type .nm{font-weight:700;font-size:13.5px}
+  .type .ds{font-size:12px;color:var(--muted);margin-top:2px}
+  .chips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:10.5px;background:#eef2f7;color:var(--muted);border-radius:999px;padding:2px 8px;font-weight:600}
+  .chip.out{background:#eaf1fa;color:var(--blue)}
+  .tip{margin-top:16px;background:#fbfcfe;border:1px dashed var(--line);border-radius:9px;padding:10px 13px;
+    font-size:12.5px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .foot .prog{font-size:12px;color:var(--muted)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .mocknote{max-width:1060px;margin:0 auto 26px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dot"></span><h1>HSEEP Exercise Planner</h1>
+    <span class="sub">New exercise · not saved yet</span>
+  </div>
+  <div class="body">
+    <!-- steps rail -->
+    <aside class="rail">
+      <p class="lbl">Steps</p>
+      <div class="step active"><span class="n">1</span> Type</div>
+      <div class="step dim"><span class="n">2</span> Basics</div>
+      <div class="step dim"><span class="n">3</span> Goals</div>
+      <div class="step dim"><span class="n">4</span> Who's involved</div>
+      <div class="step dim"><span class="n">5</span> Scenario</div>
+      <div class="step dim"><span class="n">6</span> Evaluation</div>
+      <div class="step dim"><span class="n">7</span> Generate</div>
+      <p class="note">The steps you'll see adjust to the exercise type you pick.</p>
+    </aside>
+
+    <!-- main -->
+    <main class="main">
+      <div class="crumb">Step 1 of 7</div>
+      <div class="h">What kind of exercise is this?</div>
+      <p class="lede">Not sure? That's normal — let's figure it out together, or pick one directly.</p>
+      <span class="reassure">✓ You can change this anytime — nothing is locked in, and you won't lose your work.</span>
+
+      <div class="cols">
+        <!-- Door A: helper -->
+        <section class="panel">
+          <h2>Not sure? Let's figure it out</h2>
+          <p class="hint">Answer one or two plain questions and we'll suggest the right type.</p>
+
+          <div class="q">1. What do you mainly want to do?</div>
+          <button class="choice sel">
+            <div class="t">Talk it through</div>
+            <div class="eg">Sit around a table and discuss our plans and "what if" situations. Nobody gets up to do anything.</div>
+          </button>
+          <button class="choice">
+            <div class="t">Practice actually doing it</div>
+            <div class="eg">People and/or equipment actually get used — hands-on practice, not just discussion.</div>
+          </button>
+          <div class="nudge">Tip: if no one will leave their chair to "do" something, choose "Talk it through."</div>
+
+          <div class="arrow">↓ Because you chose "Talk it through":</div>
+          <div class="q">2. How do you want the talking to go?</div>
+          <button class="choice">
+            <div class="t">Just explain a plan to people</div>
+            <div class="eg">e.g., brief everyone on a new communications plan. → Seminar</div>
+          </button>
+          <button class="choice">
+            <div class="t">Work together to build/update something</div>
+            <div class="eg">e.g., draft a new checklist as a group. → Workshop</div>
+          </button>
+          <button class="choice sel">
+            <div class="t">Walk through a pretend emergency and discuss how we'd respond</div>
+            <div class="eg">e.g., "a tornado hits the county — what do we do?" → Tabletop (most common)</div>
+          </button>
+
+          <div class="result">
+            <div class="t">💡 Sounds like a <u>Tabletop Exercise (TTX)</u></div>
+            <div class="eg" style="color:#8a5206">A relaxed, no-pressure discussion of a scenario. Great first exercise for a group.</div>
+            <div class="row">
+              <button class="btn primary">Use Tabletop</button>
+              <a class="whatis">What's a Tabletop? ▸</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Door B: direct picker -->
+        <section class="panel">
+          <h2>…or pick directly</h2>
+          <p class="hint">Simplest at the top. Pick the simplest one that meets your goal.</p>
+
+          <div class="group">Discussion-based — talk it through</div>
+          <div class="type"><span class="ic">🗣️</span><div>
+            <div class="nm">Seminar</div><div class="ds">Introduce a new plan or idea.</div>
+            <div class="chips"><span class="chip">½ day</span><span class="chip out">1 handout</span></div></div></div>
+          <div class="type"><span class="ic">🧩</span><div>
+            <div class="nm">Workshop</div><div class="ds">Work together to build something (like an SOP).</div>
+            <div class="chips"><span class="chip">~1 day</span><span class="chip out">a work product</span></div></div></div>
+          <div class="type sel"><span class="ic">🗒️</span><div>
+            <div class="nm">Tabletop (TTX)</div><div class="ds">Talk through a "what if" scenario, no pressure.</div>
+            <div class="chips"><span class="chip">~1 day</span><span class="chip out">SitMan + notes</span></div></div></div>
+          <div class="type"><span class="ic">♟️</span><div>
+            <div class="nm">Game</div><div class="ds">Teams make decisions against a scenario.</div>
+            <div class="chips"><span class="chip">1–2 days</span></div></div></div>
+
+          <div class="group ops">Operations-based — actually do it</div>
+          <div class="type"><span class="ic">🔧</span><div>
+            <div class="nm">Drill</div><div class="ds">Practice one specific task or skill.</div>
+            <div class="chips"><span class="chip">hours</span><span class="chip out">ExPlan</span></div></div></div>
+          <div class="type"><span class="ic">🎛️</span><div>
+            <div class="nm">Functional</div><div class="ds">Decision-makers coordinate from the EOC (no field deployment).</div>
+            <div class="chips"><span class="chip">days</span><span class="chip out">ExPlan · MSEL · EEGs</span></div></div></div>
+          <div class="type"><span class="ic">🚒</span><div>
+            <div class="nm">Full-Scale</div><div class="ds">Everyone — real people and equipment deploy.</div>
+            <div class="chips"><span class="chip">big effort</span><span class="chip out">full document set</span></div></div></div>
+        </section>
+      </div>
+
+      <div class="tip">💬 <b>New to this?</b> Pick the simplest type that meets your goal — you can always run a bigger, more realistic one next time. That "start small, build up" idea is exactly how FEMA recommends doing it.</div>
+
+      <div class="foot">
+        <button class="btn ghost">◂ Back</button>
+        <span class="prog">Type chosen: <b>Tabletop (TTX)</b></span>
+        <button class="btn primary">Next: The basics ▸</button>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="mocknote">Mockup — Screen 1 of the guided exercise builder. Static concept for discussion; wording and layout not final.</p>
+</body>
+</html>
