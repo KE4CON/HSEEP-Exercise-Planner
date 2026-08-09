@@ -52,6 +52,17 @@ Same data + same documents; route only changes guidance/verbosity; **switchable 
 over**. Acronyms (SitMan/MSEL/EEG) removed from Guided Screen 1 in favor of plain terms ("discussion
 guide," "event timeline," "evaluation sheets"); real names introduced later once understood.
 
+Also on Screen 0: **remember the choice** (skip screen on repeat launch; changeable in Settings) → F15 —
+**no login/account, local per-machine preference** (F7). Third path: **"Start from an example or a past
+exercise"** (clone/template; ships with ready-made examples) → F16.
+
+## Step 2 design — "The basics" (mockup: `mockups/screen2-the-basics.html`)
+Guided path collects: exercise name (needed), date (optional), location (optional), who's running it
+(needed; **prefilled from saved settings**), lead planner/POC (optional), and handling level (FOUO vs no
+restriction, plain-language, defaults to FOUO). Each field has inline what/why/example help. Big reinforce
+of the core value: **"You only type this once — it fills the cover/header of every document."** Express
+shows the same fields as one compact form. Auto-save shown in the title bar.
+
 ## Screen 1 design — choose exercise type (mockup: `mockups/screen1-new-exercise.html`)
 Two doors: **"Not sure? Let's figure it out"** helper + **pick directly** ladder. Type is changeable
 anytime without losing work (→ F13). Reworked helper into a plain 2-question tree with concrete examples

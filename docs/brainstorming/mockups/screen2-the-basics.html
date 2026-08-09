@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Step 2: The basics (Guided)</title>
+<style>
+  :root{
+    --navy:#0f2d52; --blue:#2d6ab4; --blue-lt:#eaf1fa; --line:#d7e0ec;
+    --ink:#1a2330; --muted:#5a6b82; --bg:#f4f7fb; --card:#ffffff;
+    --green:#1a7a3a; --green-bg:#e6f4ea; --amber:#c8760a; --amber-bg:#fdf3df;
+    --shadow:0 1px 3px rgba(16,42,82,.08),0 4px 14px rgba(16,42,82,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .win{max-width:1000px;margin:22px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .titlebar{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  .titlebar .dot{width:10px;height:10px;border-radius:50%;background:#ffffff55}
+  .titlebar h1{font-size:14px;margin:0;font-weight:600;letter-spacing:.02em}
+  .titlebar .sub{margin-left:auto;font-size:12px;color:#ffffffaa}
+  .body{display:grid;grid-template-columns:210px 1fr;min-height:560px}
+  .rail{background:#f7f9fc;border-right:1px solid var(--line);padding:16px 12px}
+  .rail .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 6px 8px}
+  .step{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+  .step .n{width:22px;height:22px;border-radius:50%;background:#e3e9f2;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .step.active{background:var(--blue-lt);color:var(--navy);font-weight:700}
+  .step.active .n{background:var(--blue);color:#fff}
+  .step.done .n{background:var(--green);color:#fff}
+  .step.dim{opacity:.6}
+  .rail .note{font-size:11px;color:var(--muted);margin:14px 8px 0;line-height:1.4}
+  .main{padding:22px 28px}
+  .crumb{font-size:12px;color:var(--muted)}
+  .h{font-size:23px;font-weight:800;color:var(--navy);margin:3px 0 4px}
+  .lede{color:var(--muted);margin:0 0 12px}
+  .enteronce{display:flex;gap:9px;align-items:flex-start;background:var(--blue-lt);border:1px solid #cfe0f4;
+    border-radius:10px;padding:11px 13px;font-size:13px;color:#234; margin-bottom:18px}
+  .enteronce b{color:var(--navy)}
+  /* fields */
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:2px}
+  .field .req{color:var(--amber);font-size:12px;font-weight:700}
+  .field .opt{color:var(--muted);font-weight:500;font-size:12px}
+  .help{font-size:12.5px;color:var(--muted);margin:0 0 7px}
+  .help .eg{color:#3a4a60;font-style:italic}
+  input[type=text],input[type=date],input[type=email]{width:100%;border:1.5px solid var(--line);
+    border-radius:8px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .prefill{font-size:11.5px;color:var(--green);font-weight:600}
+  .addlink{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer;display:inline-block;margin-top:5px}
+  /* handling choice */
+  .choice{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;
+    padding:10px 12px;margin-bottom:8px;cursor:pointer}
+  .choice.sel{border-color:var(--blue);background:var(--blue-lt)}
+  .choice input{margin-top:3px}
+  .choice .t{font-weight:700;font-size:13.5px}
+  .choice .d{font-size:12px;color:var(--muted);margin-top:2px}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .foot .prog{font-size:12px;color:var(--muted)}
+  .btn{border:none;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .savenote{font-size:11.5px;color:var(--muted)}
+  .mocknote{max-width:1000px;margin:0 auto 26px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dot"></span><h1>HSEEP Exercise Planner</h1>
+    <span class="sub">Guided · Tabletop · auto-saved ✓</span>
+  </div>
+  <div class="body">
+    <aside class="rail">
+      <p class="lbl">Steps</p>
+      <div class="step done"><span class="n">✓</span> Type</div>
+      <div class="step active"><span class="n">2</span> Basics</div>
+      <div class="step dim"><span class="n">3</span> Goals</div>
+      <div class="step dim"><span class="n">4</span> Who's involved</div>
+      <div class="step dim"><span class="n">5</span> Scenario</div>
+      <div class="step dim"><span class="n">6</span> Evaluation</div>
+      <div class="step dim"><span class="n">7</span> Generate</div>
+      <p class="note">Guided path — we explain each box. On Express, these are one compact form.</p>
+    </aside>
+
+    <main class="main">
+      <div class="crumb">Step 2 of 7 · Tabletop exercise</div>
+      <div class="h">The basics</div>
+      <p class="lede">A few simple facts about your exercise. Don't overthink it — you can change any of these later.</p>
+
+      <div class="enteronce">🔒 <div><b>You only type this once.</b> The name, date, place, and host you enter here fill in
+        automatically on the cover and header of every document the app creates for you.</div></div>
+
+      <!-- name -->
+      <div class="field">
+        <label>Exercise name <span class="req">• needed</span></label>
+        <p class="help">A short, clear name people will recognize. <span class="eg">Example: "McHenry County Winter Storm Tabletop — 2026."</span></p>
+        <input type="text" value="McHenry County Winter Storm Tabletop — 2026">
+      </div>
+
+      <!-- date + location -->
+      <div class="row2">
+        <div class="field">
+          <label>Date <span class="opt">— optional</span></label>
+          <p class="help">When will you hold it? <span class="eg">Not set yet? Leave it blank.</span></p>
+          <input type="date" value="2026-11-14">
+          <span class="addlink">+ add an end date (multi-day)</span>
+        </div>
+        <div class="field">
+          <label>Location <span class="opt">— optional</span></label>
+          <p class="help">Where it will be held. <span class="eg">e.g., "McHenry County EOC, Woodstock."</span></p>
+          <input type="text" value="McHenry County EOC, Woodstock IL">
+        </div>
+      </div>
+
+      <!-- host -->
+      <div class="field">
+        <label>Who's running it? <span class="req">• needed</span></label>
+        <p class="help">The group hosting the exercise. <span class="prefill">✓ Filled in from your saved settings — edit if it's different this time.</span></p>
+        <input type="text" value="McHenry County ESV (RACES/ARES)">
+      </div>
+
+      <!-- POC -->
+      <div class="field">
+        <label>Lead planner / point of contact <span class="opt">— optional</span></label>
+        <p class="help">Who people should contact with questions. Appears on the documents' contact line.</p>
+        <div class="row2">
+          <input type="text" value="Jim, KE4CON">
+          <input type="email" value="planner@example.org">
+        </div>
+      </div>
+
+      <!-- handling -->
+      <div class="field">
+        <label>Who can see the exercise documents?</label>
+        <p class="help">This stamps a handling label on every document so people know how to treat it. If unsure, pick "For Official Use Only" — it's the safe default for most emergency exercises.</p>
+        <label class="choice sel"><input type="radio" name="h" checked><div>
+          <div class="t">For Official Use Only (FOUO)</div>
+          <div class="d">Share only with the people involved. Recommended for most exercises.</div></div></label>
+        <label class="choice"><input type="radio" name="h"><div>
+          <div class="t">No restriction</div>
+          <div class="d">Fine to share publicly (e.g., a general awareness seminar).</div></div></label>
+      </div>
+
+      <div class="foot">
+        <button class="btn ghost">◂ Back</button>
+        <span class="prog">Step 2 of 7 &nbsp;·&nbsp; <span class="savenote">auto-saved</span></span>
+        <button class="btn primary">Next: Your goals ▸</button>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="mocknote">Mockup — Step 2 "The basics," Guided path. Express shows the same fields as one compact form with brief labels. Static concept; wording not final.</p>
+</body>
+</html>

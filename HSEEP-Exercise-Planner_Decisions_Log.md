@@ -106,6 +106,23 @@ seeing intimidating jargon while letting experts move fast. Related: on the Guid
 acronyms (SitMan, MSEL, EEG, etc.) only after the concept is understood — first screens use plain terms
 ("discussion guide," "event timeline," "evaluation sheets").
 
+### F15 — Remember the route choice; ask newcomers once
+The app remembers the chosen route and, on repeat launches, skips the route screen and uses the remembered
+route. A newcomer is asked once; an experienced user who picked Express (and/or ticked "remember my
+choice") never sees the screen again. The choice is always changeable in Settings, and a "start a new
+exercise" action can still offer to switch. **No login or account is involved** — the preference is saved
+in the local settings file on that computer (consistent with F7, offline-first). It is therefore
+per-machine. **Why:** don't make repeat users re-answer a first-run question every time (F10), while still
+guiding first-timers — and never introduce an account just to remember a preference.
+
+### F16 — Third start path: "Start from an example or a past exercise" (clone/template)
+Besides Guided and Express, offer starting from **a ready-made example or a copy of a past exercise** —
+the fastest way to beat the blank page (copy one and change what's different). This is a *content*
+starting point and is independent of the guidance route (it pre-fills the exercise, then you continue in
+your Guided/Express preference). Ship a small library of ready-made examples so it's useful on a brand-new
+install before the user has any past exercises. **Why:** blank-page paralysis was one of the three named
+pains (F10); starting from a known-good example removes it entirely and teaches by example.
+
 ---
 
 ## Build decisions
