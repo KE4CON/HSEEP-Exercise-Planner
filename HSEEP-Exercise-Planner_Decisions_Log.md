@@ -57,6 +57,32 @@ simulation are explicitly out of scope. **Why:** incumbents (Avalanche TTX, Simu
 ResponseReady) already serve conduct well; our differentiator is affordable "author once, generate all,"
 not out-featuring them on simulation.
 
+### F9 — Primary user: small volunteer/agency planner
+v1 is built for Jim's ESV RACES/ARES group and served agency (McHenry County EMA), designed to
+generalize to other small orgs (jurisdictions, hospitals, schools, volunteer groups). **Why:** that's the
+underserved middle market and Jim's real need; it keeps scope grounded in a concrete first user.
+
+### F10 — North star: simplicity / never-overwhelmed (beats feature count)
+The overriding design goal is that the tool never makes the user feel lost or overwhelmed. When
+simplicity conflicts with adding a feature, **simplicity wins**. **Why:** Jim's own HSEEP form-filling
+experience became overwhelming; removing that feeling is the product's reason to exist. The three pains —
+repetition, not knowing what each field wants, and blank-page paralysis — were all felt, and each maps to
+a pillar (enter-once / teach-as-you-go / guided-flow-with-examples).
+
+### F11 — Teaches HSEEP as you go; no prior training required (core differentiator)
+The app must be usable by people who have taken no HSEEP classes and are brand new to exercise planning;
+it teaches the process inline so a novice can produce a doctrine-correct exercise without a class. **Why:**
+FEMA's Exercise Builder and enterprise tools assume you already know HSEEP; teaching-as-you-go is a real
+differentiator and directly serves F10. Implies inline plain-language definitions, "why it matters,"
+worked examples, a glossary, and doctrine guardrails (guide, don't gatekeep).
+
+### F12 — All exercise types, built progressively
+Support all seven exercise types (seminar → workshop → TTX → game → drill → FE → FSE), but build
+progressively: prove one document/type end-to-end first, then expand. The tool's complexity **scales to
+the chosen exercise type** (a seminar shows far fewer steps/documents than an FSE). **Why:** covering all
+types serves the mission while progressive delivery + complexity-scaling keeps simple exercises simple
+(serves F10).
+
 ---
 
 ## Build decisions

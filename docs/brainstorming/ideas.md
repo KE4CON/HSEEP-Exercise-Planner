@@ -3,6 +3,46 @@
 Informal back-and-forth. Newest at the top of each section. When something is settled, move it to the
 Decisions Log and mark it here as **Decided → F#/D#**.
 
+## Context & direction (from 2026-08-08 brainstorm with Jim)
+- **First/primary user:** Jim's ESV RACES/ARES group + served agency **McHenry County EMA**. Built to be
+  usable by other small orgs too, but that first real user anchors v1.
+- **North star (THE goal): simplicity — never feel lost or overwhelmed.** Jim's own experience filling out
+  HSEEP forms became overwhelming; eliminating that feeling is the product's reason to exist. Rank
+  simplicity/guidance ABOVE feature count when they conflict.
+- **All exercise types** in scope (seminar → workshop → TTX → game → drill → FE → FSE), built
+  **progressively** (spike one document/type, then expand). Jim has HSEEP in-person + IS training and some
+  exercise-development experience — so he's a domain-informed user; lean on doctrine but he has opinions.
+- **Usable by complete newcomers — no prior training required (CORE).** Must work for people who have NOT
+  taken the HSEEP in-person or IS classes and are brand new to exercise planning. The app **teaches the
+  process as you go** so a novice can produce a doctrine-correct exercise without a class. This is a key
+  differentiator (FEMA's Exercise Builder and enterprise tools assume you already know HSEEP).
+  Implications:
+  - Every HSEEP term defined in **plain language, inline** (what's a core capability? SMART? MSEL? EEG?
+    discussion- vs operations-based?) — tooltip/expandable "what is this?" + a glossary.
+  - Each step explains **what it is, why it matters, and shows a filled-in example**; solve the blank-page
+    "where do I even start" problem with examples/starter content.
+  - Gentle **guardrails that enforce doctrine** so a novice can't easily produce something wrong (SMART
+    helper, objective→capability required, coverage warnings) — teach by guiding, not by gatekeeping.
+  - Consider a "first time? extra hand-holding" mode that experienced users (like Jim) can breeze through.
+  - Ties to Jim's standing rules: inline field guidance (hams won't read a manual) + plain-language docs.
+- **Design implications:**
+  - **Guided, step-by-step builder (wizard)** with Back/Next, a progress indicator, and save/resume —
+    not one giant intimidating form. (Matches Jim's proven preference in his other apps.)
+  - **Progressive disclosure / complexity scales to the exercise:** pick the type first, then only show
+    the steps and documents that type needs (a seminar asks far less than an FSE). Keep simple simple.
+  - **Plain-language inline help + examples on every field**, and "you can change this later" reassurance.
+  - Sensible defaults; nothing required that can be skipped.
+
+## Proposed guided flow (DRAFT — react/edit)
+1. **What kind of exercise?** (type) → determines which later steps + documents appear.
+2. **The basics** — name, dates, location, sponsor, handling/FOUO level.
+3. **What are you trying to accomplish?** — objectives (SMART helper) → pick core capabilities.
+4. **Who's involved** — participating orgs; roster + roles.
+5. **The scenario** — background; discussion-based → modules + discussion questions; ops-based → injects/MSEL.
+6. **Evaluation** — EEGs auto-built from the objectives/capabilities you chose.
+7. **Generate documents** — pick which, export to Word/PDF.
+8. **(After the exercise)** enter findings → AAR/IP + corrective-action tracker.
+
 ## Open questions (need a call before/while building)
 - **Product name.** "HSEEP Exercise Planner" is a working title; FEMA's own tool is "Exercise Builder"
   (avoid clashing). Ideas: _(add candidates here)_.
@@ -27,8 +67,13 @@ Decisions Log and mark it here as **Decided → F#/D#**.
 - Multi-user / cloud collaboration — deferred.
 
 ## Decided (graduated to the Decisions Log)
+- License undecided / all rights reserved for now → **F1**
 - Standalone project, not part of FieldCommand → **F2**
 - Stack C#/.NET + Avalonia + Open XML → **F3**
 - "Enter once, generate all," single source of truth → **F4**
 - Fill official templates, don't recreate layouts → **F5**
-- License undecided / all rights reserved for now → **F1**
+- Layered architecture / offline-first / v1 = authoring+eval not conduct → **F6, F7, F8**
+- Primary user = ESV RACES/ARES + McHenry County EMA (generalizes) → **F9**
+- North star = simplicity/never-overwhelmed (beats feature count); all 3 pains confirmed → **F10**
+- Teaches-as-you-go, no prior HSEEP training required → **F11**
+- All exercise types, built progressively; complexity scales to type → **F12**
