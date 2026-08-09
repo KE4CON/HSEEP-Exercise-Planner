@@ -43,6 +43,15 @@ Decisions Log and mark it here as **Decided → F#/D#**.
 7. **Generate documents** — pick which, export to Word/PDF.
 8. **(After the exercise)** enter findings → AAR/IP + corrective-action tracker.
 
+## Screen 0 design — choose your route (mockup: `mockups/screen0-choose-route.html`) → F14
+The true first screen. Two route cards with full plain-language descriptions:
+- **Guided** (default, "recommended if you're new") — step-by-step, explains everything, examples, the
+  "help me choose" type helper, hides jargon until explained.
+- **Express** (experienced planners) — compact, HSEEP terms used directly, skips tutorials/helper.
+Same data + same documents; route only changes guidance/verbosity; **switchable anytime, work carries
+over**. Acronyms (SitMan/MSEL/EEG) removed from Guided Screen 1 in favor of plain terms ("discussion
+guide," "event timeline," "evaluation sheets"); real names introduced later once understood.
+
 ## Screen 1 design — choose exercise type (mockup: `mockups/screen1-new-exercise.html`)
 Two doors: **"Not sure? Let's figure it out"** helper + **pick directly** ladder. Type is changeable
 anytime without losing work (→ F13). Reworked helper into a plain 2-question tree with concrete examples

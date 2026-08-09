@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Screen 0: Choose your route</title>
+<style>
+  :root{
+    --navy:#0f2d52; --blue:#2d6ab4; --blue-lt:#eaf1fa; --line:#d7e0ec;
+    --ink:#1a2330; --muted:#5a6b82; --bg:#f4f7fb; --card:#ffffff;
+    --green:#1a7a3a; --green-bg:#e6f4ea;
+    --shadow:0 1px 3px rgba(16,42,82,.08),0 4px 14px rgba(16,42,82,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .win{max-width:1000px;margin:22px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .titlebar{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  .titlebar .dot{width:10px;height:10px;border-radius:50%;background:#ffffff55}
+  .titlebar h1{font-size:14px;margin:0;font-weight:600;letter-spacing:.02em}
+  .titlebar .sub{margin-left:auto;font-size:12px;color:#ffffffaa}
+  .main{padding:30px 34px 26px}
+  .h{font-size:25px;font-weight:800;color:var(--navy);margin:0 0 6px;text-align:center}
+  .lede{color:var(--muted);margin:0 auto 22px;text-align:center;max-width:620px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .route{border:2px solid var(--line);border-radius:12px;padding:20px;background:#fff;position:relative;display:flex;flex-direction:column}
+  .route.pick{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-lt)}
+  .badge{position:absolute;top:-11px;left:20px;background:var(--green);color:#fff;font-size:11px;
+    font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+  .ic{font-size:30px;line-height:1}
+  .rt-name{font-size:19px;font-weight:800;color:var(--navy);margin:8px 0 2px}
+  .rt-for{font-size:13px;color:var(--muted);margin:0 0 12px}
+  .rt-list{list-style:none;padding:0;margin:0 0 14px}
+  .rt-list li{position:relative;padding:5px 0 5px 24px;font-size:13.5px;border-top:1px solid #eef2f7}
+  .rt-list li:first-child{border-top:none}
+  .rt-list li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--blue);font-weight:800}
+  .rt-list.ex li::before{content:"⚡";color:#b8791f}
+  .spacer{flex:1}
+  .btn{border:none;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;border:2px solid var(--line);color:var(--navy)}
+  .reassure{display:block;text-align:center;background:var(--green-bg);color:var(--green);
+    border:1px solid #bfe3ca;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-top:22px}
+  .mini{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+  .mocknote{max-width:1000px;margin:0 auto 26px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dot"></span><h1>HSEEP Exercise Planner</h1>
+    <span class="sub">Welcome</span>
+  </div>
+  <div class="main">
+    <div class="h">How would you like to work?</div>
+    <p class="lede">Both paths create the same exercise and the same official documents — they only differ
+      in how much the app explains along the way. Pick whichever fits you.</p>
+
+    <div class="cols">
+      <!-- Guided -->
+      <section class="route pick">
+        <span class="badge">RECOMMENDED IF YOU'RE NEW</span>
+        <div class="ic">🧭</div>
+        <div class="rt-name">Guided</div>
+        <p class="rt-for">Best if you're new to exercise planning, or just want the extra help.</p>
+        <ul class="rt-list">
+          <li>Walks you through everything one step at a time</li>
+          <li>Explains each part in plain language, with examples</li>
+          <li>Helps you choose your exercise type with a few simple questions</li>
+          <li>Skips the insider jargon until you've seen what it means</li>
+          <li>Extra tips and reassurance so you never feel lost</li>
+          <li>Takes a little longer — but you really can't go wrong</li>
+        </ul>
+        <div class="spacer"></div>
+        <button class="btn primary">Start Guided ▸</button>
+      </section>
+
+      <!-- Express -->
+      <section class="route">
+        <div class="ic">⚡</div>
+        <div class="rt-name">Express</div>
+        <p class="rt-for">Best if you already know HSEEP and want to move fast.</p>
+        <ul class="rt-list ex">
+          <li>Compact screens — enter information quickly</li>
+          <li>Uses HSEEP terms directly (SitMan, MSEL, EEGs, core capabilities)</li>
+          <li>Skips the tutorials and the "help me choose" helper</li>
+          <li>Fewer prompts and less on-screen explanation</li>
+          <li>Same result — still generates every document from what you enter once</li>
+        </ul>
+        <div class="spacer"></div>
+        <button class="btn ghost">Start Express ▸</button>
+      </section>
+    </div>
+
+    <span class="reassure">✓ Not sure? Choose Guided. You can switch paths anytime — and switch back — without losing any work.</span>
+    <p class="mini">Tip: your choice is just about how much help you see. It never changes what the exercise can do.</p>
+  </div>
+</div>
+<p class="mocknote">Mockup — Screen 0 (choose your route), shown before choosing the exercise type. Static concept for discussion; wording not final.</p>
+</body>
+</html>

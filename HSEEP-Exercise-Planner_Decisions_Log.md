@@ -90,6 +90,22 @@ Jim explicitly does not want to redo everything over an error; it also lowers th
 first decision (supports F10). Implication for the data model: type is a mutable attribute, and
 type-specific data (e.g., MSEL/injects) is stored so it survives switching away and back where possible.
 
+### F14 — Two guidance routes chosen on the first screen: Guided vs Express (switchable)
+The very first screen lets the user pick a **route**, with a full plain-language description of each:
+- **Guided** (default; for people new to exercise planning) — step-by-step, explains every part in plain
+  language with examples, includes the "help me choose" type helper, hides HSEEP acronyms/jargon until
+  later, extra reassurance.
+- **Express** (for experienced planners) — compact screens, less explanation, HSEEP terms used directly,
+  skips tutorials/the helper.
+
+Both routes are the **same data model and produce the same documents** — the route only changes how much
+guidance/explanation and how many small steps are shown (a presentation/verbosity layer, one code path).
+The route is **switchable anytime** and work carries over (consistent with F13). **Why:** serves both the
+brand-new volunteer (F10/F11) and the trained planner without building two apps; keeps the newcomer from
+seeing intimidating jargon while letting experts move fast. Related: on the Guided route, introduce HSEEP
+acronyms (SitMan, MSEL, EEG, etc.) only after the concept is understood — first screens use plain terms
+("discussion guide," "event timeline," "evaluation sheets").
+
 ---
 
 ## Build decisions
