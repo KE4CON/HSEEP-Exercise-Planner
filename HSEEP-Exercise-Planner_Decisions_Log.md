@@ -123,6 +123,23 @@ your Guided/Express preference). Ship a small library of ready-made examples so 
 install before the user has any past exercises. **Why:** blank-page paralysis was one of the three named
 pains (F10); starting from a known-good example removes it entirely and teaches by example.
 
+### F17 — Objectives via a fill-in-the-blank SMART builder (+ start-from-example)
+Newcomers can't face a blank objective box. Guided path offers a **fill-in-the-blank builder** —
+"By the end of the exercise, [who] will be able to [do what]. We'll know it worked because [measure]." —
+which produces a well-formed SMART objective, plus a **"start from an example"** library of common
+objectives to adapt. A **live SMART check** shows what's satisfied and nudges gently (guide, not gate).
+Recommend **2–4 objectives**. **Why:** removes the blank-page pain (F10) and teaches good objective
+writing by doing (F11). Express path can offer a plain text box with the SMART check as optional.
+
+### F18 — The app SUGGESTS the core capability; user confirms (never hunt the 32)
+After an objective is written, the app **suggests the matching core capability** (keyword/intent mapping)
+in **plain language first**, with the formal HSEEP name secondary, and a "why this one?" explanation. The
+user confirms or opens a **friendly picker grouped by mission area with plain descriptions** to change it.
+Never present the cold list of 32 formal capability names as the primary interaction. **Why:** mapping
+objectives→core-capabilities is the step newcomers find most intimidating; suggesting-then-confirming
+makes it a one-click decision while still teaching what a core capability is (F10/F11). The underlying
+32-capability catalog is seed data (see CLAUDE.md).
+
 ---
 
 ## Build decisions

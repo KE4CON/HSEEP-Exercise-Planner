@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Step 3: Your goals (Guided)</title>
+<style>
+  :root{
+    --navy:#0f2d52; --blue:#2d6ab4; --blue-lt:#eaf1fa; --line:#d7e0ec;
+    --ink:#1a2330; --muted:#5a6b82; --bg:#f4f7fb; --card:#ffffff;
+    --green:#1a7a3a; --green-bg:#e6f4ea; --amber:#c8760a; --amber-bg:#fdf3df;
+    --shadow:0 1px 3px rgba(16,42,82,.08),0 4px 14px rgba(16,42,82,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .win{max-width:1000px;margin:22px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .titlebar{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  .titlebar .dot{width:10px;height:10px;border-radius:50%;background:#ffffff55}
+  .titlebar h1{font-size:14px;margin:0;font-weight:600}
+  .titlebar .sub{margin-left:auto;font-size:12px;color:#ffffffaa}
+  .body{display:grid;grid-template-columns:210px 1fr;min-height:560px}
+  .rail{background:#f7f9fc;border-right:1px solid var(--line);padding:16px 12px}
+  .rail .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 6px 8px}
+  .step{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+  .step .n{width:22px;height:22px;border-radius:50%;background:#e3e9f2;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+  .step.active{background:var(--blue-lt);color:var(--navy);font-weight:700}
+  .step.active .n{background:var(--blue);color:#fff}
+  .step.done .n{background:var(--green);color:#fff}
+  .step.dim{opacity:.6}
+  .main{padding:22px 28px}
+  .crumb{font-size:12px;color:var(--muted)}
+  .h{font-size:23px;font-weight:800;color:var(--navy);margin:3px 0 4px}
+  .lede{color:var(--muted);margin:0 0 12px}
+  .whatbox{background:var(--blue-lt);border:1px solid #cfe0f4;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px}
+  .whatbox b{color:var(--navy)}
+  .sec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:6px 0 8px}
+  /* objective card */
+  .objcard{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:13px 15px;margin-bottom:12px;background:#fff}
+  .objcard .num{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.05em}
+  .objcard .txt{font-size:14.5px;margin:3px 0 9px}
+  .cap{display:inline-flex;align-items:center;gap:7px;background:#eef4ff;border:1px solid #cfe0f4;
+    border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--navy);font-weight:600}
+  .cap .plain{font-weight:800}
+  .cap .formal{color:var(--muted);font-weight:500}
+  .rowlinks{margin-top:9px;display:flex;gap:14px}
+  .lnk{font-size:12.5px;color:var(--blue);font-weight:600;cursor:pointer;text-decoration:none}
+  .smart{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .sm{font-size:10.5px;background:var(--green-bg);color:var(--green);border:1px solid #bfe3ca;border-radius:999px;padding:2px 8px;font-weight:700}
+  /* builder */
+  .builder{border:1.5px dashed var(--blue);border-radius:11px;padding:16px;background:#fbfdff;margin-top:6px}
+  .builder h3{margin:0 0 3px;font-size:15px;color:var(--navy)}
+  .builder .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tab{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+  .tab.on{border-color:var(--blue);background:var(--blue-lt);color:var(--navy)}
+  .fitb{font-size:14px;line-height:2.1}
+  .blank{display:inline-block;border:none;border-bottom:2px solid var(--blue);background:#fff;
+    font-size:13.5px;font-family:inherit;padding:2px 6px;min-width:170px;color:var(--ink)}
+  .blanklbl{font-size:11px;color:var(--blue);font-weight:700}
+  .live{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .live .t{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .chk{font-size:12.5px;margin:3px 0;display:flex;gap:8px;align-items:flex-start}
+  .chk .y{color:var(--green);font-weight:800}
+  .chk .n{color:var(--amber);font-weight:800}
+  .suggest{margin-top:12px;background:var(--amber-bg);border:1px solid #f0d59a;border-radius:9px;padding:11px 13px}
+  .suggest .t{font-weight:800;color:#8a5206;font-size:13px}
+  .suggest .d{font-size:12px;color:#8a5206;margin:3px 0 8px}
+  .btn{border:none;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .btn.sm{padding:6px 11px;font-size:12px}
+  .coach{margin-top:14px;background:#fbfcfe;border:1px dashed var(--line);border-radius:9px;padding:10px 13px;font-size:12.5px;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .foot .prog{font-size:12px;color:var(--muted)}
+  .mocknote{max-width:1000px;margin:0 auto 26px;color:var(--muted);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dot"></span><h1>HSEEP Exercise Planner</h1>
+    <span class="sub">Guided · Tabletop · auto-saved ✓</span>
+  </div>
+  <div class="body">
+    <aside class="rail">
+      <p class="lbl">Steps</p>
+      <div class="step done"><span class="n">✓</span> Type</div>
+      <div class="step done"><span class="n">✓</span> Basics</div>
+      <div class="step active"><span class="n">3</span> Goals</div>
+      <div class="step dim"><span class="n">4</span> Who's involved</div>
+      <div class="step dim"><span class="n">5</span> Scenario</div>
+      <div class="step dim"><span class="n">6</span> Evaluation</div>
+      <div class="step dim"><span class="n">7</span> Generate</div>
+    </aside>
+
+    <main class="main">
+      <div class="crumb">Step 3 of 7 · Tabletop exercise</div>
+      <div class="h">Your goals</div>
+      <p class="lede">What do you want to get better at, or prove you can do? These are your <b>objectives</b>.</p>
+
+      <div class="whatbox">💡 <b>What's an objective?</b> Just one thing you want to practice or test in this exercise —
+        for example, "get a county-wide radio net up and running quickly." Most exercises have <b>2–4</b>.
+        Don't worry about perfect wording; the builder below writes it for you, and you can edit anytime.
+        <a class="lnk">Show me an example ▸</a></div>
+
+      <div class="sec">Your objectives (1)</div>
+
+      <!-- completed objective -->
+      <div class="objcard">
+        <div class="num">OBJECTIVE 1</div>
+        <div class="txt">By the end of the exercise, our net control operators will be able to establish and
+          maintain a county-wide resource net <b>within 15 minutes</b> of activation, passing <b>at least 10</b>
+          traffic messages accurately.</div>
+        <span class="cap">📶 <span class="plain">Operational Communications</span>
+          <span class="formal">· core capability (Response)</span></span>
+        <div class="rowlinks">
+          <a class="lnk">Change capability</a><a class="lnk">Why this one? ▸</a>
+          <a class="lnk">Edit</a><a class="lnk">Remove</a>
+        </div>
+        <div class="smart">
+          <span class="sm">Specific ✓</span><span class="sm">Measurable ✓</span><span class="sm">Achievable ✓</span>
+          <span class="sm">Relevant ✓</span><span class="sm">Time-bound ✓</span>
+        </div>
+      </div>
+
+      <div class="sec">Add another objective</div>
+      <div class="builder">
+        <div class="tabs">
+          <button class="tab on">✍️ Write my own</button>
+          <button class="tab">📋 Start from an example</button>
+        </div>
+        <h3>Fill in the blanks — we'll shape it into a proper objective</h3>
+        <p class="sub">Every blank is explained. Leave the wording to us.</p>
+
+        <div class="fitb">
+          By the end of the exercise,
+          <span class="blanklbl">who?</span> <input class="blank" value="our shelter team" style="min-width:150px">
+          will be able to
+          <span class="blanklbl">do what?</span> <input class="blank" value="open and set up a shelter" style="min-width:210px">.
+          <br>We'll know it worked because
+          <span class="blanklbl">how will you measure it?</span>
+          <input class="blank" value="the shelter is ready to receive people within 60 minutes" style="min-width:330px">.
+        </div>
+
+        <div class="live">
+          <div class="t">Is it a good objective? (SMART check — just guidance, not a test)</div>
+          <div class="chk"><span class="y">✓</span> <span><b>Specific</b> — clear who and what.</span></div>
+          <div class="chk"><span class="y">✓</span> <span><b>Measurable</b> — "within 60 minutes" gives you something to check.</span></div>
+          <div class="chk"><span class="y">✓</span> <span><b>Time-bound</b> — it happens during the exercise.</span></div>
+          <div class="chk"><span class="n">!</span> <span><b>Tip:</b> add a number or a clear yes/no if you can — you already did. Looks good.</span></div>
+        </div>
+
+        <div class="suggest">
+          <div class="t">💡 Suggested core capability: Mass Care Services</div>
+          <div class="d">A "core capability" is one of FEMA's standard categories of emergency work. Linking your
+            objective to one lets your exercise "count" and be tracked over time. This one fits sheltering.
+            <a class="lnk">What's a core capability? ▸</a></div>
+          <button class="btn primary sm">Use "Mass Care Services"</button>
+          <button class="btn ghost sm">Pick a different one</button>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:9px">
+          <button class="btn primary">+ Add this objective</button>
+          <button class="btn ghost">Cancel</button>
+        </div>
+      </div>
+
+      <div class="coach">💬 <b>How many?</b> 2–4 objectives is the sweet spot. Fewer is perfectly fine — a focused
+        exercise beats an overloaded one.</div>
+
+      <div class="foot">
+        <button class="btn ghost">◂ Back</button>
+        <span class="prog">Step 3 of 7 · 1 objective added · auto-saved</span>
+        <button class="btn primary">Next: Who's involved ▸</button>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="mocknote">Mockup — Step 3 "Your goals," Guided path. The fill-in-the-blank builder writes a SMART objective; the app suggests the matching core capability so the user confirms instead of hunting a list of 32. Static concept; wording not final.</p>
+</body>
+</html>

@@ -63,6 +63,16 @@ restriction, plain-language, defaults to FOUO). Each field has inline what/why/e
 of the core value: **"You only type this once — it fills the cover/header of every document."** Express
 shows the same fields as one compact form. Auto-save shown in the title bar.
 
+## Step 3 design — "Your goals" (mockup: `mockups/screen3-your-goals.html`) → F17, F18
+The make-or-break screen (objectives + core capabilities). Guided approach:
+- **Fill-in-the-blank objective builder** ("By the end of the exercise, [who] will [do what]. We'll know
+  it worked because [measure].") → writes a SMART objective. Plus **start-from-example** library. Live
+  SMART check (guide, not gate). 2–4 objectives recommended. → F17
+- **App suggests the core capability** from the objective (plain name first, formal HSEEP name secondary,
+  "why this one?"); user confirms or picks from a friendly mission-area-grouped list. Never the cold 32. → F18
+- Plain "what's an objective / what's a core capability" help inline.
+- OPEN: still deciding whether a one-line "purpose/scope" sentence lives here (top of Goals) or in Basics.
+
 ## Screen 1 design — choose exercise type (mockup: `mockups/screen1-new-exercise.html`)
 Two doors: **"Not sure? Let's figure it out"** helper + **pick directly** ladder. Type is changeable
 anytime without losing work (→ F13). Reworked helper into a plain 2-question tree with concrete examples
