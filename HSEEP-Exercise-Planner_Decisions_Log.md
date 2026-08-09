@@ -140,6 +140,13 @@ objectives→core-capabilities is the step newcomers find most intimidating; sug
 makes it a one-click decision while still teaching what a core capability is (F10/F11). The underlying
 32-capability catalog is seed data (see CLAUDE.md).
 
+### F19 — Exercise "purpose" one-liner lives at the top of the Goals step
+A single plain-language sentence ("what is this exercise about?") sits at the top of Step 3 (Goals), not in
+Step 2 (Basics). It's optional, frames the objectives that follow, and seeds the intro/summary text on the
+generated documents. **Why:** it belongs with the "what are we trying to do" thinking (objectives), keeps
+Basics purely logistical (name/date/place/host), and gives the Goals page a gentle on-ramp before the
+objective builder. Decided with Jim on 2026-08-09.
+
 ---
 
 ## Build decisions

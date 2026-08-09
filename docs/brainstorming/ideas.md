@@ -71,7 +71,8 @@ The make-or-break screen (objectives + core capabilities). Guided approach:
 - **App suggests the core capability** from the objective (plain name first, formal HSEEP name secondary,
   "why this one?"); user confirms or picks from a friendly mission-area-grouped list. Never the cold 32. → F18
 - Plain "what's an objective / what's a core capability" help inline.
-- OPEN: still deciding whether a one-line "purpose/scope" sentence lives here (top of Goals) or in Basics.
+- RESOLVED → F19: the one-line "purpose/scope" sentence lives at the **top of the Goals step** (optional;
+  frames the objectives; seeds the document intro). Not in Basics.
 
 ## Screen 1 design — choose exercise type (mockup: `mockups/screen1-new-exercise.html`)
 Two doors: **"Not sure? Let's figure it out"** helper + **pick directly** ladder. Type is changeable
