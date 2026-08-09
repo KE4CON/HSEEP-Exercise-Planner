@@ -116,8 +116,16 @@ Handbook, MSEL, AAR/IP; objective→core-capability mapping with SMART/coverage 
 distributed, so all options remain open (open-source, commercial, or dual-license). Do not add an
 open-source license or invite outside contributions until Jim decides. See Decisions Log entry F1.
 
+## Working process — ideas vs. decisions
+- **Brainstorming/back-and-forth ideas** go in `docs/brainstorming/` (`ideas.md` or a dated topic file) —
+  informal, not commitments.
+- **When a decision is made**, record it in `HSEEP-Exercise-Planner_Decisions_Log.md` as a numbered entry
+  (what + why), and mark the idea **Decided → F#/D#** in brainstorming. Keep brainstorming about *open*
+  thinking; the Decisions Log is the formal record.
+
 ## Reference
 - Plan/architecture: `docs/planning/PLAN.md`
+- Brainstorming (open ideas): `docs/brainstorming/`
 - Research this is based on: `docs/reference/HSEEP_Research_and_Requirements.pdf`
 - Decisions Log: `HSEEP-Exercise-Planner_Decisions_Log.md`
 - Doctrine: FEMA HSEEP 2020 (fema.gov) + FEMA PrepToolkit template library (preptoolkit.fema.gov/web/hseep-resources).
