@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+
+# Python tooling (doc generators)
+__pycache__/
+*.pyc
+
+# Generated PDFs are committed intentionally (docs/), but scratch output isn't
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
