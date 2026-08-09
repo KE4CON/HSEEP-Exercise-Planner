@@ -1,7 +1,7 @@
 # Exercise Planner — Project Plan & Architecture (draft)
 
 > Working title: **Exercise Planner** (rename freely). New **standalone** project.
-> Companion research: [`docs/HSEEP_Research_and_Requirements.pdf`](docs/HSEEP_Research_and_Requirements.pdf).
+> Companion research: [`../reference/HSEEP_Research_and_Requirements.pdf`](../reference/HSEEP_Research_and_Requirements.pdf).
 > This is a proposal for your review — the stack is the top open decision (see §9).
 
 ## 1. What it is

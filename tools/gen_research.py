@@ -355,7 +355,7 @@ s+=[P('11.  Primary sources',H1S),HR(),
       'PrepToolkit library before shipping generated documents.',SMALL)]
 
 OUT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                 'docs','HSEEP_Research_and_Requirements.pdf')
+                 'docs','reference','HSEEP_Research_and_Requirements.pdf')
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
 SimpleDocTemplate(OUT,pagesize=letter,topMargin=0.7*inch,bottomMargin=0.7*inch,
     leftMargin=M,rightMargin=M,title='Exercise Planner — HSEEP Research & Requirements',

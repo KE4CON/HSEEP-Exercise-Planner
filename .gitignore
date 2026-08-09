@@ -13,6 +13,10 @@ __pycache__/
 # Generated PDFs are committed intentionally (docs/), but scratch output isn't
 *.tmp
 
+# Internal / private docs — keep contents out of the tree, track only the README
+docs/internal/*
+!docs/internal/README.md
+
 # OS
 .DS_Store
 Thumbs.db

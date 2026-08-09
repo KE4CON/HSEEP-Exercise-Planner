@@ -33,8 +33,15 @@ persistence, CommunityToolkit.Mvvm. Layered `.csproj`-per-layer (Domain / DocGen
 
 ## Documents
 
-- [`PLAN.md`](PLAN.md) — architecture, data model, phased build plan
-- [`docs/HSEEP_Research_and_Requirements.pdf`](docs/HSEEP_Research_and_Requirements.pdf) — the research this is based on
+- [`docs/planning/PLAN.md`](docs/planning/PLAN.md) — architecture, data model, phased build plan
+- [`docs/reference/HSEEP_Research_and_Requirements.pdf`](docs/reference/HSEEP_Research_and_Requirements.pdf) — the research this is based on
+- [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) — project context for AI coding tools
+- [`HSEEP-Exercise-Planner_Decisions_Log.md`](HSEEP-Exercise-Planner_Decisions_Log.md) — design decisions and why
+
+## License
+
+**Undecided — all rights reserved for now** (see [`LICENSE`](LICENSE)). The repository is private and the
+final license (open-source, commercial, or dual-license) has not been chosen.
 
 ## Reference
 

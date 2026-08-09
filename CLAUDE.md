@@ -1,0 +1,124 @@
+# HSEEP Exercise Planner — Project Context
+
+## Project Identity
+Name: HSEEP Exercise Planner (working title — may be renamed)
+Author: Jim, KE4CON
+Language: C# (.NET, current LTS)
+UI Framework: Avalonia (cross-platform — Windows, macOS, Linux)
+Purpose: A desktop tool that makes FEMA **HSEEP** exercise planning fast and consistent. The operator
+enters the exercise information **once**, and the app **generates every required HSEEP document** from
+that single source — instead of re-typing and re-syncing the same facts across five or more Word files.
+
+**Product thesis — "enter once, generate all."** The exercise name, dates, scope, objectives, core
+capabilities, participating organizations, scenario, and injects all repeat across the SitMan, ExPlan,
+C/E Handbook, MSEL, and AAR/IP. We store them in one data model and project them into every document.
+One edit repopulates every document.
+
+## Related Programs — Do Not Merge
+- **FieldCommand IMS** — separate incident-management platform (ICS/NIMS, Raspberry Pi). Natural
+  adjacency (exercises are run using ICS structures), but this is its own product. No shared code.
+- **Activation Planner / IcomRigControl / APRS Command** — Jim's other C#/Avalonia projects. Shared tech
+  stack and architecture *pattern* only; no shared code.
+- Scope here is **HSEEP exercise design/authoring, evaluation, and improvement planning** — not running
+  the exercise (no conduct-phase simulation/inject delivery in v1) and not incident management.
+
+## Architecture Layers (separate `.csproj`; boundaries compiler-enforced by `ProjectReference`)
+Never mix concerns across layers.
+
+- **L1 Domain** (`ExercisePlanner.Domain`) — pure model types (records) + validation. No I/O, no UI.
+- **L2 DocGen** (`ExercisePlanner.DocGen`) — takes a domain `Exercise` + an official HSEEP template and
+  produces a `.docx` (and PDF). Knows Open XML; nothing about the UI. All template/file access behind an
+  interface so it can be tested with fixtures.
+- **L3 Services** (`ExercisePlanner.Services`) — peer services over the domain: `ExerciseStore`
+  (persist/load), `CoreCapabilityCatalog` (the seeded 32 capabilities/targets/critical tasks),
+  `DocumentService` (orchestrates generation), `ValidationService` (SMART + coverage checks),
+  `ImprovementService` (corrective-action tracking). Consume Domain (+ DocGen) only.
+- **L4 UI** (`ExercisePlanner.UI`) — Avalonia views/viewmodels. Consume Services + Domain only.
+
+## Solution Structure
+Separate `.csproj` per layer, each with a `.Tests` project except the UI:
+- `ExercisePlanner.Domain` (+ `.Tests`)
+- `ExercisePlanner.DocGen` (+ `.Tests`)
+- `ExercisePlanner.Services` (+ `.Tests`)
+- `ExercisePlanner.UI`
+
+## Coding Standards
+- C# 12 features; target the current .NET LTS.
+- Nullable reference types enabled everywhere.
+- `async/await` for all I/O (file, document generation); `CancellationToken` through async paths.
+- **Records** for immutable domain data (`Exercise`, `Objective`, `CoreCapability`, `Inject`, `Finding`, …).
+- MVVM via **CommunityToolkit.Mvvm** (`ObservableObject`, `[ObservableProperty]`, `[RelayCommand]`) — not ReactiveUI.
+- No magic numbers — HSEEP field names, template placeholder keys, and core-capability IDs live in
+  dedicated constants/catalog files, not scattered string literals.
+- Do not swallow exceptions silently.
+
+## Approved NuGet Packages (list here before adding)
+- **Avalonia** (UI) + `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`; `Avalonia.Diagnostics` (Debug only)
+- **CommunityToolkit.Mvvm** (UI MVVM)
+- **DocumentFormat.OpenXml** (DocGen — `.docx` generation by filling official HSEEP templates)
+- **xUnit** + `xunit.runner.visualstudio` + `Microsoft.NET.Test.Sdk` (test projects only)
+- Persistence uses framework **`System.Text.Json`** — no package needed.
+- PDF export approach is TBD (candidates: convert generated `.docx`, or a separate renderer) — decide before adding a PDF package.
+
+## Key Domain Rules (HSEEP)
+- **Single source of truth.** No field is stored twice; every document is a *view* of the shared model.
+  Changing a shared field must update all generated documents.
+- **Template-fill, not recreate.** Generate documents by filling FEMA's official `.docx` templates
+  (placeholder/content-control replacement), so output stays doctrine-faithful and tracking a FEMA
+  template revision is cheap. Do NOT hand-recreate FEMA document layouts.
+- **Mapping chain.** Program Priorities → Objectives → Core Capabilities → Capability Targets →
+  Critical Tasks. Critical tasks drive the EEGs and the MSEL.
+- **SMART objectives** (Specific, Measurable, Achievable, Relevant, Time-bound); each objective maps to
+  one or more of the 32 Core Capabilities. Surface coverage warnings (objective with no capability;
+  capability never exercised by any inject).
+- **Document set depends on exercise type** (discussion-based vs operations-based) — generate only the
+  documents that type requires (see the research PDF's matrix).
+- **Sensitivity-aware.** Support FOUO/handling markings on scenario, MSEL, and AAR/IP outputs; never
+  auto-publish or transmit anything.
+- **AAR → Improvement Plan.** Findings become corrective actions with owner + due date, and those
+  **persist across exercises** so they can be tracked to closure.
+
+## Feature Priorities (build in this order)
+- **P0 – Skeleton:** solution scaffold, Domain model, `System.Text.Json` persistence, core-capability catalog seed, unit tests.
+- **P1 – DocGen spike:** prove template-fill for ONE document end-to-end (**SitMan**) from a sample exercise. Validate the whole thesis before building UI.
+- **P2 – Full document set:** ExPlan, C/E Handbook, MSEL, AAR/IP.
+- **P3 – Authoring UI:** metadata/objectives/orgs/scenario forms; objective→capability picker; "Generate" screen.
+- **P4 – Validation:** SMART + coverage warnings.
+- **P5 – Fast follow:** MSEL timeline builder; AAR→IP corrective-action tracker; roster/feedback capture.
+
+## Security & Privacy Posture (by design)
+- **Offline-first, local files.** An exercise is a file the planner owns; no account, no backend, no telemetry.
+- Network access only if a future feature explicitly needs it and the user turns it on.
+- See `SECURITY.md` and `PRIVACY.md`.
+
+## Testing (required)
+- Document-generation field mapping (template placeholder → model value), per document type.
+- SMART + coverage validation logic.
+- Persistence round-trip (save → load → equal).
+- The AAR → corrective-action tracker (lifecycle/status transitions).
+
+## What NOT to Do
+- Do not store any field in more than one place.
+- Do not hand-recreate FEMA document layouts — fill their official templates.
+- Do not build conduct-phase simulation or live inject delivery in v1 (incumbents already do this).
+- Do not require an account or network for core authoring.
+- Do not add a NuGet package without listing it above first.
+- Do not put DocGen (Open XML) logic in ViewModels/Services; do not put UI code in Domain/DocGen.
+
+## Version Scope
+**v1.0** = the "enter once, generate all" core: shared data model + generation of SitMan, ExPlan, C/E
+Handbook, MSEL, AAR/IP; objective→core-capability mapping with SMART/coverage checks.
+**Fast follow:** MSEL timeline builder; AAR→IP corrective-action tracker; roster/feedback.
+**Deferred:** conduct-phase inject delivery/simulation; AI drafting; multi-user/cloud; program analytics.
+
+## License status
+**Undecided — currently "all rights reserved"** (see `LICENSE`). The repo is private and nothing has been
+distributed, so all options remain open (open-source, commercial, or dual-license). Do not add an
+open-source license or invite outside contributions until Jim decides. See Decisions Log entry F1.
+
+## Reference
+- Plan/architecture: `docs/planning/PLAN.md`
+- Research this is based on: `docs/reference/HSEEP_Research_and_Requirements.pdf`
+- Decisions Log: `HSEEP-Exercise-Planner_Decisions_Log.md`
+- Doctrine: FEMA HSEEP 2020 (fema.gov) + FEMA PrepToolkit template library (preptoolkit.fema.gov/web/hseep-resources).
+  Not affiliated with or endorsed by FEMA.
