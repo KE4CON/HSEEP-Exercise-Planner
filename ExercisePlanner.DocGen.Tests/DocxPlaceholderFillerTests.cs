@@ -104,9 +104,12 @@ public class DocxPlaceholderFillerTests
     }
 
     [Fact]
-    public void A_multi_line_value_becomes_real_line_breaks()
+    public void A_multi_line_value_becomes_one_paragraph_per_line()
     {
-        using var document = TestTemplates.DocumentWithRuns("Objectives: [List exercise objectives]");
+        // Not a w:br line break: FEMA justifies these paragraphs, and Word stretches every line of
+        // a justified paragraph except its last. A break would leave a short entry like
+        // "Operational Communications" spread across the full column width.
+        using var document = TestTemplates.DocumentWithRuns("[List exercise objectives]");
 
         using (var open = WordprocessingDocument.Open(document, isEditable: true))
         {
@@ -117,12 +120,43 @@ public class DocxPlaceholderFillerTests
             open.Save();
         }
 
+        var paragraphs = TestTemplates.AllParagraphText(document);
+
+        Assert.Equal(["First objective", "Second objective"], paragraphs);
+
         document.Position = 0;
         using var reopened = WordprocessingDocument.Open(document, isEditable: false);
+        Assert.Empty(reopened.MainDocumentPart!.Document.Descendants<Break>());
+    }
 
-        Assert.Single(reopened.MainDocumentPart!.Document.Descendants<Break>());
-        Assert.Contains("First objective", reopened.MainDocumentPart.Document.InnerText, StringComparison.Ordinal);
-        Assert.Contains("Second objective", reopened.MainDocumentPart.Document.InnerText, StringComparison.Ordinal);
+    [Fact]
+    public void Splitting_a_multi_line_value_keeps_the_paragraph_style()
+    {
+        // Each new paragraph is a clone, so it inherits FEMA's style and justification rather than
+        // arriving as unstyled body text.
+        using var document = TestTemplates.DocumentWithRuns("[List exercise objectives]");
+
+        using (var open = WordprocessingDocument.Open(document, isEditable: true))
+        {
+            var paragraph = open.MainDocumentPart!.Document.Descendants<Paragraph>().First();
+            paragraph.ParagraphProperties = new ParagraphProperties(
+                new ParagraphStyleId { Val = "BodyText" },
+                new Justification { Val = JustificationValues.Both });
+
+            DocxPlaceholderFiller.Fill(open, new Dictionary<string, string>
+            {
+                ["[List exercise objectives]"] = "First\nSecond\nThird"
+            });
+            open.Save();
+        }
+
+        document.Position = 0;
+        using var reopened = WordprocessingDocument.Open(document, isEditable: false);
+        var paragraphs = reopened.MainDocumentPart!.Document.Descendants<Paragraph>().ToList();
+
+        Assert.Equal(3, paragraphs.Count);
+        Assert.All(paragraphs, p =>
+            Assert.Equal("BodyText", p.ParagraphProperties?.ParagraphStyleId?.Val?.Value));
     }
 
     [Fact]

@@ -64,7 +64,9 @@ public static class DocxPlaceholderFiller
 
         var replaced = 0;
 
-        foreach (var paragraph in AllParagraphs(document))
+        // Materialised first: filling a multi-line value adds sibling paragraphs, which would
+        // otherwise mutate the collection being walked.
+        foreach (var paragraph in AllParagraphs(document).ToList())
         {
             replaced += FillParagraph(paragraph, values);
         }
@@ -108,7 +110,7 @@ public static class DocxPlaceholderFiller
 
         var replaced = 0;
 
-        foreach (var paragraph in element.Descendants<Paragraph>().Concat(AsParagraph(element)))
+        foreach (var paragraph in element.Descendants<Paragraph>().Concat(AsParagraph(element)).ToList())
         {
             replaced += FillParagraph(paragraph, values);
         }
@@ -224,6 +226,8 @@ public static class DocxPlaceholderFiller
             ApplyReplacement(texts, match.Index, match.Length, values[match.Value]);
         }
 
+        SplitOnNewlines(paragraph);
+
         return matches.Count;
     }
 
@@ -262,43 +266,59 @@ public static class DocxPlaceholderFiller
             // collapses them away.
             text.Space = SpaceProcessingModeValues.Preserve;
 
-            if (!placed)
-            {
-                placed = true;
-
-                if (replacement.Contains('\n', StringComparison.Ordinal))
-                {
-                    SplitIntoLines(text);
-                }
-            }
+            placed = true;
         }
     }
 
     /// <summary>
-    /// Turns newlines in a filled value into real line breaks. A <c>w:t</c> cannot contain a
-    /// newline, so the text is split into alternating text and <c>w:br</c> elements inside the same
-    /// run, keeping the run's formatting.
+    /// Splits a paragraph holding a multi-line value into one paragraph per line.
     /// </summary>
-    private static void SplitIntoLines(Text text)
+    /// <remarks>
+    /// The obvious alternative — a <c>w:br</c> line break inside the one paragraph — renders badly
+    /// in these templates. FEMA justifies the overview paragraphs (<c>w:jc = both</c>), and Word
+    /// stretches every line of a justified paragraph <em>except its last</em>. A line break makes
+    /// the text before it a non-final line, so a short entry like "Operational Communications" gets
+    /// spread across the full column width with a gaping hole in the middle. One paragraph per
+    /// item makes each line a last line, so none of them are stretched.
+    /// </remarks>
+    private static void SplitOnNewlines(Paragraph paragraph)
     {
-        var lines = text.Text.Split('\n');
-        if (lines.Length <= 1)
+        var full = ParagraphText(paragraph);
+        if (!full.Contains('\n', StringComparison.Ordinal))
         {
             return;
         }
 
-        text.Text = lines[0];
+        var lines = full.Split('\n');
+        SetParagraphText(paragraph, lines[0]);
 
-        OpenXmlElement previous = text;
+        var previous = paragraph;
         for (var i = 1; i < lines.Length; i++)
         {
-            var lineBreak = new Break();
-            previous.InsertAfterSelf(lineBreak);
+            var clone = (Paragraph)paragraph.CloneNode(deep: true);
+            SetParagraphText(clone, lines[i]);
+            previous.InsertAfterSelf(clone);
+            previous = clone;
+        }
+    }
 
-            var lineText = new Text(lines[i]) { Space = SpaceProcessingModeValues.Preserve };
-            lineBreak.InsertAfterSelf(lineText);
+    /// <summary>
+    /// Replaces a paragraph's text, keeping its style and the formatting of its first run.
+    /// </summary>
+    private static void SetParagraphText(Paragraph paragraph, string text)
+    {
+        var texts = paragraph.Descendants<Text>().ToList();
+        if (texts.Count == 0)
+        {
+            return;
+        }
 
-            previous = lineText;
+        texts[0].Text = text;
+        texts[0].Space = SpaceProcessingModeValues.Preserve;
+
+        for (var i = 1; i < texts.Count; i++)
+        {
+            texts[i].Text = string.Empty;
         }
     }
 }
