@@ -148,8 +148,9 @@ public static class DocxRepeater
         ArgumentNullException.ThrowIfNull(text);
 
         // A cloned slot carries FEMA's "replace me" highlighting with it; now that it holds a real
-        // value, that has to go.
+        // value, that has to go — as does justification that would stretch it across a cell.
         DocxPlaceholderFiller.ClearFillHighlight(paragraph);
+        DocxPlaceholderFiller.LeftAlignJustifiedTableValue(paragraph);
 
         var texts = paragraph.Descendants<Text>().ToList();
 

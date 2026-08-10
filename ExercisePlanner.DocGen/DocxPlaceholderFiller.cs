@@ -157,6 +157,38 @@ public static class DocxPlaceholderFiller
         => element is Paragraph paragraph ? [paragraph] : [];
 
     /// <summary>
+    /// Left-aligns a filled value sitting in a justified table cell.
+    /// </summary>
+    /// <remarks>
+    /// FEMA justifies the overview table's cells. Word stretches every line of a justified
+    /// paragraph except its last, so any value long enough to wrap — a point of contact, a scope
+    /// statement — comes out with its first line spread across the cell and gaping holes between
+    /// the words. Justified text in a narrow column is a typography flaw rather than doctrine, and
+    /// the value is ours rather than FEMA's, so we straighten it.
+    /// <para>
+    /// Deliberately narrow: only inside a table cell, and only where the alignment is actually
+    /// <c>both</c>. A centred or already-left cell keeps what the template gave it, and FEMA's
+    /// prose paragraphs outside tables stay justified as written.
+    /// </para>
+    /// </remarks>
+    public static void LeftAlignJustifiedTableValue(Paragraph paragraph)
+    {
+        ArgumentNullException.ThrowIfNull(paragraph);
+
+        if (!paragraph.Ancestors<TableCell>().Any())
+        {
+            return;
+        }
+
+        var justification = paragraph.ParagraphProperties?.GetFirstChild<Justification>();
+
+        if (justification?.Val?.Value == JustificationValues.Both)
+        {
+            justification.Val = JustificationValues.Left;
+        }
+    }
+
+    /// <summary>
     /// Removes the yellow highlighting FEMA puts on text that is waiting to be replaced.
     /// </summary>
     /// <remarks>
@@ -246,6 +278,9 @@ public static class DocxPlaceholderFiller
         }
 
         ClearFillHighlight(paragraph);
+        LeftAlignJustifiedTableValue(paragraph);
+
+        // Split last, so the paragraphs it clones inherit the cleaned-up formatting.
         SplitOnNewlines(paragraph);
 
         return matches.Count;
