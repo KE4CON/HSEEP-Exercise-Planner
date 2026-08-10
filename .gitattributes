@@ -6,3 +6,10 @@
 *.axaml text
 *.md text
 *.pdf binary
+
+# Office documents (FEMA templates + generated output) are binary — never
+# line-ending convert them, it corrupts the archive.
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.xls binary
