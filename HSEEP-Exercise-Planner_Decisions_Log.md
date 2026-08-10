@@ -226,3 +226,43 @@ The `dotnet new xunit` template added `coverlet.collector`; it was removed, leav
 `xunit.runner.visualstudio` + `Microsoft.NET.Test.Sdk`. **Why:** CLAUDE.md requires packages to be
 listed as approved before being added, and coverage tooling arrived by template default rather than by
 a decision. Easy to add back deliberately — it just needs to go on the approved list first.
+
+### D9 — Template filling: exact literals, span-aware replacement, prompts left where we have nothing
+FEMA's templates carry **no content controls and no form fields** — every fill-in point is ordinary
+bracketed prose (`[Exercise Name]`). Four consequences, all decided together:
+
+1. **Match on exact literals**, declared as constants in `SitManPlaceholders`. The template words the
+   same idea differently in different places (`[Date]`, `[Insert Date]`, `[Month, Day, Year]`), and
+   uses **both** `[Module name]` and `[Module Name]`, and both `[Provide suggested discussion
+   questions]` and the same string with a full stop. Normalising case or punctuation would silently
+   merge distinct fill points and leave three module headings and six question subheadings unfilled.
+2. **Replace across runs, not within them.** Word stores some placeholders split into several `w:t`
+   runs mid-word — 7 of 119 in the SitMan, including the sponsor name in the page header. Matching
+   happens on the paragraph's joined text and the result is written back over exactly the runs the
+   match covered, so surrounding formatting survives instead of the paragraph being flattened.
+3. **Process headers and footers, not just the body.** The SitMan's footers carry the sponsor
+   organization and the protective marking, so the whole package is walked.
+4. **An unfilled field keeps FEMA's prompt text**, rather than becoming an empty string. The prompt
+   tells the planner what belongs there, so a half-finished document stays a usable working draft —
+   consistent with D4 (start before you know everything). The same applies to an unmarked exercise:
+   `[PROTECTIVE MARKING, AS APPROPRIATE]` stays visible so going unmarked is a visible choice.
+
+**Why this is tested in both directions:** two tests compare our declared constants against the real
+committed template — every constant must exist in FEMA's file, and every placeholder in FEMA's file
+must be declared. If a template revision rewords or adds a prompt, that fails loudly at build time
+instead of quietly shipping a document with an unfilled field. Both tests earned their keep
+immediately: they caught a placeholder-matching length limit that made FEMA's two longest prompts
+invisible, and the `[Module Name]` / `[Functional Group]` capitalisation variants.
+
+### D10 — DocGen declares what it needs from the catalog; it does not reach up for it
+The SitMan needs core-capability *names*, but the seeded catalog lives in Services, which sits above
+DocGen. Rather than invert the layering, DocGen declares `ICapabilityNameLookup` and the caller
+supplies an implementation over the catalog. **Why:** it keeps the compiler-enforced boundary of F6
+intact, and it is what makes `SitManGenerator` testable without dragging the whole services layer
+into a DocGen test.
+
+### D11 — Added `Exercise.ThreatOrHazard`, found by the template
+The SitMan asks for the exercise's threat or hazard as a first-class overview field, and the domain
+model had nowhere to put it. Added as an optional string. **Why:** this is exactly what P1 is for —
+proving one document end to end surfaces gaps in the model before a UI is built on top of it. Being
+optional and additive, it costs nothing at the file-format level (D3 schema version stays 1).

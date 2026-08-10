@@ -1,0 +1,247 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Wordprocessing;
+
+namespace ExercisePlanner.DocGen;
+
+/// <summary>
+/// Replaces the bracketed placeholders in a FEMA HSEEP <c>.docx</c> template with values from the
+/// exercise.
+/// </summary>
+/// <remarks>
+/// <para>
+/// The templates carry no content controls and no form fields — fill-in points are ordinary text
+/// like <c>[Exercise Name]</c>. Two things make naive string replacement wrong, and this class
+/// exists to handle both:
+/// </para>
+/// <list type="number">
+///   <item>
+///   <b>Word splits placeholders across runs.</b> A single <c>[Exercise Name]</c> can be stored as
+///   <c>[Exer</c> + <c>cise Name]</c> in two <c>w:t</c> elements, usually because of an edit or a
+///   spell-check marker. Replacing run by run silently misses those and ships a document with the
+///   placeholder still visible. So matching happens on the paragraph's whole text, and the result is
+///   written back across exactly the runs the match covered — which keeps any formatting on the
+///   surrounding text intact instead of flattening the paragraph.
+///   </item>
+///   <item>
+///   <b>Placeholders live in headers and footers too</b>, not just the body. The SitMan's footers
+///   carry the sponsor organization and the protective marking, so every part of the package is
+///   processed.
+///   </item>
+/// </list>
+/// </remarks>
+public static class DocxPlaceholderFiller
+{
+    /// <summary>
+    /// Matches a bracketed placeholder that does not itself contain brackets.
+    /// </summary>
+    /// <remarks>
+    /// The length bound stops a stray <c>[</c> from pairing with a <c>]</c> much later in a
+    /// paragraph and swallowing real content. It has to be generous: FEMA's longest SitMan prompt
+    /// runs to nearly 300 characters, and a bound below that silently makes those placeholders
+    /// invisible rather than failing loudly.
+    /// </remarks>
+    private static readonly Regex PlaceholderPattern = new(
+        @"\[[^\[\]]{1,500}\]",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// Replaces every placeholder that <paramref name="values"/> has an entry for, across the body,
+    /// headers, and footers.
+    /// </summary>
+    /// <returns>How many placeholder occurrences were replaced.</returns>
+    public static int Fill(WordprocessingDocument document, IReadOnlyDictionary<string, string> values)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        ArgumentNullException.ThrowIfNull(values);
+
+        if (values.Count == 0)
+        {
+            return 0;
+        }
+
+        var replaced = 0;
+
+        foreach (var paragraph in AllParagraphs(document))
+        {
+            replaced += FillParagraph(paragraph, values);
+        }
+
+        return replaced;
+    }
+
+    /// <summary>
+    /// Every distinct placeholder still present in the document, in first-seen order. Used to prove
+    /// a generator leaves nothing unfilled, and to discover what a template expects.
+    /// </summary>
+    public static IReadOnlyList<string> FindPlaceholders(WordprocessingDocument document)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+
+        var found = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var paragraph in AllParagraphs(document))
+        {
+            foreach (Match match in PlaceholderPattern.Matches(ParagraphText(paragraph)))
+            {
+                if (seen.Add(match.Value))
+                {
+                    found.Add(match.Value);
+                }
+            }
+        }
+
+        return found;
+    }
+
+    /// <summary>The visible text of a paragraph, with its runs joined back together.</summary>
+    public static string ParagraphText(Paragraph paragraph)
+    {
+        ArgumentNullException.ThrowIfNull(paragraph);
+
+        var builder = new StringBuilder();
+        foreach (var text in paragraph.Descendants<Text>())
+        {
+            builder.Append(text.Text);
+        }
+
+        return builder.ToString();
+    }
+
+    private static IEnumerable<Paragraph> AllParagraphs(WordprocessingDocument document)
+    {
+        var main = document.MainDocumentPart
+            ?? throw new InvalidOperationException("The document has no main part; it is not a Word document.");
+
+        foreach (var paragraph in main.Document.Descendants<Paragraph>())
+        {
+            yield return paragraph;
+        }
+
+        foreach (var header in main.HeaderParts)
+        {
+            foreach (var paragraph in header.Header.Descendants<Paragraph>())
+            {
+                yield return paragraph;
+            }
+        }
+
+        foreach (var footer in main.FooterParts)
+        {
+            foreach (var paragraph in footer.Footer.Descendants<Paragraph>())
+            {
+                yield return paragraph;
+            }
+        }
+    }
+
+    private static int FillParagraph(Paragraph paragraph, IReadOnlyDictionary<string, string> values)
+    {
+        var texts = paragraph.Descendants<Text>().ToList();
+        if (texts.Count == 0)
+        {
+            return 0;
+        }
+
+        var full = string.Concat(texts.Select(t => t.Text));
+        if (!full.Contains('[', StringComparison.Ordinal))
+        {
+            return 0;
+        }
+
+        var matches = PlaceholderPattern.Matches(full)
+            .Where(m => values.ContainsKey(m.Value))
+            .ToList();
+
+        if (matches.Count == 0)
+        {
+            return 0;
+        }
+
+        // Work right to left so earlier offsets stay valid as text lengths change.
+        foreach (var match in matches.OrderByDescending(m => m.Index))
+        {
+            ApplyReplacement(texts, match.Index, match.Length, values[match.Value]);
+        }
+
+        return matches.Count;
+    }
+
+    /// <summary>
+    /// Writes <paramref name="replacement"/> over the character range
+    /// [<paramref name="start"/>, start + <paramref name="length"/>) of the paragraph, which may
+    /// span several runs. The replacement lands in the first covered run so it inherits that run's
+    /// formatting; the covered characters are removed from the rest.
+    /// </summary>
+    private static void ApplyReplacement(List<Text> texts, int start, int length, string replacement)
+    {
+        var end = start + length;
+        var cursor = 0;
+        var placed = false;
+
+        foreach (var text in texts)
+        {
+            var runStart = cursor;
+            var runEnd = cursor + text.Text.Length;
+            cursor = runEnd;
+
+            if (runEnd <= start || runStart >= end)
+            {
+                continue;
+            }
+
+            var localStart = Math.Max(start - runStart, 0);
+            var localEnd = Math.Min(end - runStart, text.Text.Length);
+
+            var before = text.Text[..localStart];
+            var after = text.Text[localEnd..];
+
+            text.Text = placed ? before + after : before + replacement + after;
+
+            // Leading/trailing spaces around a placeholder are meaningful; without this Word
+            // collapses them away.
+            text.Space = SpaceProcessingModeValues.Preserve;
+
+            if (!placed)
+            {
+                placed = true;
+
+                if (replacement.Contains('\n', StringComparison.Ordinal))
+                {
+                    SplitIntoLines(text);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Turns newlines in a filled value into real line breaks. A <c>w:t</c> cannot contain a
+    /// newline, so the text is split into alternating text and <c>w:br</c> elements inside the same
+    /// run, keeping the run's formatting.
+    /// </summary>
+    private static void SplitIntoLines(Text text)
+    {
+        var lines = text.Text.Split('\n');
+        if (lines.Length <= 1)
+        {
+            return;
+        }
+
+        text.Text = lines[0];
+
+        OpenXmlElement previous = text;
+        for (var i = 1; i < lines.Length; i++)
+        {
+            var lineBreak = new Break();
+            previous.InsertAfterSelf(lineBreak);
+
+            var lineText = new Text(lines[i]) { Space = SpaceProcessingModeValues.Preserve };
+            lineBreak.InsertAfterSelf(lineText);
+
+            previous = lineText;
+        }
+    }
+}

@@ -40,6 +40,12 @@ public sealed record Exercise
     /// <summary>The formal scope statement: who plays, what is covered, what is not.</summary>
     public string? Scope { get; init; }
 
+    /// <summary>
+    /// The threat or hazard the exercise is built around — e.g. "Severe winter storm" or
+    /// "Ransomware attack on county systems". The SitMan asks for this directly.
+    /// </summary>
+    public string? ThreatOrHazard { get; init; }
+
     public DateOnly? StartDate { get; init; }
 
     public DateOnly? EndDate { get; init; }
