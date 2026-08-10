@@ -40,6 +40,18 @@ public sealed record Exercise
     /// <summary>The formal scope statement: who plays, what is covered, what is not.</summary>
     public string? Scope { get; init; }
 
+    /// <summary>
+    /// The threat or hazard the exercise is built around — e.g. "Severe winter storm" or
+    /// "Ransomware attack on county systems". The SitMan asks for this directly.
+    /// </summary>
+    public string? ThreatOrHazard { get; init; }
+
+    /// <summary>
+    /// Excerpts from the plans, policies, or procedures the exercise tests. Becomes the SitMan's
+    /// "Relevant Plans" appendix.
+    /// </summary>
+    public string? RelevantPlans { get; init; }
+
     public DateOnly? StartDate { get; init; }
 
     public DateOnly? EndDate { get; init; }
@@ -73,6 +85,21 @@ public sealed record Exercise
     public EquatableList<ParticipatingOrganization> Organizations { get; init; } = [];
 
     public EquatableList<Participant> Participants { get; init; } = [];
+
+    /// <summary>
+    /// How the room is split for discussion — entered once, then used to head every module's
+    /// question block.
+    /// </summary>
+    public EquatableList<FunctionalGroup> FunctionalGroups { get; init; } = [];
+
+    /// <summary>The agenda, in order.</summary>
+    public EquatableList<ScheduleItem> Schedule { get; init; } = [];
+
+    /// <summary>
+    /// Acronyms the planner has defined. Generated documents combine these with entries derived
+    /// from the exercise itself — see <see cref="ExerciseAcronyms"/>.
+    /// </summary>
+    public EquatableList<AcronymEntry> Acronyms { get; init; } = [];
 
     public Scenario Scenario { get; init; } = new();
 

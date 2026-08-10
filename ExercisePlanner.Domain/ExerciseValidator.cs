@@ -34,6 +34,8 @@ public static class ValidationCodes
     public const string UnknownCriticalTask = "reference.critical-task.unknown";
     public const string UnknownParticipant = "reference.participant.unknown";
     public const string UnknownFinding = "reference.finding.unknown";
+    public const string UnknownFunctionalGroup = "reference.functional-group.unknown";
+    public const string UnknownModule = "reference.module.unknown";
     public const string CompletedActionMissingDate = "corrective-action.completed.missing-date";
 }
 
@@ -60,6 +62,7 @@ public static class ExerciseValidator
         ValidateCapabilities(exercise, issues);
         ValidateParticipants(exercise, issues);
         ValidateScenario(exercise, issues);
+        ValidateSchedule(exercise, issues);
         ValidateInjects(exercise, issues);
         ValidateEvaluation(exercise, issues);
         ValidateImprovementPlan(exercise, issues);
@@ -177,6 +180,7 @@ public static class ExerciseValidator
     private static void ValidateScenario(Exercise exercise, List<ValidationIssue> issues)
     {
         var objectiveIds = exercise.Objectives.Select(o => o.Id).ToHashSet();
+        var functionalGroupIds = exercise.FunctionalGroups.Select(g => g.Id).ToHashSet();
 
         for (var m = 0; m < exercise.Scenario.Modules.Count; m++)
         {
@@ -192,6 +196,48 @@ public static class ExerciseValidator
                         $"Module '{module.Title}' points at an objective that no longer exists.",
                         $"Scenario.Modules[{m}].ObjectiveIds[{o}]"));
                 }
+            }
+
+            for (var d = 0; d < module.Discussions.Count; d++)
+            {
+                var discussion = module.Discussions[d];
+
+                if (discussion.FunctionalGroupId is { } groupId && !functionalGroupIds.Contains(groupId))
+                {
+                    issues.Add(new ValidationIssue(
+                        ValidationSeverity.Error,
+                        ValidationCodes.UnknownFunctionalGroup,
+                        $"Module '{module.Title}' has questions for a functional group that no longer exists.",
+                        $"Scenario.Modules[{m}].Discussions[{d}].FunctionalGroupId"));
+                }
+            }
+        }
+    }
+
+    private static void ValidateSchedule(Exercise exercise, List<ValidationIssue> issues)
+    {
+        var moduleIds = exercise.Scenario.Modules.Select(m => m.Id).ToHashSet();
+
+        for (var s = 0; s < exercise.Schedule.Count; s++)
+        {
+            var item = exercise.Schedule[s];
+
+            if (item.ModuleId is { } moduleId && !moduleIds.Contains(moduleId))
+            {
+                issues.Add(new ValidationIssue(
+                    ValidationSeverity.Error,
+                    ValidationCodes.UnknownModule,
+                    "A schedule item points at a module that no longer exists.",
+                    $"Schedule[{s}].ModuleId"));
+            }
+
+            if (item.StartTime is { } startTime && item.EndTime is { } endTime && endTime < startTime)
+            {
+                issues.Add(new ValidationIssue(
+                    ValidationSeverity.Error,
+                    ValidationCodes.EndDateBeforeStartDate,
+                    "A schedule item ends before it starts.",
+                    $"Schedule[{s}].EndTime"));
             }
         }
     }
