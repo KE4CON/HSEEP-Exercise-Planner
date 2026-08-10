@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- L4 UI: Avalonia app (CommunityToolkit.Mvvm). Consumes Services + Domain only.
+       Avalonia packages are added in P3 when the authoring UI starts. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExercisePlanner.Domain\ExercisePlanner.Domain.csproj" />
+    <ProjectReference Include="..\ExercisePlanner.Services\ExercisePlanner.Services.csproj" />
+  </ItemGroup>
+
+</Project>
