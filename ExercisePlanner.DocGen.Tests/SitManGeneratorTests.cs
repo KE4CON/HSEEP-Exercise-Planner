@@ -454,6 +454,50 @@ public class SitManGeneratorTests
     }
 
     [Fact]
+    public async Task Filled_values_lose_FEMAs_replace_me_highlighting_but_untouched_prompts_keep_it()
+    {
+        // FEMA highlights every fill-in point yellow so an author can find them. A generated
+        // document must not arrive still looking like a form.
+        var exercise = SampleExercise();
+        using var filled = await GenerateAsync(exercise);
+
+        string[] generatedValues =
+        [
+            "Cascading Outage 2026",
+            "McHenry County EOC, Woodstock, IL",
+            "Operational Communications",
+            "Establish backup communications within 30 minutes.",
+            "Alex Rivera",
+            "The lights go out"
+        ];
+
+        filled.Position = 0;
+        using (var document = WordprocessingDocument.Open(filled, isEditable: false))
+        {
+            var highlighted = document.MainDocumentPart!.Document.Descendants<Paragraph>()
+                .Where(p => p.Descendants<Highlight>().Any())
+                .Select(DocxPlaceholderFiller.ParagraphText)
+                .ToList();
+
+            // Nothing we generated is still wearing the "replace me" highlight. FEMA's own standing
+            // author notes keep theirs — they are template commentary, not a value we filled.
+            foreach (var value in generatedValues)
+            {
+                Assert.DoesNotContain(highlighted, text => text.Contains(value, StringComparison.Ordinal));
+            }
+        }
+
+        // A prompt we deliberately left alone still needs the planner's attention, so it keeps it.
+        var bare = new Exercise { Name = "Barely started", Type = ExerciseType.TabletopExercise };
+        using var unfilled = await GenerateAsync(bare);
+
+        unfilled.Position = 0;
+        using var draft = WordprocessingDocument.Open(unfilled, isEditable: false);
+
+        Assert.NotEmpty(draft.MainDocumentPart!.Document.Descendants<Highlight>());
+    }
+
+    [Fact]
     public async Task The_documents_section_breaks_survive_being_regrown()
     {
         // Cloning and deleting whole sections must not disturb the page layout, so the section

@@ -147,6 +147,10 @@ public static class DocxRepeater
         ArgumentNullException.ThrowIfNull(paragraph);
         ArgumentNullException.ThrowIfNull(text);
 
+        // A cloned slot carries FEMA's "replace me" highlighting with it; now that it holds a real
+        // value, that has to go.
+        DocxPlaceholderFiller.ClearFillHighlight(paragraph);
+
         var texts = paragraph.Descendants<Text>().ToList();
 
         if (texts.Count == 0)

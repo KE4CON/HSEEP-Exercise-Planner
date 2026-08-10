@@ -156,6 +156,25 @@ public static class DocxPlaceholderFiller
     private static IEnumerable<Paragraph> AsParagraph(OpenXmlElement element)
         => element is Paragraph paragraph ? [paragraph] : [];
 
+    /// <summary>
+    /// Removes the yellow highlighting FEMA puts on text that is waiting to be replaced.
+    /// </summary>
+    /// <remarks>
+    /// The templates highlight every fill-in point so a human author can find them. Once we have
+    /// put a real value there the highlight is actively misleading — the finished document would
+    /// arrive looking like it still needed filling in. Prompts we deliberately leave alone (D9)
+    /// keep their highlight, which is exactly right: those really are still waiting for the planner.
+    /// </remarks>
+    public static void ClearFillHighlight(Paragraph paragraph)
+    {
+        ArgumentNullException.ThrowIfNull(paragraph);
+
+        foreach (var highlight in paragraph.Descendants<Highlight>().ToList())
+        {
+            highlight.Remove();
+        }
+    }
+
     /// <summary>The visible text of a paragraph, with its runs joined back together.</summary>
     public static string ParagraphText(Paragraph paragraph)
     {
@@ -226,6 +245,7 @@ public static class DocxPlaceholderFiller
             ApplyReplacement(texts, match.Index, match.Length, values[match.Value]);
         }
 
+        ClearFillHighlight(paragraph);
         SplitOnNewlines(paragraph);
 
         return matches.Count;
