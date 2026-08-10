@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- L3 Services: store, capability catalog, doc orchestration, validation, improvement tracking. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExercisePlanner.Domain\ExercisePlanner.Domain.csproj" />
+    <ProjectReference Include="..\ExercisePlanner.DocGen\ExercisePlanner.DocGen.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Catalog\core-capabilities.json" />
+  </ItemGroup>
+
+</Project>

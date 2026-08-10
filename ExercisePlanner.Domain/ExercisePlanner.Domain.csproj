@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- L1 Domain: pure model types + validation. No I/O, no UI, no project references. -->
+
+</Project>

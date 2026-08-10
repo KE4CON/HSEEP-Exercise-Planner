@@ -150,4 +150,79 @@ objective builder. Decided with Jim on 2026-08-09.
 ---
 
 ## Build decisions
-*(none yet — application code not started; project is at the planning stage)*
+
+### D1 — Target .NET 10 (current LTS), with shared settings in `Directory.Build.props`
+The scaffold's `net8.0` was raised to **`net10.0`**, the current .NET LTS, and `TargetFramework`,
+`LangVersion`, `Nullable`, and `ImplicitUsings` moved out of the seven `.csproj` files into a single
+`Directory.Build.props`. **Why:** CLAUDE.md calls for the current LTS, and .NET 10 is it; centralising
+the shared properties means the next framework bump is a one-line change instead of seven that can
+drift apart. Each `.csproj` now carries only what makes it different — its references.
+
+### D2 — Collections on domain records use `EquatableList<T>`, not `List<T>`
+A small `EquatableList<T>` (a `List<T>` with structural equality) backs every collection on every
+domain record. **Why:** C# records give value equality, but a `List<T>` member compares by
+*reference*, so two exercises with identical content would compare unequal. That would silently break
+the required save → load → equal persistence test and any future change-detection ("is this exercise
+dirty?") built on record equality. Making the collections value-comparable keeps the whole model
+genuinely value-typed, which is what "single source of truth" needs to be checkable.
+
+### D3 — Exercise file format: versioned JSON envelope, `.hseep`, written atomically
+A saved exercise is a JSON object `{ schemaVersion, exercise }` with the extension **`.hseep`**,
+written indented, with **enums serialised as names rather than numbers**, and saved by writing a
+sibling `.saving` temp file and moving it into place. **Why:** the schema version is what lets a
+future release open today's files (and lets this one refuse a newer file with a clear message rather
+than mis-reading it); enum *names* mean reordering an enum can never silently change the meaning of
+a saved file; indentation keeps the file readable and diffable, which fits a tool whose premise is
+that the planner owns their file (F7); the temp-file-then-move keeps an interrupted save from
+destroying the work it was replacing. `.hseep` was confirmed with Jim on 2026-08-09 as the settled
+extension, not a placeholder: it is short, unlikely to collide, and names the **doctrine** rather than
+the product — so it survives a rename of the app (PLAN §9 item 2 is still open). It remains a single
+constant, `ExerciseFileFormat.FileExtension`, if that ever changes.
+
+### D4 — Only `Name` and `Type` are required on an `Exercise`; everything else is optional
+Dates, location, scope, sponsor and every collection are optional in the model. Completeness is
+reported by validation, never enforced by the type. **Why:** F10 — the guided route must never block
+a newcomer on a field they have not thought about yet. A planner who knows only "we're doing a winter
+storm tabletop" must be able to start, save, and come back. (This reverses the scaffold's `required`
+start and end dates.)
+
+### D5 — Domain validation covers structure and references only; judgement checks live in Services
+`ExerciseValidator` checks required text, sane dates, and that every cross-reference resolves
+(objective → capability, inject → objective/critical task/controller, corrective action → finding,
+and so on). Whether an objective is genuinely SMART, or whether a capability is ever exercised by an
+inject, is **not** here — those go to the services-layer validation service in P4. **Why:** the two
+kinds differ in nature. A dangling reference is a fact: the model contradicts itself. "Is this SMART?"
+is advice, and advice belongs where it can be tuned without touching the model. Issues carry a stable
+code and a path (`Objectives[0].Statement`) so the UI can jump to the problem and tests never match
+on message text.
+
+### D6 — The 32 core capabilities ship as an embedded JSON resource; their ids are constants
+The capability data (official name, plain-language name, description, mission areas) lives in
+`ExercisePlanner.Services/Catalog/core-capabilities.json`, embedded in the assembly. The *ids* are
+constants in `CoreCapabilityIds` in the Domain, and a test asserts the two sets match exactly in both
+directions. **Why:** embedding makes the catalog available offline with no file path to get wrong and
+nothing a user can delete (F7); keeping the ids as constants satisfies the no-scattered-string-literals
+rule and gives compile-time-safe references for the F18 suggestion mapping; the integrity test is what
+stops the two representations drifting apart. Each capability carries a plain-language name and
+description alongside the formal one, because F18 requires the picker to lead with plain language.
+
+### D7 — The document matrix is encoded from the research PDF, with one interpretation flagged
+`HseepDocumentSet` encodes §7 of `docs/reference/HSEEP_Research_and_Requirements.pdf` — which document
+each exercise type needs — as a four-state requirement (`Required`, `RequiredWhenComplex`, `Optional`,
+`NotApplicable`), asserted row by row in tests. The "complex only" states are what made `IsComplex` a
+field on `Exercise`. **Why:** generating only the documents a type actually requires is a stated domain
+rule, and putting the matrix in one tested place (rather than in each generator) keeps it honest.
+**One deliberate extension beyond the source, confirmed with Jim on 2026-08-09:** the research matrix
+lists MSEL and EEGs as "Complex TTX" for discussion-based exercises; we treat a complex **Game** the
+same way. **Why:** a game is scenario-driven exactly as a tabletop is, the SitMan row already groups
+TTX and Game together, and EEGs feed the AAR/IP — which is required for *every* exercise type, so a
+game that could never produce EEGs would have a required capstone document with no evaluation data
+behind it. A seminar and a workshop stay `NotApplicable`: they have no injects to sequence. (The
+research PDF's own closing caveat — confirm wording against the live PrepToolkit library before
+shipping generated documents — still applies to the *templates*, not to this matrix.)
+
+### D8 — Dropped `coverlet.collector` from the test projects
+The `dotnet new xunit` template added `coverlet.collector`; it was removed, leaving xUnit +
+`xunit.runner.visualstudio` + `Microsoft.NET.Test.Sdk`. **Why:** CLAUDE.md requires packages to be
+listed as approved before being added, and coverage tooling arrived by template default rather than by
+a decision. Easy to add back deliberately — it just needs to go on the approved list first.

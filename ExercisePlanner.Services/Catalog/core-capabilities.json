@@ -1,0 +1,226 @@
+[
+  {
+    "id": "planning",
+    "name": "Planning",
+    "plainLanguageName": "Making plans together",
+    "description": "Building and keeping current the plans and procedures the whole community relies on, with everyone who has a part in them at the table.",
+    "missionAreas": ["Prevention", "Protection", "Mitigation", "Response", "Recovery"]
+  },
+  {
+    "id": "public-information-and-warning",
+    "name": "Public Information and Warning",
+    "plainLanguageName": "Telling people what they need to know",
+    "description": "Getting clear, accurate, accessible information to the public in time for them to act on it.",
+    "missionAreas": ["Prevention", "Protection", "Mitigation", "Response", "Recovery"]
+  },
+  {
+    "id": "operational-coordination",
+    "name": "Operational Coordination",
+    "plainLanguageName": "Working as one team",
+    "description": "Setting up and running a unified command and coordination structure so every organization involved pulls in the same direction.",
+    "missionAreas": ["Prevention", "Protection", "Mitigation", "Response", "Recovery"]
+  },
+  {
+    "id": "intelligence-and-information-sharing",
+    "name": "Intelligence and Information Sharing",
+    "plainLanguageName": "Sharing threat information",
+    "description": "Collecting information about threats and getting it to the people who need it, at the right classification and in time to matter.",
+    "missionAreas": ["Prevention", "Protection"]
+  },
+  {
+    "id": "interdiction-and-disruption",
+    "name": "Interdiction and Disruption",
+    "plainLanguageName": "Stopping a threat before it lands",
+    "description": "Delaying, diverting, intercepting, or stopping a threat before it can do harm.",
+    "missionAreas": ["Prevention", "Protection"]
+  },
+  {
+    "id": "screening-search-and-detection",
+    "name": "Screening, Search, and Detection",
+    "plainLanguageName": "Spotting threats by screening and searching",
+    "description": "Finding threats and hazards through screening, surveillance, searching, and detection equipment.",
+    "missionAreas": ["Prevention", "Protection"]
+  },
+  {
+    "id": "forensics-and-attribution",
+    "name": "Forensics and Attribution",
+    "plainLanguageName": "Working out who did it",
+    "description": "Collecting and analysing evidence to identify who was responsible and support prosecution or further prevention.",
+    "missionAreas": ["Prevention"]
+  },
+  {
+    "id": "access-control-and-identity-verification",
+    "name": "Access Control and Identity Verification",
+    "plainLanguageName": "Controlling who gets in",
+    "description": "Making sure only authorized people and vehicles reach restricted areas, systems, and facilities.",
+    "missionAreas": ["Protection"]
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cybersecurity",
+    "plainLanguageName": "Protecting computers and networks",
+    "description": "Protecting information systems and networks from attack, and keeping them working when one happens.",
+    "missionAreas": ["Protection"]
+  },
+  {
+    "id": "physical-protective-measures",
+    "name": "Physical Protective Measures",
+    "plainLanguageName": "Physically protecting people and places",
+    "description": "Using barriers, hardening, and other physical measures to reduce how exposed people and facilities are.",
+    "missionAreas": ["Protection"]
+  },
+  {
+    "id": "risk-management-for-protection-programs-and-activities",
+    "name": "Risk Management for Protection Programs and Activities",
+    "plainLanguageName": "Deciding where protection effort goes",
+    "description": "Identifying and comparing protection risks so effort and money go where they reduce risk most.",
+    "missionAreas": ["Protection"]
+  },
+  {
+    "id": "supply-chain-integrity-and-security",
+    "name": "Supply Chain Integrity and Security",
+    "plainLanguageName": "Keeping the supply chain trustworthy",
+    "description": "Keeping goods moving and free from tampering, from source through delivery.",
+    "missionAreas": ["Protection"]
+  },
+  {
+    "id": "community-resilience",
+    "name": "Community Resilience",
+    "plainLanguageName": "Helping the community bounce back",
+    "description": "Building the social, economic, and physical strength that lets a community absorb a disaster and recover.",
+    "missionAreas": ["Mitigation"]
+  },
+  {
+    "id": "long-term-vulnerability-reduction",
+    "name": "Long-term Vulnerability Reduction",
+    "plainLanguageName": "Reducing risk for the long term",
+    "description": "Making lasting changes — codes, land use, retrofits — that cut how much damage future events can do.",
+    "missionAreas": ["Mitigation"]
+  },
+  {
+    "id": "risk-and-disaster-resilience-assessment",
+    "name": "Risk and Disaster Resilience Assessment",
+    "plainLanguageName": "Measuring risk and resilience",
+    "description": "Assessing risk and resilience so decisions rest on evidence rather than assumption.",
+    "missionAreas": ["Mitigation"]
+  },
+  {
+    "id": "threats-and-hazards-identification",
+    "name": "Threats and Hazards Identification",
+    "plainLanguageName": "Knowing what could go wrong",
+    "description": "Identifying the threats and hazards the community actually faces, and how likely and severe each is.",
+    "missionAreas": ["Mitigation"]
+  },
+  {
+    "id": "critical-transportation",
+    "name": "Critical Transportation",
+    "plainLanguageName": "Moving people and supplies",
+    "description": "Providing transportation for evacuation, re-entry, and the movement of response resources.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "environmental-response-health-and-safety",
+    "name": "Environmental Response/Health and Safety",
+    "plainLanguageName": "Handling hazardous conditions safely",
+    "description": "Protecting responders and the public from hazardous materials and unsafe environmental conditions.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "fatality-management-services",
+    "name": "Fatality Management Services",
+    "plainLanguageName": "Caring for the deceased and their families",
+    "description": "Recovering and identifying the deceased with dignity, and supporting their families.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "fire-management-and-suppression",
+    "name": "Fire Management and Suppression",
+    "plainLanguageName": "Fighting fires",
+    "description": "Applying fire suppression and management to protect life, property, and the environment.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "logistics-and-supply-chain-management",
+    "name": "Logistics and Supply Chain Management",
+    "plainLanguageName": "Getting resources where they are needed",
+    "description": "Sourcing, tracking, and delivering the people, equipment, and supplies an incident needs.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "mass-care-services",
+    "name": "Mass Care Services",
+    "plainLanguageName": "Sheltering and feeding people",
+    "description": "Providing sheltering, feeding, hydration, and related support to people displaced by an incident.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "mass-search-and-rescue-operations",
+    "name": "Mass Search and Rescue Operations",
+    "plainLanguageName": "Finding and rescuing people",
+    "description": "Locating, reaching, and rescuing the greatest number of people in the shortest time.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "on-scene-security-protection-and-law-enforcement",
+    "name": "On-scene Security, Protection, and Law Enforcement",
+    "plainLanguageName": "Keeping the scene safe and secure",
+    "description": "Maintaining security and law enforcement at the scene so responders can work and the public stays safe.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "operational-communications",
+    "name": "Operational Communications",
+    "plainLanguageName": "Staying in contact",
+    "description": "Keeping responders and the public able to talk to each other across agencies and systems.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "public-health-healthcare-and-emergency-medical-services",
+    "name": "Public Health, Healthcare, and Emergency Medical Services",
+    "plainLanguageName": "Medical care and public health",
+    "description": "Delivering medical care, emergency medical services, and public health support during and after an incident.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "situational-assessment",
+    "name": "Situational Assessment",
+    "plainLanguageName": "Knowing what is happening right now",
+    "description": "Building and sharing an accurate picture of the incident so decisions are made on current facts.",
+    "missionAreas": ["Response"]
+  },
+  {
+    "id": "infrastructure-systems",
+    "name": "Infrastructure Systems",
+    "plainLanguageName": "Keeping utilities and infrastructure running",
+    "description": "Stabilising and restoring critical infrastructure — power, water, communications, transport — during response and recovery.",
+    "missionAreas": ["Response", "Recovery"]
+  },
+  {
+    "id": "economic-recovery",
+    "name": "Economic Recovery",
+    "plainLanguageName": "Getting businesses and jobs back",
+    "description": "Returning economic and business activity to a healthy state after an incident.",
+    "missionAreas": ["Recovery"]
+  },
+  {
+    "id": "health-and-social-services",
+    "name": "Health and Social Services",
+    "plainLanguageName": "Restoring health and social services",
+    "description": "Restoring health, behavioural health, and social services for the affected community.",
+    "missionAreas": ["Recovery"]
+  },
+  {
+    "id": "housing",
+    "name": "Housing",
+    "plainLanguageName": "Getting people back into homes",
+    "description": "Delivering interim and permanent housing so displaced people can return home.",
+    "missionAreas": ["Recovery"]
+  },
+  {
+    "id": "natural-and-cultural-resources",
+    "name": "Natural and Cultural Resources",
+    "plainLanguageName": "Protecting natural and cultural treasures",
+    "description": "Protecting and restoring natural and cultural resources and historic properties after an incident.",
+    "missionAreas": ["Recovery"]
+  }
+]

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="ExercisePlanner.DocGen.Tests/ExercisePlanner.DocGen.Tests.csproj" />
+  <Project Path="ExercisePlanner.DocGen/ExercisePlanner.DocGen.csproj" />
+  <Project Path="ExercisePlanner.Domain.Tests/ExercisePlanner.Domain.Tests.csproj" />
+  <Project Path="ExercisePlanner.Domain/ExercisePlanner.Domain.csproj" />
+  <Project Path="ExercisePlanner.Services.Tests/ExercisePlanner.Services.Tests.csproj" />
+  <Project Path="ExercisePlanner.Services/ExercisePlanner.Services.csproj" />
+  <Project Path="ExercisePlanner.UI/ExercisePlanner.UI.csproj" />
+</Solution>

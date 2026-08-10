@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- L2 DocGen: fills official HSEEP .docx templates from a domain Exercise. -->
+
+  <ItemGroup>
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExercisePlanner.Domain\ExercisePlanner.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
