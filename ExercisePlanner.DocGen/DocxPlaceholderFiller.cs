@@ -97,6 +97,63 @@ public static class DocxPlaceholderFiller
         return found;
     }
 
+    /// <summary>
+    /// Replaces every placeholder <paramref name="values"/> covers, within one element (a
+    /// paragraph, a table row, a cloned section) rather than the whole document.
+    /// </summary>
+    public static int Fill(OpenXmlElement element, IReadOnlyDictionary<string, string> values)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        ArgumentNullException.ThrowIfNull(values);
+
+        var replaced = 0;
+
+        foreach (var paragraph in element.Descendants<Paragraph>().Concat(AsParagraph(element)))
+        {
+            replaced += FillParagraph(paragraph, values);
+        }
+
+        return replaced;
+    }
+
+    /// <summary>
+    /// Replaces literal text that is not a bracketed placeholder — FEMA hard-codes "Module 1:" into
+    /// its module headings, so cloning a module section means rewriting the number too.
+    /// </summary>
+    public static bool ReplaceLiteral(OpenXmlElement element, string search, string replacement)
+    {
+        ArgumentNullException.ThrowIfNull(element);
+        ArgumentException.ThrowIfNullOrEmpty(search);
+        ArgumentNullException.ThrowIfNull(replacement);
+
+        var changed = false;
+
+        foreach (var paragraph in element.Descendants<Paragraph>().Concat(AsParagraph(element)))
+        {
+            var texts = paragraph.Descendants<Text>().ToList();
+            if (texts.Count == 0)
+            {
+                continue;
+            }
+
+            var full = string.Concat(texts.Select(t => t.Text));
+            var index = full.IndexOf(search, StringComparison.Ordinal);
+
+            if (index < 0)
+            {
+                continue;
+            }
+
+            ApplyReplacement(texts, index, search.Length, replacement);
+            changed = true;
+        }
+
+        return changed;
+    }
+
+    private static IEnumerable<Paragraph> AsParagraph(OpenXmlElement element)
+        => element is Paragraph paragraph ? [paragraph] : [];
+
     /// <summary>The visible text of a paragraph, with its runs joined back together.</summary>
     public static string ParagraphText(Paragraph paragraph)
     {

@@ -266,3 +266,40 @@ The SitMan asks for the exercise's threat or hazard as a first-class overview fi
 model had nowhere to put it. Added as an optional string. **Why:** this is exactly what P1 is for —
 proving one document end to end surfaces gaps in the model before a UI is built on top of it. Being
 optional and additive, it costs nothing at the file-format level (D3 schema version stays 1).
+
+### D12 — Repeating regions are grown by cloning FEMA's own slots, not rebuilt
+FEMA's templates hard-code a fixed number of slots — five objective rows, three module sections, four
+functional-group bullets, five acronym rows. Substitution alone can only fill what is already there,
+which is why a two-objective exercise was left showing three leftover `[Insert objective]` prompts.
+Every repeating region now takes the template's **first slot as a prototype**, deep clones it once per
+real item, and deletes the originals. **Why clone rather than build elements from scratch:** the clone
+carries FEMA's styling, list numbering, and table borders with it, which is the entire reason we fill
+their template instead of recreating it (F5). It also means a planner with *six* objectives gets six
+rows, where the template only offered five.
+
+Three details that were not obvious and are worth keeping:
+
+- **A paragraph carrying a section break cannot be deleted with its block.** The break controls page
+  layout for everything before it, so such paragraphs are excluded from block boundaries and have
+  their text cleared instead. A test asserts the generated document has exactly as many section
+  breaks as the untouched template.
+- **Missing one wording of a repeated prompt corrupts block boundaries, not just one slot.** FEMA
+  writes the question prompt three ways, and `[Provide suggested discussion questions.]` is *not* a
+  substring of `[Provide suggested discussion questions]` — the full stop sits inside the bracket. An
+  unrecognised paragraph belongs to no block, so it survives deletion and surfaces as a stray prompt
+  after the real content.
+- **The acronym appendix is de-duplicated against FEMA's own seeded rows.** The template already
+  lists HSEEP, SitMan and TTX, so derived entries skip anything already present.
+
+### D13 — Four more model concepts, all found by generating the document
+Filling the rest of the SitMan required things the model could not express, so these were added:
+**functional groups** (the discussion groupings, reused as every module's question headings),
+**per-module scenario events and key issues**, an **exercise schedule**, and a **level plus
+jurisdiction on each participating organization** (so the participant appendix can group by Federal /
+State / named jurisdiction). `Exercise.RelevantPlans` was added for the same reason.
+Acronyms are **derived from the exercise** — organization acronyms and the exercise type's
+abbreviation — with planner-supplied entries overriding them, so the list is a starting point rather
+than another thing to retype.
+**Why record this:** it is the strongest argument yet for P1 preceding P3. Five model gaps surfaced
+from generating one document; finding them after an authoring UI had been built around the old model
+would have been far more expensive.

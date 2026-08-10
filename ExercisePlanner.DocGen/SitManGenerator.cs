@@ -55,6 +55,13 @@ public sealed class SitManGenerator : IDocumentGenerator
 
         using (var document = WordprocessingDocument.Open(working, isEditable: true))
         {
+            var body = document.MainDocumentPart?.Document.Body
+                ?? throw new InvalidOperationException("The SitMan template has no document body.");
+
+            // Grow the repeating sections to fit the exercise first, then fill the single-value
+            // placeholders — so any that survive inside a cloned section still get filled.
+            new SitManRegions(exercise, NameOfCapability).FillAll(body);
+
             DocxPlaceholderFiller.Fill(document, BuildValues(exercise));
             document.Save();
         }
@@ -82,6 +89,7 @@ public sealed class SitManGenerator : IDocumentGenerator
         Add(values, SitManPlaceholders.ExerciseLocation, exercise.Location);
         Add(values, SitManPlaceholders.ExerciseParameters, exercise.Scope);
         Add(values, SitManPlaceholders.ThreatOrHazard, exercise.ThreatOrHazard);
+        Add(values, SitManPlaceholders.RelevantPlans, exercise.RelevantPlans);
         Add(values, SitManPlaceholders.ScenarioOverview, exercise.Scenario.Background);
         Add(values, SitManPlaceholders.SponsorOrganization, exercise.SponsorOrganization);
         Add(values, SitManPlaceholders.SponsorOrganizationBanner, exercise.SponsorOrganization);
@@ -93,8 +101,20 @@ public sealed class SitManGenerator : IDocumentGenerator
         Add(values, SitManPlaceholders.ParticipantSummary, FormatParticipantSummary(exercise));
         Add(values, SitManPlaceholders.PointOfContact, FormatPointOfContact(exercise));
         Add(values, SitManPlaceholders.NumberOfModules, FormatModuleCount(exercise));
+        Add(values, SitManPlaceholders.ScheduleDate, FormatScheduleDate(exercise));
 
         return values;
+    }
+
+    private string NameOfCapability(string coreCapabilityId)
+        => _capabilityNames?.NameFor(coreCapabilityId) ?? coreCapabilityId;
+
+    private static string? FormatScheduleDate(Exercise exercise)
+    {
+        var date = exercise.Schedule.Select(item => item.Date).FirstOrDefault(d => d is not null)
+            ?? exercise.StartDate;
+
+        return date is { } value ? FormatDate(value) : null;
     }
 
     private static void Add(Dictionary<string, string> values, string placeholder, string? value)

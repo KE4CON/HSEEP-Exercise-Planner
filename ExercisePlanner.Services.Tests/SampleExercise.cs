@@ -15,6 +15,8 @@ internal static class SampleExercise
         {
             Name = "McHenry County Emergency Management Agency",
             Acronym = "MCEMA",
+            Level = OrganizationLevel.Local,
+            Jurisdiction = "McHenry County",
             ExtentOfPlay = "Full participation from the EOC; no field deployment.",
             PointOfContact = "Duty Officer",
             ContactEmail = "duty@example.org",
@@ -25,8 +27,19 @@ internal static class SampleExercise
         {
             Name = "ESV RACES/ARES",
             Acronym = "ESV",
+            Level = OrganizationLevel.NonGovernmental,
             ExtentOfPlay = "Staff the EOC radio room; simulate all traffic."
         };
+
+        var iema = new ParticipatingOrganization
+        {
+            Name = "Illinois Emergency Management Agency",
+            Acronym = "IEMA",
+            Level = OrganizationLevel.State
+        };
+
+        var radioRoom = new FunctionalGroup { Name = "Radio Room" };
+        var publicInformation = new FunctionalGroup { Name = "Public Information" };
 
         var director = new Participant
         {
@@ -115,6 +128,70 @@ internal static class SampleExercise
             CoreCapabilityId = CoreCapabilityIds.PublicInformationAndWarning
         };
 
+        var lightsOut = new ScenarioModule
+        {
+            Title = "The lights go out",
+            Narrative = "Power fails county-wide at 0900.",
+            Events =
+            [
+                new ScenarioEvent
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    Time = new TimeOnly(9, 0),
+                    Narrative = "Commercial power fails across the northern half of the county."
+                },
+                new ScenarioEvent
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    Time = new TimeOnly(9, 30),
+                    Narrative = "Cellular service begins to degrade as tower batteries drain."
+                }
+            ],
+            KeyIssues =
+            [
+                "The EOC is running on generator power with an unknown fuel window.",
+                "Commercial telephone and cellular service cannot be relied on."
+            ],
+            Discussions =
+            [
+                new ModuleDiscussion
+                {
+                    FunctionalGroupId = radioRoom.Id,
+                    Questions =
+                    [
+                        "Who decides to activate the EOC?",
+                        "How long can the EOC run on generator power?"
+                    ]
+                }
+            ],
+            ObjectiveIds = [communicationsObjective.Id]
+        };
+
+        var warningPublic = new ScenarioModule
+        {
+            Title = "Warning the public",
+            Narrative = "A boil order must reach the public without commercial power.",
+            Events =
+            [
+                new ScenarioEvent
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    Time = new TimeOnly(11, 0),
+                    Narrative = "The water utility requests a boil order for the affected area."
+                }
+            ],
+            KeyIssues = ["Normal warning channels are unavailable."],
+            Discussions =
+            [
+                new ModuleDiscussion
+                {
+                    FunctionalGroupId = publicInformation.Id,
+                    Questions = ["What warning channels remain available?"]
+                }
+            ],
+            ObjectiveIds = [warningObjective.Id]
+        };
+
         return new Exercise
         {
             Name = "Cascading Outage 2026",
@@ -129,38 +206,58 @@ internal static class SampleExercise
             Handling = HandlingMarking.ForOfficialUseOnly,
             MissionAreas = [MissionArea.Response, MissionArea.Recovery],
             ProgramPriorities = ["Strengthen resilient communications.", "Improve public alert and warning."],
-            Organizations = [ema, races],
+            Organizations = [ema, races, iema],
             Participants = [director, controller, evaluator],
+            FunctionalGroups = [radioRoom, publicInformation],
             Objectives = [communicationsObjective, warningObjective],
             Capabilities = [communicationsCapability, warningCapability],
+            Acronyms = [new AcronymEntry { Acronym = "EOC", Term = "Emergency Operations Center" }],
             Scenario = new Scenario
             {
                 Background = "A derecho crosses the county, taking down the commercial power grid.",
                 DetailedNarrative = "Control staff only: the outage lasts six hours and the primary "
                     + "repeater fails 90 minutes in.",
                 AssumptionsAndArtificialities = "All radio traffic is simulated. No field units deploy.",
-                Modules =
-                [
-                    new ScenarioModule
-                    {
-                        Title = "Module 1: The lights go out",
-                        Narrative = "Power fails county-wide at 0900.",
-                        DiscussionQuestions =
-                        [
-                            "Who decides to activate the EOC?",
-                            "How long can the EOC run on generator power?"
-                        ],
-                        ObjectiveIds = [communicationsObjective.Id]
-                    },
-                    new ScenarioModule
-                    {
-                        Title = "Module 2: Warning the public",
-                        Narrative = "A boil order must reach the public without commercial power.",
-                        DiscussionQuestions = ["What warning channels remain available?"],
-                        ObjectiveIds = [warningObjective.Id]
-                    }
-                ]
+                Modules = [lightsOut, warningPublic]
             },
+            Schedule =
+            [
+                new ScheduleItem
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    StartTime = new TimeOnly(8, 30),
+                    EndTime = new TimeOnly(9, 0),
+                    Activity = "Registration"
+                },
+                new ScheduleItem
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    StartTime = new TimeOnly(9, 0),
+                    EndTime = new TimeOnly(10, 30),
+                    ModuleId = lightsOut.Id
+                },
+                new ScheduleItem
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    StartTime = new TimeOnly(10, 30),
+                    EndTime = new TimeOnly(10, 45),
+                    Activity = "Break"
+                },
+                new ScheduleItem
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    StartTime = new TimeOnly(10, 45),
+                    EndTime = new TimeOnly(12, 0),
+                    ModuleId = warningPublic.Id
+                },
+                new ScheduleItem
+                {
+                    Date = new DateOnly(2026, 9, 12),
+                    StartTime = new TimeOnly(12, 0),
+                    EndTime = new TimeOnly(12, 30),
+                    Activity = "Hotwash"
+                }
+            ],
             Injects =
             [
                 new Inject
