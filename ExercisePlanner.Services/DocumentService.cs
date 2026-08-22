@@ -57,7 +57,8 @@ public sealed class DocumentService
             new MselGenerator(names),
             new XpaGenerator(templateSource, names),
             new FacilitatorGuideGenerator(templateSource, names),
-            new FeedbackFormGenerator(templateSource)
+            new FeedbackFormGenerator(templateSource),
+            new EegGenerator(templateSource, names)
         ];
 
         _generators = generators.ToFrozenDictionary(g => g.DocumentType);
@@ -148,9 +149,16 @@ public sealed class DocumentService
         return written;
     }
 
-    /// <summary>The file extension the document is written as — the MSEL is a spreadsheet.</summary>
-    public static string FileExtension(HseepDocumentType type)
-        => type == HseepDocumentType.MasterScenarioEventsList ? ".xlsx" : ".docx";
+    /// <summary>
+    /// The file extension the document is written as — the MSEL is a spreadsheet, and the EEGs are a
+    /// set of guides packaged as a zip.
+    /// </summary>
+    public static string FileExtension(HseepDocumentType type) => type switch
+    {
+        HseepDocumentType.MasterScenarioEventsList => ".xlsx",
+        HseepDocumentType.ExerciseEvaluationGuides => ".zip",
+        _ => ".docx"
+    };
 
     /// <summary>A suggested file name, e.g. "Cascading Outage 2026 - SitMan.docx".</summary>
     public string SuggestedFileName(Exercise exercise, HseepDocumentType type)

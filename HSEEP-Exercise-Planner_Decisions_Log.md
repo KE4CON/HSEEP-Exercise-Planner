@@ -335,3 +335,26 @@ missed mapping — the completeness tests guarantee nothing is *unaccounted for*
 purpose. Shared single-value formatting lives in `ExerciseText` and the tables FEMA reuses verbatim
 (objectives, schedule, participant appendix, acronyms) live in `CommonRegions`, so the four Word
 generators do not each re-implement them.
+
+### D16 — The EEGs are generated as a per-capability set, packaged as a `.zip`
+Unlike the other documents, the Exercise Evaluation Guides are not one file: FEMA ships **one guide per
+capability per mission area** (48 files). `EegGenerator` produces one filled guide per capability the
+exercise carries — picking the template by mission area — and returns the set as a single `.zip`, so
+the one-document-one-stream shape the rest of the pipeline (and `DocumentService`) relies on still
+holds. `DocumentService.FileExtension` returns `.zip` for the EEGs.
+- **Template selection is an explicit map** (`EegTemplateLibrary`), not name-matching: FEMA's EEG file
+  names abbreviate the capability names inconsistently ("Operational Communication" without the s,
+  "Fatality Management Systems" where the catalog says "Services", "Onscene"), so all 48
+  `(mission area, capability id)` → path entries are stated verbatim and covered by a test that every
+  mapped path resolves to a shipped file and every one of the 32 capabilities has at least one guide.
+- **Mission area is resolved from the map itself** — the first of the exercise's own mission areas that
+  has a guide for the capability, else any area that does — so no capability→mission-area catalog
+  lookup is needed in DocGen.
+- **`ITemplateSource` gained a by-path overload** so the EEG generator can open a specific file while
+  all template access still goes through the interface.
+- Fill scope: identity, the exercise objective, and the capability's targets/critical tasks (page-1
+  definitions filled positionally, since FEMA uses one generic prompt per slot; the rating table filled
+  by its numbered back-references). Rating values, source references, venue and the evaluator's own
+  details are left as FEMA prompts (D15) — they are the evaluator's to complete during play.
+**This completes the full HSEEP document set:** all nine document types now generate from the one
+`Exercise` model.

@@ -20,6 +20,17 @@ public interface ITemplateSource
 
     /// <summary>True when a template for <paramref name="documentType"/> is available.</summary>
     bool HasTemplate(HseepDocumentType documentType);
+
+    /// <summary>
+    /// Opens a readable stream over a template by its library-relative path — used for the Exercise
+    /// Evaluation Guides, which are one file per capability per mission area rather than a single
+    /// template mapped to a document type. The caller owns the stream.
+    /// </summary>
+    /// <exception cref="TemplateNotFoundException">No template exists at that path.</exception>
+    Stream OpenTemplate(string relativePath);
+
+    /// <summary>True when a template exists at <paramref name="relativePath"/>.</summary>
+    bool HasTemplate(string relativePath);
 }
 
 /// <summary>Thrown when a required template is missing from the library.</summary>
