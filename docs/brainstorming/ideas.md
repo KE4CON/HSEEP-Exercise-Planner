@@ -3,6 +3,30 @@
 Informal back-and-forth. Newest at the top of each section. When something is settled, move it to the
 Decisions Log and mark it here as **Decided → F#/D#**.
 
+## Reusable roster / people library (2026-08-22, from Jim) — OPEN
+Jim's idea: keep a **roster of people defined beforehand** that you draw from to staff an exercise, use
+for **assignments in the planning documents**, and reuse **during the exercise**. Feasible — and it's the
+piece the C/E Handbook is currently missing (the position→person→venue assignment matrix, and the
+evaluator "capability assigned to evaluate", are left as FEMA's sample precisely because the model has no
+assignment data yet). Two distinct layers, worth keeping separate:
+- **Assignment within one exercise (near-term, small).** We already have `Participant` (name, role, org,
+  contact). What's missing to fill the C/E assignment matrix + directories richly is **assignment detail**:
+  position/title, function-or-venue, and (for evaluators) which capability they evaluate. Likely a small
+  `Assignment` record or a few added fields on `Participant`. This unlocks the C/E Handbook assignment
+  table and the EEG evaluator mapping.
+- **A people library that persists across exercises (the "beforehand" part).** A personal address book of
+  people/orgs (like corrective actions, it outlives one exercise file) that you import from when staffing a
+  new exercise. Design tension with **single-source-of-truth + offline-first (F-series)**: an exercise file
+  should stay self-contained, so the library is best modeled as a *convenience source you copy from* on
+  add, not a live cross-file reference. Decide: copy-in vs. reference.
+- **Scope boundary.** "Use during the exercise" for **sign-in, assignment lookup, feedback capture** is in
+  scope (authoring/evaluation-adjacent, PLAN P5). Live **conduct-phase** use (inject delivery/simulation)
+  stays deferred per the version scope — flag if the roster starts pulling us toward conduct.
+- **Where it slots:** PLAN P5 already lists "Roster + participant-feedback capture reused for sign-in, C/E
+  assignment, and feedback forms." This is that feature, made concrete. Recommend: finish the P2 document
+  set first (AAR/IP, MSEL decision), then do the roster as the P5 build — but the small per-exercise
+  assignment slice could come earlier if we want the C/E Handbook assignment matrix filled sooner.
+
 ## Context & direction (from 2026-08-08 brainstorm with Jim)
 - **First/primary user:** Jim's ESV RACES/ARES group + served agency **McHenry County EMA**. Built to be
   usable by other small orgs too, but that first real user anchors v1.
