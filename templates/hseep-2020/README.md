@@ -46,8 +46,10 @@ rather than overwriting these, and record which revision each generator targets 
 ## Notes for the generators
 
 **The MSEL ships as legacy `.xls`, not `.xlsx`.** It is the only file in the library in the old binary
-BIFF format, which `DocumentFormat.OpenXml` cannot read or write. The MSEL generator therefore needs a
-separate decision in P2 — no approved package handles `.xls` today.
+BIFF format, which `DocumentFormat.OpenXml` cannot read or write. **Resolved (D14):** the MSEL is
+generated as a native `.xlsx` built from scratch with `DocumentFormat.OpenXml` (which *writes* `.xlsx`),
+reproducing the doctrinal MSEL columns rather than filling FEMA's `.xls`. So this `.xls` is reference
+material only — `MselGenerator` does not read it, and no `.xls` package was added.
 
 **Placeholders are bracketed prose, not stable keys.** The templates use no content controls and no
 form fields; fill-in points are plain text like `[Exercise Name]`. Three consequences:

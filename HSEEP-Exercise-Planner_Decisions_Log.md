@@ -303,3 +303,35 @@ than another thing to retype.
 **Why record this:** it is the strongest argument yet for P1 preceding P3. Five model gaps surfaced
 from generating one document; finding them after an authoring UI had been built around the old model
 would have been far more expensive.
+
+### D14 — The MSEL is generated as a native `.xlsx`, built from scratch (not template-filled)
+FEMA ships the MSEL only as a legacy binary `.xls` (BIFF), which `DocumentFormat.OpenXml` cannot read,
+so there is no file to fill. Rather than add a package for the obsolete format, convert the file by
+hand, or force the MSEL into a Word table, the MSEL is **built as a modern `.xlsx`** with the already
+-approved `DocumentFormat.OpenXml` (which writes `.xlsx` even though it cannot read `.xls`). No new
+NuGet package (respects the approved-package rule).
+**Why this is consistent with "template-fill, not recreate" (F5/D9):** that rule protects FEMA's prose
+*layouts* from being hand-rebuilt and drifting from doctrine. The MSEL is a **data grid**, not a
+layout — reproducing it faithfully means reproducing its *columns*, which HSEEP doctrine standardises
+(scenario time; event synopsis; responsible controller + instructions; intended recipient; expected
+response; objective / core capability / critical task; notes). Those exact columns are written, so the
+output reads as a proper MSEL and stays a working spreadsheet the control staff can sort and filter.
+Cosmetic fidelity to FEMA's specific sample file (fonts, colours, logo) is deliberately not attempted;
+it carries no operational value for an internal control tool. `MselGenerator` therefore takes no
+`ITemplateSource`. The workbook includes the "Normal" cell style so Excel never offers to "repair" it.
+
+### D15 — Generators fill what the model holds; FEMA boilerplate and not-yet-modeled sections are left
+Across the P2 documents (ExPlan, C/E Handbook, AAR/IP) each generator declares **every** placeholder in
+its template (proven by two-directional completeness tests) but fills only those the model has data for.
+FEMA's standing boilerplate — the exercise assumptions, SimCell colour codes, safety/MSEL-handling
+procedures, sample multi-day agendas, the venue/weather/map prompts of the scenario appendices, and the
+evaluator's Analysis-of-Capabilities narrative — is **left as FEMA wrote it** (D9), because it is
+guidance the planner keeps or edits, not data. Two sections are left specifically because the model does
+not yet carry their data: the C/E Handbook's **position-by-position assignment matrix** and the AAR/IP's
+per-capability **narrative prose**. These are the natural home of the future roster / C/E-assignment
+feature (PLAN P5; see `docs/brainstorming/ideas.md`).
+**Why record this:** so a later reader does not mistake a deliberately-preserved FEMA prompt for a
+missed mapping — the completeness tests guarantee nothing is *unaccounted for*; what is left is left on
+purpose. Shared single-value formatting lives in `ExerciseText` and the tables FEMA reuses verbatim
+(objectives, schedule, participant appendix, acronyms) live in `CommonRegions`, so the four Word
+generators do not each re-implement them.
