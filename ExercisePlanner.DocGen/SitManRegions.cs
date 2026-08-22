@@ -1,4 +1,3 @@
-using System.Globalization;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using ExercisePlanner.Domain;
@@ -44,30 +43,8 @@ internal sealed class SitManRegions
     // ---- Objectives and capabilities table (General Information) ----
 
     private void FillObjectivesTable(Body body)
-    {
-        if (_exercise.Objectives.Count == 0)
-        {
-            return;
-        }
-
-        var rows = DocxRepeater.RowsContaining(body, SitManPlaceholders.InsertObjective);
-        if (rows.Count == 0)
-        {
-            return;
-        }
-
-        DocxRepeater.Repeat(rows, _exercise.Objectives, (clone, objective, _) =>
-        {
-            var cells = DocxRepeater.CellParagraphs(clone);
-            if (cells.Count < 2)
-            {
-                return;
-            }
-
-            DocxRepeater.SetText(cells[0], objective.Statement);
-            DocxRepeater.SetText(cells[1], CapabilityNamesFor(objective));
-        });
-    }
+        => CommonRegions.FillObjectivesTable(
+            body, _exercise.Objectives, SitManPlaceholders.InsertObjective, CapabilityNamesFor);
 
     private string CapabilityNamesFor(ExerciseObjective objective)
         => objective.CoreCapabilityIds.Count == 0
@@ -252,11 +229,11 @@ internal sealed class SitManRegions
         var date = scenarioEvent.Date ?? _exercise.StartDate;
 
         var datePart = date is { } value
-            ? value.ToString("MMMM d, yyyy", CultureInfo.InvariantCulture)
+            ? ExerciseText.Date(value)
             : SitManPlaceholders.MonthDayYear;
 
         var timePart = scenarioEvent.Time is { } time
-            ? FormatTime(time)
+            ? ExerciseText.Time(time)
             : SitManPlaceholders.Time;
 
         return $"{datePart}: {timePart}";
@@ -422,221 +399,15 @@ internal sealed class SitManRegions
     // ---- Appendix A: schedule ----
 
     private void FillScheduleTable(Body body)
-    {
-        if (_exercise.Schedule.Count == 0)
-        {
-            return;
-        }
-
-        var rows = DocxRepeater.RowsContaining(body, SitManPlaceholders.Time);
-        if (rows.Count == 0)
-        {
-            return;
-        }
-
-        DocxRepeater.Repeat(rows, _exercise.Schedule, (clone, item, _) =>
-        {
-            var cells = DocxRepeater.CellParagraphs(clone);
-            if (cells.Count < 2)
-            {
-                return;
-            }
-
-            DocxRepeater.SetText(cells[0], FormatTimeRange(item));
-            DocxRepeater.SetText(cells[1], DescribeScheduleItem(item));
-        });
-    }
-
-    private string DescribeScheduleItem(ScheduleItem item)
-    {
-        if (item.ModuleId is { } moduleId)
-        {
-            var modules = _exercise.Scenario.Modules;
-            var index = -1;
-
-            for (var i = 0; i < modules.Count; i++)
-            {
-                if (modules[i].Id == moduleId)
-                {
-                    index = i;
-                    break;
-                }
-            }
-
-            if (index >= 0)
-            {
-                return $"Module {index + 1}: {modules[index].Title}";
-            }
-        }
-
-        return item.Activity ?? string.Empty;
-    }
-
-    private static string FormatTimeRange(ScheduleItem item)
-    {
-        if (item.StartTime is not { } start)
-        {
-            return string.Empty;
-        }
-
-        return item.EndTime is { } end
-            ? $"{FormatTime(start)} – {FormatTime(end)}"
-            : FormatTime(start);
-    }
-
-    private static string FormatTime(TimeOnly time)
-        => time.ToString("h:mm tt", CultureInfo.InvariantCulture);
+        => CommonRegions.FillScheduleTable(body, _exercise, SitManPlaceholders.Time);
 
     // ---- Appendix B: participating organizations ----
 
     private void FillParticipantsTable(Body body)
-    {
-        if (_exercise.Organizations.Count == 0)
-        {
-            return;
-        }
-
-        var participantRows = DocxRepeater.RowsContaining(body, SitManPlaceholders.FederalParticipant);
-        if (participantRows.Count == 0)
-        {
-            return;
-        }
-
-        var table = participantRows[0].Ancestors<Table>().FirstOrDefault();
-        if (table is null)
-        {
-            return;
-        }
-
-        var rows = table.Elements<TableRow>().ToList();
-        var firstParticipantIndex = rows.IndexOf(participantRows[0]);
-
-        // The row above the first participant is the group heading ("Federal").
-        if (firstParticipantIndex < 1)
-        {
-            return;
-        }
-
-        var headingPrototype = rows[firstParticipantIndex - 1];
-        var participantPrototype = participantRows[0];
-        var anchor = headingPrototype;
-
-        foreach (var group in GroupOrganizations())
-        {
-            var headingClone = (TableRow)headingPrototype.CloneNode(deep: true);
-            anchor.InsertBeforeSelf(headingClone);
-            DocxRepeater.SetText(DocxRepeater.CellParagraphs(headingClone)[0], group.Key);
-
-            foreach (var organization in group.Value)
-            {
-                var rowClone = (TableRow)participantPrototype.CloneNode(deep: true);
-                anchor.InsertBeforeSelf(rowClone);
-                DocxRepeater.SetText(DocxRepeater.CellParagraphs(rowClone)[0], DescribeOrganization(organization));
-            }
-        }
-
-        // Everything from the original first group heading onwards was template scaffolding.
-        foreach (var row in rows.Skip(firstParticipantIndex - 1))
-        {
-            row.Remove();
-        }
-    }
-
-    private static string DescribeOrganization(ParticipatingOrganization organization)
-        => string.IsNullOrWhiteSpace(organization.Acronym)
-            ? organization.Name
-            : $"{organization.Name} ({organization.Acronym})";
-
-    /// <summary>
-    /// Groups the participating organizations the way HSEEP documents present them: by level of
-    /// government, with local organizations gathered under their own named jurisdiction.
-    /// </summary>
-    private IReadOnlyList<KeyValuePair<string, List<ParticipatingOrganization>>> GroupOrganizations()
-    {
-        var groups = new List<KeyValuePair<string, List<ParticipatingOrganization>>>();
-
-        void AddGroup(string name, IEnumerable<ParticipatingOrganization> organizations)
-        {
-            var list = organizations.ToList();
-            if (list.Count > 0)
-            {
-                groups.Add(new KeyValuePair<string, List<ParticipatingOrganization>>(name, list));
-            }
-        }
-
-        AddGroup("Federal", _exercise.Organizations.Where(o => o.Level == OrganizationLevel.Federal));
-        AddGroup("State", _exercise.Organizations.Where(o => o.Level == OrganizationLevel.State));
-        AddGroup("Tribal", _exercise.Organizations.Where(o => o.Level == OrganizationLevel.Tribal));
-        AddGroup("Territorial", _exercise.Organizations.Where(o => o.Level == OrganizationLevel.Territorial));
-
-        var local = _exercise.Organizations.Where(o => o.Level == OrganizationLevel.Local).ToList();
-        foreach (var jurisdiction in local
-            .Select(o => o.Jurisdiction)
-            .Where(j => !string.IsNullOrWhiteSpace(j))
-            .Distinct(StringComparer.OrdinalIgnoreCase))
-        {
-            AddGroup(
-                jurisdiction!,
-                local.Where(o => string.Equals(o.Jurisdiction, jurisdiction, StringComparison.OrdinalIgnoreCase)));
-        }
-
-        AddGroup("Local", local.Where(o => string.IsNullOrWhiteSpace(o.Jurisdiction)));
-        AddGroup(
-            "Non-Governmental Organizations",
-            _exercise.Organizations.Where(o => o.Level == OrganizationLevel.NonGovernmental));
-        AddGroup("Private Sector", _exercise.Organizations.Where(o => o.Level == OrganizationLevel.PrivateSector));
-        AddGroup(
-            "Other Participating Organizations",
-            _exercise.Organizations.Where(o => o.Level == OrganizationLevel.Unspecified));
-
-        return groups;
-    }
+        => CommonRegions.FillParticipantsTable(body, _exercise, SitManPlaceholders.FederalParticipant);
 
     // ---- Appendix D: acronyms ----
 
     private void FillAcronymsTable(Body body)
-    {
-        var rows = DocxRepeater.RowsContaining(body, SitManPlaceholders.Acronym);
-        if (rows.Count == 0)
-        {
-            return;
-        }
-
-        var table = rows[0].Ancestors<Table>().FirstOrDefault();
-        if (table is null)
-        {
-            return;
-        }
-
-        // FEMA already seeds the generic HSEEP terms (HSEEP, SitMan, TTX). Skip anything the
-        // template has covered so the appendix does not list the same acronym twice.
-        var alreadyListed = table.Elements<TableRow>()
-            .Except(rows)
-            .Select(row => DocxRepeater.CellParagraphs(row) is { Count: > 0 } cells
-                ? DocxPlaceholderFiller.ParagraphText(cells[0]).Trim()
-                : string.Empty)
-            .Where(text => text.Length > 0)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        var entries = ExerciseAcronyms.For(_exercise)
-            .Where(entry => !alreadyListed.Contains(entry.Acronym))
-            .ToList();
-
-        if (entries.Count == 0)
-        {
-            return;
-        }
-
-        DocxRepeater.Repeat(rows, entries, (clone, entry, _) =>
-        {
-            var cells = DocxRepeater.CellParagraphs(clone);
-            if (cells.Count < 2)
-            {
-                return;
-            }
-
-            DocxRepeater.SetText(cells[0], entry.Acronym);
-            DocxRepeater.SetText(cells[1], entry.Term);
-        });
-    }
+        => CommonRegions.FillAcronymsTable(body, _exercise, SitManPlaceholders.Acronym);
 }
