@@ -223,7 +223,7 @@ public class EegGeneratorTests
             .Select(f => (string)f.GetRawConstantValue()!)
             .ToHashSet(StringComparer.Ordinal);
 
-        Assert.Empty(actual.Where(p => !declared.Contains(p)));
-        Assert.Empty(declared.Where(p => !actual.Contains(p)));
+        Assert.All(actual, p => Assert.Contains(p, declared));
+        Assert.All(declared, p => Assert.Contains(p, actual));
     }
 }

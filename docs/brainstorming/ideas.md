@@ -3,7 +3,12 @@
 Informal back-and-forth. Newest at the top of each section. When something is settled, move it to the
 Decisions Log and mark it here as **Decided → F#/D#**.
 
-## Reusable roster / people library (2026-08-22, from Jim) — OPEN
+## Reusable roster / people library (2026-08-22, from Jim) — PARTLY DECIDED → D17
+**Update (2026-08-22):** the **per-exercise assignment slice is done (D17)** — `Participant` now carries
+`ExercisePosition` and `AssignedVenue`, and the C/E Handbook's controller/evaluator assignment matrix is
+filled from the roster (evaluator→capability was already covered by `EvaluationGuide`). **Still open:** the
+**persistent people library** (the "beforehand" address book you import from across exercises) — best done
+with the authoring UI, since it needs an import-from-library flow to be meaningful.
 Jim's idea: keep a **roster of people defined beforehand** that you draw from to staff an exercise, use
 for **assignments in the planning documents**, and reuse **during the exercise**. Feasible — and it's the
 piece the C/E Handbook is currently missing (the position→person→venue assignment matrix, and the

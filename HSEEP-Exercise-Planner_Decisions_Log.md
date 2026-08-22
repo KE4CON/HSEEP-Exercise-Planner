@@ -358,3 +358,14 @@ holds. `DocumentService.FileExtension` returns `.zip` for the EEGs.
   details are left as FEMA prompts (D15) — they are the evaluator's to complete during play.
 **This completes the full HSEEP document set:** all nine document types now generate from the one
 `Exercise` model.
+
+### D17 — Per-exercise assignment slice of the roster idea (C/E assignment matrix filled)
+Jim's reusable-roster idea (see `docs/brainstorming/ideas.md`) splits into a small per-exercise slice
+and a larger persistent people library. The per-exercise slice is done: `Participant` gained
+`ExercisePosition` (the exercise role, distinct from the day-job `Title`) and `AssignedVenue`, and the
+C/E Handbook's controller/evaluator **assignment matrix** is now filled from the roster (Name / Role /
+Position / Venue), replacing FEMA's sample rows — the section that D15 had left as a prompt for want of
+this data. Evaluator→capability needed no new field: `EvaluationGuide` already carries `EvaluatorId` +
+`CoreCapabilityId`. The new fields are optional, so persistence and existing exercises are unaffected.
+**Still open (deferred to the UI):** the persistent, cross-exercise people library you import from when
+staffing a new exercise — it needs an import flow to be meaningful, so it belongs with the authoring UI.

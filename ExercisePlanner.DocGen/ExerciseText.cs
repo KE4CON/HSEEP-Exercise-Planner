@@ -162,6 +162,23 @@ internal static class ExerciseText
         _ => value.ToString(CultureInfo.InvariantCulture)
     };
 
+    /// <summary>The doctrine display name of a participant role.</summary>
+    public static string RoleName(ParticipantRole role) => role switch
+    {
+        ParticipantRole.Player => "Player",
+        ParticipantRole.Controller => "Controller",
+        ParticipantRole.Evaluator => "Evaluator",
+        ParticipantRole.Facilitator => "Facilitator",
+        ParticipantRole.Observer => "Observer",
+        ParticipantRole.Actor => "Actor",
+        ParticipantRole.Simulator => "Simulator",
+        ParticipantRole.ExerciseDirector => "Exercise Director",
+        ParticipantRole.PlanningTeam => "Planning Team",
+        ParticipantRole.SeniorLeader => "Senior Leader",
+        ParticipantRole.Vip => "VIP",
+        _ => role.ToString()
+    };
+
     public static string JoinWithAnd(IReadOnlyList<string> items) => items.Count switch
     {
         0 => string.Empty,

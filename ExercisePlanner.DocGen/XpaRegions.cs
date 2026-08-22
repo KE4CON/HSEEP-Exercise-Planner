@@ -52,7 +52,7 @@ internal sealed class XpaRegions
                 [XpaPlaceholders.ParticipantName] = participant.Name,
                 [XpaPlaceholders.ParticipantPosition] = PositionOf(participant),
                 [XpaPlaceholders.ParticipantOrganization] = OrganizationOf(participant),
-                [XpaPlaceholders.ParticipantExerciseRole] = RoleName(participant.Role)
+                [XpaPlaceholders.ParticipantExerciseRole] = ExerciseText.RoleName(participant.Role)
             };
 
             // Substitute within the cloned row; the expected-level-of-play prompt is left in place.
@@ -61,7 +61,16 @@ internal sealed class XpaRegions
     }
 
     private static string PositionOf(Participant participant)
-        => string.IsNullOrWhiteSpace(participant.Title) ? RoleName(participant.Role) : participant.Title;
+    {
+        if (!string.IsNullOrWhiteSpace(participant.ExercisePosition))
+        {
+            return participant.ExercisePosition;
+        }
+
+        return string.IsNullOrWhiteSpace(participant.Title)
+            ? ExerciseText.RoleName(participant.Role)
+            : participant.Title;
+    }
 
     private string OrganizationOf(Participant participant)
     {
@@ -72,20 +81,4 @@ internal sealed class XpaRegions
 
         return _exercise.Organizations.FirstOrDefault(o => o.Id == id)?.Name ?? string.Empty;
     }
-
-    private static string RoleName(ParticipantRole role) => role switch
-    {
-        ParticipantRole.Player => "Player",
-        ParticipantRole.Controller => "Controller",
-        ParticipantRole.Evaluator => "Evaluator",
-        ParticipantRole.Facilitator => "Facilitator",
-        ParticipantRole.Observer => "Observer",
-        ParticipantRole.Actor => "Actor",
-        ParticipantRole.Simulator => "Simulator",
-        ParticipantRole.ExerciseDirector => "Exercise Director",
-        ParticipantRole.PlanningTeam => "Planning Team",
-        ParticipantRole.SeniorLeader => "Senior Leader",
-        ParticipantRole.Vip => "VIP",
-        _ => role.ToString()
-    };
 }
