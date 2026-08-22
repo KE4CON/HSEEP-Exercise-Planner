@@ -21,27 +21,15 @@ public class DocumentServiceTests
     };
 
     [Fact]
-    public void The_service_supports_every_document_except_the_EEGs()
+    public void The_service_supports_every_HSEEP_document_type()
     {
         var service = CreateService();
 
-        foreach (var type in new[]
+        foreach (var type in HseepDocumentSet.All)
         {
-            HseepDocumentType.SituationManual,
-            HseepDocumentType.ExercisePlan,
-            HseepDocumentType.ControllerEvaluatorHandbook,
-            HseepDocumentType.MasterScenarioEventsList,
-            HseepDocumentType.ExtentOfPlayAgreement,
-            HseepDocumentType.FacilitatorGuide,
-            HseepDocumentType.ParticipantFeedbackForm,
-            HseepDocumentType.AfterActionReportImprovementPlan
-        })
-        {
+            Assert.True(service.CanGenerate(type), $"{type} should be generatable.");
             Assert.Contains(type, service.SupportedDocuments);
         }
-
-        // EEGs are the one document still to come (one template per capability).
-        Assert.False(service.CanGenerate(HseepDocumentType.ExerciseEvaluationGuides));
     }
 
     [Fact]
@@ -55,12 +43,13 @@ public class DocumentServiceTests
         // Operations-based: the SitMan is not part of this exercise's set at all.
         Assert.DoesNotContain(plan, i => i.Type == HseepDocumentType.SituationManual);
 
-        // Required and generatable today.
+        // For a complex operations-based exercise, every required document is now generatable.
         foreach (var type in new[]
         {
             HseepDocumentType.ExercisePlan,
             HseepDocumentType.ControllerEvaluatorHandbook,
             HseepDocumentType.MasterScenarioEventsList,
+            HseepDocumentType.ExerciseEvaluationGuides,
             HseepDocumentType.ExtentOfPlayAgreement,
             HseepDocumentType.ParticipantFeedbackForm,
             HseepDocumentType.AfterActionReportImprovementPlan
@@ -69,10 +58,6 @@ public class DocumentServiceTests
             Assert.True(Item(type).IsRequired);
             Assert.True(Item(type).IsSupported);
         }
-
-        // Required by doctrine, but no generator yet — surfaced, not hidden.
-        Assert.True(Item(HseepDocumentType.ExerciseEvaluationGuides).IsRequired);
-        Assert.False(Item(HseepDocumentType.ExerciseEvaluationGuides).IsSupported);
     }
 
     [Fact]
@@ -100,14 +85,21 @@ public class DocumentServiceTests
     }
 
     [Fact]
-    public async Task Generating_an_unsupported_document_throws()
+    public async Task Generating_the_EEGs_produces_a_zip_of_per_capability_guides()
     {
         var service = CreateService();
 
         using var output = new MemoryStream();
+        await service.GenerateAsync(
+            SampleExercise.FullyPopulated(), HseepDocumentType.ExerciseEvaluationGuides, output);
 
-        await Assert.ThrowsAsync<NotSupportedException>(() =>
-            service.GenerateAsync(ComplexTabletop(), HseepDocumentType.ExerciseEvaluationGuides, output));
+        // A zip package with one guide per capability the exercise carries (two here).
+        Assert.True(IsZipPackage(output.ToArray()));
+
+        output.Position = 0;
+        using var archive = new System.IO.Compression.ZipArchive(output, System.IO.Compression.ZipArchiveMode.Read);
+        Assert.Equal(2, archive.Entries.Count);
+        Assert.All(archive.Entries, e => Assert.EndsWith(".docx", e.Name, StringComparison.Ordinal));
     }
 
     [Fact]
@@ -127,13 +119,14 @@ public class DocumentServiceTests
                     HseepDocumentType.ExercisePlan,
                     HseepDocumentType.ControllerEvaluatorHandbook,
                     HseepDocumentType.MasterScenarioEventsList,
+                    HseepDocumentType.ExerciseEvaluationGuides,
                     HseepDocumentType.ExtentOfPlayAgreement,
                     HseepDocumentType.ParticipantFeedbackForm,
                     HseepDocumentType.AfterActionReportImprovementPlan
                 },
                 types);
 
-            // Every reported file exists, is non-empty, and is a real package.
+            // Every reported file exists, is non-empty, and is a real package (docx/xlsx/zip all zip).
             foreach (var document in written)
             {
                 Assert.True(File.Exists(document.Path));
@@ -141,14 +134,13 @@ public class DocumentServiceTests
                 Assert.True(IsZipPackage(await File.ReadAllBytesAsync(document.Path)));
             }
 
-            // The MSEL is a spreadsheet; the rest are Word documents.
+            // The MSEL is a spreadsheet, the EEGs are a zip, the rest are Word documents.
             Assert.EndsWith(".xlsx", written.Single(w => w.Type == HseepDocumentType.MasterScenarioEventsList).Path,
+                StringComparison.Ordinal);
+            Assert.EndsWith(".zip", written.Single(w => w.Type == HseepDocumentType.ExerciseEvaluationGuides).Path,
                 StringComparison.Ordinal);
             Assert.EndsWith(".docx", written.Single(w => w.Type == HseepDocumentType.ExercisePlan).Path,
                 StringComparison.Ordinal);
-
-            // Unsupported required documents are not written.
-            Assert.DoesNotContain(written, w => w.Type == HseepDocumentType.ExerciseEvaluationGuides);
         }
         finally
         {
