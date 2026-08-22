@@ -54,7 +54,10 @@ public sealed class DocumentService
             new ExPlanGenerator(templateSource, names),
             new CehbGenerator(templateSource, names),
             new AarGenerator(templateSource, names),
-            new MselGenerator(names)
+            new MselGenerator(names),
+            new XpaGenerator(templateSource, names),
+            new FacilitatorGuideGenerator(templateSource, names),
+            new FeedbackFormGenerator(templateSource)
         ];
 
         _generators = generators.ToFrozenDictionary(g => g.DocumentType);
