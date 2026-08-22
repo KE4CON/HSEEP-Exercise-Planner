@@ -21,21 +21,27 @@ public class DocumentServiceTests
     };
 
     [Fact]
-    public void The_service_supports_exactly_the_five_implemented_documents()
+    public void The_service_supports_every_document_except_the_EEGs()
     {
         var service = CreateService();
 
-        Assert.Contains(HseepDocumentType.SituationManual, service.SupportedDocuments);
-        Assert.Contains(HseepDocumentType.ExercisePlan, service.SupportedDocuments);
-        Assert.Contains(HseepDocumentType.ControllerEvaluatorHandbook, service.SupportedDocuments);
-        Assert.Contains(HseepDocumentType.MasterScenarioEventsList, service.SupportedDocuments);
-        Assert.Contains(HseepDocumentType.AfterActionReportImprovementPlan, service.SupportedDocuments);
+        foreach (var type in new[]
+        {
+            HseepDocumentType.SituationManual,
+            HseepDocumentType.ExercisePlan,
+            HseepDocumentType.ControllerEvaluatorHandbook,
+            HseepDocumentType.MasterScenarioEventsList,
+            HseepDocumentType.ExtentOfPlayAgreement,
+            HseepDocumentType.FacilitatorGuide,
+            HseepDocumentType.ParticipantFeedbackForm,
+            HseepDocumentType.AfterActionReportImprovementPlan
+        })
+        {
+            Assert.Contains(type, service.SupportedDocuments);
+        }
 
-        // Not implemented yet.
+        // EEGs are the one document still to come (one template per capability).
         Assert.False(service.CanGenerate(HseepDocumentType.ExerciseEvaluationGuides));
-        Assert.False(service.CanGenerate(HseepDocumentType.ExtentOfPlayAgreement));
-        Assert.False(service.CanGenerate(HseepDocumentType.FacilitatorGuide));
-        Assert.False(service.CanGenerate(HseepDocumentType.ParticipantFeedbackForm));
     }
 
     [Fact]
@@ -55,6 +61,8 @@ public class DocumentServiceTests
             HseepDocumentType.ExercisePlan,
             HseepDocumentType.ControllerEvaluatorHandbook,
             HseepDocumentType.MasterScenarioEventsList,
+            HseepDocumentType.ExtentOfPlayAgreement,
+            HseepDocumentType.ParticipantFeedbackForm,
             HseepDocumentType.AfterActionReportImprovementPlan
         })
         {
@@ -63,16 +71,8 @@ public class DocumentServiceTests
         }
 
         // Required by doctrine, but no generator yet — surfaced, not hidden.
-        foreach (var type in new[]
-        {
-            HseepDocumentType.ExerciseEvaluationGuides,
-            HseepDocumentType.ExtentOfPlayAgreement,
-            HseepDocumentType.ParticipantFeedbackForm
-        })
-        {
-            Assert.True(Item(type).IsRequired);
-            Assert.False(Item(type).IsSupported);
-        }
+        Assert.True(Item(HseepDocumentType.ExerciseEvaluationGuides).IsRequired);
+        Assert.False(Item(HseepDocumentType.ExerciseEvaluationGuides).IsSupported);
     }
 
     [Fact]
@@ -127,6 +127,8 @@ public class DocumentServiceTests
                     HseepDocumentType.ExercisePlan,
                     HseepDocumentType.ControllerEvaluatorHandbook,
                     HseepDocumentType.MasterScenarioEventsList,
+                    HseepDocumentType.ExtentOfPlayAgreement,
+                    HseepDocumentType.ParticipantFeedbackForm,
                     HseepDocumentType.AfterActionReportImprovementPlan
                 },
                 types);
