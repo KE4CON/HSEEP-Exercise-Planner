@@ -36,8 +36,21 @@ public sealed record Participant
 
     public required ParticipantRole Role { get; init; }
 
-    /// <summary>Job title or exercise position (e.g. "Safety Controller").</summary>
+    /// <summary>Job title or day-job role (e.g. "Communications Manager").</summary>
     public string? Title { get; init; }
+
+    /// <summary>
+    /// The position the person fills <em>in the exercise</em> (e.g. "Safety Controller", "Lead
+    /// Evaluator") — distinct from their day-job <see cref="Title"/>. Fills the position column of the
+    /// C/E Handbook's controller/evaluator assignment matrix.
+    /// </summary>
+    public string? ExercisePosition { get; init; }
+
+    /// <summary>
+    /// The venue or function the person is assigned to during the exercise (e.g. "EOC", "Field
+    /// Site A"). Fills the venue column of the assignment matrix.
+    /// </summary>
+    public string? AssignedVenue { get; init; }
 
     /// <summary>References a <see cref="ParticipatingOrganization"/> — the org name is not copied.</summary>
     public Guid? OrganizationId { get; init; }

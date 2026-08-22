@@ -57,7 +57,9 @@ public class CehbGeneratorTests
             Role = ParticipantRole.Controller,
             OrganizationId = iema.Id,
             Email = "controller@example.org",
-            Phone = "815-555-0111"
+            Phone = "815-555-0111",
+            ExercisePosition = "Lead Controller",
+            AssignedVenue = "County EOC"
         };
 
         var evaluator = new Participant
@@ -66,7 +68,9 @@ public class CehbGeneratorTests
             Role = ParticipantRole.Evaluator,
             OrganizationId = ema.Id,
             Email = "evaluator@example.org",
-            Phone = "815-555-0122"
+            Phone = "815-555-0122",
+            ExercisePosition = "Communications Evaluator",
+            AssignedVenue = "Radio Room"
         };
 
         var simulator = new Participant
@@ -296,6 +300,19 @@ public class CehbGeneratorTests
         Assert.Contains("Jordan Blake", text, StringComparison.Ordinal);
         Assert.Contains("simcell@example.org", text, StringComparison.Ordinal);
         Assert.Contains("evaluator@example.org", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task The_assignment_matrix_lists_each_staff_member_with_position_and_venue()
+    {
+        using var output = await GenerateAsync(SampleExercise());
+        var text = TestTemplates.AllText(output);
+
+        // Exercise positions and venues from the roster reach the assignment matrix.
+        Assert.Contains("Lead Controller", text, StringComparison.Ordinal);
+        Assert.Contains("County EOC", text, StringComparison.Ordinal);
+        Assert.Contains("Communications Evaluator", text, StringComparison.Ordinal);
+        Assert.Contains("Radio Room", text, StringComparison.Ordinal);
     }
 
     [Fact]

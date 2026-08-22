@@ -40,7 +40,73 @@ internal sealed class CehbRegions
             [ParticipantRole.ExerciseDirector, ParticipantRole.Controller]);
         FillDirectory(body, "Simulation Cell Directory", [ParticipantRole.Simulator]);
         FillDirectory(body, "Evaluator Directory", [ParticipantRole.Evaluator]);
+
+        FillAssignmentMatrix(body);
     }
+
+    /// <summary>Roles that belong in the controller/evaluator assignment matrix.</summary>
+    private static readonly ParticipantRole[] AssignmentRoles =
+    [
+        ParticipantRole.ExerciseDirector,
+        ParticipantRole.Controller,
+        ParticipantRole.Evaluator,
+        ParticipantRole.Simulator,
+        ParticipantRole.Facilitator
+    ];
+
+    /// <summary>
+    /// Fills the controller/evaluator assignment matrix (Name / Role / Position / Venue) from the
+    /// roster, replacing FEMA's sample rows with the exercise's actual staff assignments.
+    /// </summary>
+    private void FillAssignmentMatrix(Body body)
+    {
+        var staff = _exercise.Participants.Where(p => AssignmentRoles.Contains(p.Role)).ToList();
+        if (staff.Count == 0)
+        {
+            return;
+        }
+
+        var table = FindTableAfterHeading(body, "sample list of controller and evaluator");
+        if (table is null)
+        {
+            return;
+        }
+
+        var rows = table.Elements<TableRow>().ToList();
+        if (rows.Count < 2)
+        {
+            return;
+        }
+
+        var prototype = rows[1];
+
+        foreach (var participant in staff)
+        {
+            var clone = (TableRow)prototype.CloneNode(deep: true);
+            prototype.InsertBeforeSelf(clone);
+
+            var cells = DocxRepeater.CellParagraphs(clone);
+            if (cells.Count < 4)
+            {
+                continue;
+            }
+
+            DocxRepeater.SetText(cells[0], participant.Name);
+            DocxRepeater.SetText(cells[1], ExerciseText.RoleName(participant.Role));
+            DocxRepeater.SetText(cells[2], PositionOf(participant));
+            DocxRepeater.SetText(cells[3], participant.AssignedVenue ?? string.Empty);
+        }
+
+        foreach (var sampleRow in rows.Skip(1))
+        {
+            sampleRow.Remove();
+        }
+    }
+
+    private static string PositionOf(Participant participant)
+        => string.IsNullOrWhiteSpace(participant.ExercisePosition)
+            ? participant.Title ?? string.Empty
+            : participant.ExercisePosition;
 
     /// <summary>
     /// Fills the contact table under <paramref name="headingContains"/> with the roster members whose
