@@ -46,6 +46,12 @@ public sealed partial class ExerciseDraft : ObservableObject
 
     public ObservableCollection<ParticipantDraft> Participants { get; } = [];
 
+    public ObservableCollection<InjectDraft> Injects { get; } = [];
+
+    public ObservableCollection<FindingDraft> Findings { get; } = [];
+
+    public ObservableCollection<CorrectiveActionDraft> CorrectiveActions { get; } = [];
+
     /// <summary>All exercise types, for the type picker.</summary>
     public static IReadOnlyList<ExerciseType> AllTypes => ExerciseTypes.All;
 
@@ -62,9 +68,13 @@ public sealed partial class ExerciseDraft : ObservableObject
     public Exercise ToExercise()
     {
         var objectives = Objectives.Select(o => o.ToObjective()).ToList();
+        var findings = Findings.Select(f => f.ToFinding()).ToList();
 
+        // Capabilities are implied by what references them — the objectives and the findings — so the
+        // mapping chain stays coherent without a separate capabilities step.
         var capabilityIds = objectives
             .SelectMany(o => o.CoreCapabilityIds)
+            .Concat(findings.Where(f => f.CoreCapabilityId is not null).Select(f => f.CoreCapabilityId!))
             .Distinct(StringComparer.Ordinal)
             .ToList();
 
@@ -97,6 +107,9 @@ public sealed partial class ExerciseDraft : ObservableObject
             Capabilities = [.. capabilities],
             Organizations = [.. Organizations.Select(o => o.ToOrganization())],
             Participants = [.. Participants.Select(p => p.ToParticipant())],
+            Injects = [.. Injects.Select(i => i.ToInject())],
+            Findings = [.. findings],
+            CorrectiveActions = [.. CorrectiveActions.Select(a => a.ToAction())],
             Scenario = _original.Scenario with
             {
                 Background = Blank(ScenarioBackground),
@@ -149,6 +162,21 @@ public sealed partial class ExerciseDraft : ObservableObject
         foreach (var participant in exercise.Participants)
         {
             draft.Participants.Add(ParticipantDraft.FromParticipant(participant));
+        }
+
+        foreach (var inject in exercise.Injects)
+        {
+            draft.Injects.Add(InjectDraft.FromInject(inject));
+        }
+
+        foreach (var finding in exercise.Findings)
+        {
+            draft.Findings.Add(FindingDraft.FromFinding(finding));
+        }
+
+        foreach (var action in exercise.CorrectiveActions)
+        {
+            draft.CorrectiveActions.Add(CorrectiveActionDraft.FromAction(action));
         }
 
         return draft;

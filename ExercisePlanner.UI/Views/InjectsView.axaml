@@ -1,0 +1,105 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="620"
+             x:Class="ExercisePlanner.UI.Views.InjectsView"
+             x:DataType="vm:InjectsViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <Grid ColumnDefinitions="300,16,*" MinHeight="420">
+
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add inject" Command="{Binding AddInjectCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveInjectCommand}"
+                            CommandParameter="{Binding SelectedInject}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Injects}" SelectedItem="{Binding SelectedInject}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:InjectDraft">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,4">
+                                <TextBlock Text="{Binding ScenarioMinutes, StringFormat='+{0}m'}"
+                                           FontWeight="SemiBold" Width="48" />
+                                <TextBlock Text="{Binding Synopsis}" TextWrapping="Wrap"
+                                           MaxWidth="210" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8"
+                        IsVisible="{Binding SelectedInject, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="3" HorizontalAlignment="Left">
+                    <TextBlock Text="Scenario time (minutes from StartEx)" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedInject.ScenarioMinutes}" Width="120" />
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Event synopsis" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedInject.Synopsis}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="52" />
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Controller instructions" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedInject.ControllerInstructions}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="44" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Responsible controller" FontWeight="SemiBold" />
+                        <ComboBox x:CompileBindings="False"
+                                  ItemsSource="{Binding Draft.Participants}"
+                                  SelectedValue="{Binding SelectedInject.ResponsibleControllerId}"
+                                  SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:ParticipantDraft">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Intended recipient" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedInject.IntendedRecipient}" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Expected response" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedInject.ExpectedResponse}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="44" />
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Exercises objective" FontWeight="SemiBold" />
+                    <ComboBox x:CompileBindings="False"
+                              ItemsSource="{Binding Draft.Objectives}"
+                              SelectedValue="{Binding SelectedInject.ObjectiveId}"
+                              SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ObjectiveDraft">
+                                <TextBlock Text="{Binding Statement}" TextWrapping="NoWrap" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Notes (planned vs. actual)" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedInject.Notes}" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" Text="Add an inject to get started." Foreground="#999"
+                       VerticalAlignment="Top"
+                       IsVisible="{Binding SelectedInject, Converter={x:Static ObjectConverters.IsNull}}" />
+
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>
