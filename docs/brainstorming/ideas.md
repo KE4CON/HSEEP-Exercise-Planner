@@ -27,9 +27,11 @@ AI drafting; this is the post-v1 shape.
 ## Reusable roster / people library (2026-08-22, from Jim) — PARTLY DECIDED → D17
 **Update (2026-08-22):** the **per-exercise assignment slice is done (D17)** — `Participant` now carries
 `ExercisePosition` and `AssignedVenue`, and the C/E Handbook's controller/evaluator assignment matrix is
-filled from the roster (evaluator→capability was already covered by `EvaluationGuide`). **Still open:** the
-**persistent people library** (the "beforehand" address book you import from across exercises) — best done
-with the authoring UI, since it needs an import-from-library flow to be meaningful.
+filled from the roster (evaluator→capability was already covered by `EvaluationGuide`).
+**Update (2026-08-22): the persistent people library is now done too** — `LibraryPerson` +
+`PeopleLibraryStore` (a local JSON address book under app-data), with the Organizations & People step
+able to save a roster member to the library and add library people into the exercise (copied in, so each
+exercise file stays self-contained). **This idea is fully delivered.**
 Jim's idea: keep a **roster of people defined beforehand** that you draw from to staff an exercise, use
 for **assignments in the planning documents**, and reuse **during the exercise**. Feasible — and it's the
 piece the C/E Handbook is currently missing (the position→person→venue assignment matrix, and the
