@@ -1,0 +1,105 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:infra="using:ExercisePlanner.UI.Infrastructure"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="800"
+             x:Class="ExercisePlanner.UI.Views.BasicsView"
+             x:DataType="vm:BasicsViewModel">
+
+    <StackPanel Spacing="14" MaxWidth="640" HorizontalAlignment="Left">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Exercise name" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.Name}" Watermark="e.g. Cascading Outage 2026" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Exercise type" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{x:Static models:ExerciseDraft.AllTypes}"
+                      SelectedItem="{Binding Draft.Type}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:CompileBindings="False">
+                        <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <CheckBox Content="This is a complex exercise (needs the conditional documents)"
+                      IsChecked="{Binding Draft.IsComplex}" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Purpose (one plain sentence — what is this exercise about?)" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.Purpose}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="52" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Scope (who plays, what is covered)" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.Scope}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="52" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,16,*">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Start date" FontWeight="SemiBold" />
+                <DatePicker SelectedDate="{Binding Draft.StartDate}" HorizontalAlignment="Left" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+                <TextBlock Text="End date" FontWeight="SemiBold" />
+                <DatePicker SelectedDate="{Binding Draft.EndDate}" HorizontalAlignment="Left" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Location" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.Location}" Watermark="e.g. McHenry County EOC, Woodstock, IL" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Sponsor organization" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.SponsorOrganization}" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Threat or hazard" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Draft.ThreatOrHazard}"
+                     Watermark="e.g. Technological / long-duration power outage" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Mission areas" FontWeight="SemiBold" />
+            <ItemsControl ItemsSource="{Binding Draft.MissionAreas}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:MissionAreaChoice">
+                        <CheckBox Content="{Binding Name}" IsChecked="{Binding Selected}" Margin="0,0,16,0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Handling / protective marking" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{x:Static models:ExerciseDraft.AllHandlings}"
+                      SelectedItem="{Binding Draft.Handling}" HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:CompileBindings="False">
+                        <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Text="{Binding Draft.CustomHandlingText}"
+                     Watermark="Custom marking wording (only used when handling is Custom)" />
+        </StackPanel>
+
+    </StackPanel>
+
+</UserControl>

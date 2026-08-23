@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1040" d:DesignHeight="700"
+        x:Class="ExercisePlanner.UI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1040" Height="700" MinWidth="820" MinHeight="560"
+        Title="{Binding Title}">
+
+    <DockPanel>
+
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Background="#1F3864" Padding="12,8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="HSEEP Exercise Planner" Foreground="White" FontSize="16"
+                           FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <Button Content="New" Command="{Binding NewCommand}" />
+                <Button Content="Open…" Command="{Binding OpenCommand}" />
+                <Button Content="Save" Command="{Binding SaveCommand}" />
+                <Button Content="Save As…" Command="{Binding SaveAsCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Background="#EEF1F6" Padding="12,6"
+                BorderBrush="#D0D7E2" BorderThickness="0,1,0,0">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#333" />
+        </Border>
+
+        <!-- Step navigation -->
+        <Border DockPanel.Dock="Left" Width="230" Background="#F5F7FA"
+                BorderBrush="#D0D7E2" BorderThickness="0,0,1,0">
+            <ListBox ItemsSource="{Binding Steps}" SelectedItem="{Binding CurrentStep}"
+                     Background="Transparent" Padding="6">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StepViewModel">
+                        <StackPanel Margin="4,6">
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" />
+                            <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#666"
+                                       TextWrapping="Wrap" MaxWidth="190" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Current step -->
+        <ScrollViewer>
+            <ContentControl Content="{Binding CurrentStep}" Margin="20" />
+        </ScrollViewer>
+
+    </DockPanel>
+
+</Window>

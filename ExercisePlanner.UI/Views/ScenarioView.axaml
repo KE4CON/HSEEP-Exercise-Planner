@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="560"
+             x:Class="ExercisePlanner.UI.Views.ScenarioView"
+             x:DataType="vm:ScenarioViewModel">
+
+    <StackPanel Spacing="14" MaxWidth="720" HorizontalAlignment="Left">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Background (participant-facing)" FontWeight="SemiBold" />
+            <TextBlock Text="A short overview safe for the SitMan and ExPlan — what happened, in a few sentences."
+                       FontSize="11" Foreground="#777" TextWrapping="Wrap" />
+            <TextBox Text="{Binding Draft.ScenarioBackground}" AcceptsReturn="True" TextWrapping="Wrap"
+                     MinHeight="120" />
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Detailed ground truth (control &amp; evaluation staff only)" FontWeight="SemiBold" />
+            <TextBlock Text="The full scenario for the C/E Handbook and the EEG/AAR — never shown to players."
+                       FontSize="11" Foreground="#777" TextWrapping="Wrap" />
+            <TextBox Text="{Binding Draft.ScenarioDetailedNarrative}" AcceptsReturn="True" TextWrapping="Wrap"
+                     MinHeight="160" />
+        </StackPanel>
+
+    </StackPanel>
+
+</UserControl>
