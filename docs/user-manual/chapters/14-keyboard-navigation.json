@@ -1,0 +1,83 @@
+{
+  "order": 14,
+  "title": "Keyboard & Navigation Reference",
+  "subtitle": "How to move around the app, and the standard keys that work in every form.",
+  "in_this_chapter": [
+    "The navigation model: toolbar, steps, forms",
+    "Standard keys that work everywhere",
+    "The full menu / button reference"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Everything is reachable by mouse and by the standard keys your operating system already uses — **Tab** to move between fields, **Space** to toggle a checkbox, **Enter** for a new line in the multi-line boxes, and the usual copy/paste. There are no special shortcuts to memorize."
+      }
+    },
+    {
+      "h1": "The navigation model"
+    },
+    {
+      "p": "The app has one window and three interactive regions. You never leave the window; you move between steps in the left list, and act with the toolbar at the top."
+    },
+    {
+      "table": {
+        "headers": ["Region", "How you use it"],
+        "rows": [
+          ["**Toolbar** (top)", "Click a button: New, New from example, Open…, Save, Save As…. These act on the whole exercise."],
+          ["**Step list** (left)", "Click a step to open it. Use the mouse, or click a step then use the **arrow keys** to move between steps once the list has focus."],
+          ["**Form** (center)", "Click into a field and type. **Tab** moves to the next field; **Shift+Tab** moves back."]
+        ],
+        "widths": [1.7, 4.8]
+      }
+    },
+    {
+      "h1": "Standard keys that work everywhere"
+    },
+    {
+      "table": {
+        "headers": ["Key", "What it does"],
+        "rows": [
+          ["**Tab** / **Shift+Tab**", "Move to the next / previous field or control."],
+          ["**Space**", "Toggle the focused checkbox (for example a mission area, or “This is a complex exercise”); open a focused dropdown."],
+          ["**Up / Down arrows**", "Move the selection in a list (steps, objectives, roster, injects, …) or a dropdown."],
+          ["**Enter**", "In a multi-line box (Purpose, Scope, key issues, questions, synopsis, …), start a new line — one item per line where the field expects a list."],
+          ["**Ctrl+C / Ctrl+V / Ctrl+X**", "Copy / paste / cut in any text field (⌘C / ⌘V / ⌘X on a Mac)."],
+          ["**Ctrl+A**", "Select all text in the focused field (⌘A on a Mac)."],
+          ["**Home / End**, **PageUp / PageDown**", "Move within a text field or scroll a long form."]
+        ],
+        "widths": [2.0, 4.5]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NO CUSTOM SHORTCUTS YET",
+        "text": "This version has no app-specific keyboard shortcuts (for example there is no Ctrl+S to save yet) — use the toolbar's **Save** button. Custom shortcuts are a possible future enhancement."
+      }
+    },
+    {
+      "h1": "Full button reference"
+    },
+    {
+      "table": {
+        "headers": ["Where", "Button / control", "What it does"],
+        "rows": [
+          ["Toolbar", "**New**", "Start a fresh, empty exercise (replaces the current one — save first)."],
+          ["Toolbar", "**New from example**", "Load the complete worked example to learn from or adapt."],
+          ["Toolbar", "**Open…**", "Open a saved **.hseep** exercise."],
+          ["Toolbar", "**Save** / **Save As…**", "Save the exercise; Save As… writes a new copy."],
+          ["Most steps", "**Add … / Remove**", "Add or remove an item in that step's list (objective, organization, person, module, agenda item, inject, finding, action)."],
+          ["Objectives", "**Suggest** / capability chips", "Suggest capabilities from the objective; click a chip to add it."],
+          ["Organizations & People", "**Save this person to my library** / **Add to roster** / **Remove**", "Move people between the exercise roster and your reusable library."],
+          ["Findings", "**Refresh tracker**", "Recompute the open/completed/overdue summary."],
+          ["Generate", "**Re-check**", "Refresh the checks and the document plan."],
+          ["Generate", "**Also generate optional documents**", "Include optional documents when generating."],
+          ["Generate", "**Choose folder & generate…**", "Pick a folder and write the documents."]
+        ],
+        "widths": [1.6, 2.4, 2.5]
+      }
+    }
+  ]
+}

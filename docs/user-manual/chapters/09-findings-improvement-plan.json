@@ -1,0 +1,119 @@
+{
+  "order": 9,
+  "title": "The Findings & Improvement Plan Step",
+  "subtitle": "Capture after-action findings and track corrective actions to closure.",
+  "in_this_chapter": [
+    "In a nutshell: findings become tracked corrective actions",
+    "Adding findings and what each field means",
+    "Adding corrective actions with owner, due date, and status",
+    "Reading the tracker summary"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "After the exercise, record what worked and what to improve as **findings**. Turn each area for improvement into a **corrective action** with an owner, a due date, and a status. The app builds the After-Action Report / Improvement Plan from these, and tracks the actions to closure — even across exercises."
+      }
+    },
+    {
+      "h1": "The two halves of the step"
+    },
+    {
+      "p": "The step has two sections stacked: **Findings** at the top and the **Improvement Plan (corrective actions)** below it. Each works as a list with **Add** and **Remove** buttons and an editor for the selected item. Between them sits a live **tracker summary**."
+    },
+    {
+      "screenshot": "The Findings & Improvement Plan step: the findings list and editor above, the corrective actions list and editor below, with the tracker summary line between them."
+    },
+    {
+      "h1": "Findings"
+    },
+    {
+      "p": "A **finding** is one observation from the exercise — either a strength or an area for improvement. Click **Add finding**, then fill in the editor:"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Kind**", "**Strength** (something that went well) or **Area for Improvement** (a gap to fix). Only areas for improvement drive corrective actions.", "Area for Improvement"],
+          ["**Observation**", "State the problem or the strength plainly — no recommendation here; that goes in the corrective action.", "The backup radio net took 41 minutes to establish."],
+          ["**Analysis / root cause**", "Optional — why it happened.", "The backup repeater's power hadn't been tested since installation."],
+          ["**Objective**", "The objective this finding relates to (from your objectives).", "Establish backup communications…"],
+          ["**Core capability**", "The capability the finding is about (from the 32).", "Operational Communications"],
+          ["**Reference**", "A supporting plan, policy, procedure, or authority.", "County EOP, Annex B"]
+        ],
+        "widths": [1.6, 3.5, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "OBSERVATION vs. ACTION",
+        "text": "Keep the **Observation** about *what happened* (“the net took 41 minutes”). Put *what to do about it* (“test the repeater quarterly”) in a **corrective action** below. HSEEP separates these on purpose, and so does the AAR/IP."
+      }
+    },
+    {
+      "h1": "Corrective actions (the Improvement Plan)"
+    },
+    {
+      "p": "Each area-for-improvement finding gets one or more **corrective actions** — the specific fixes, each with an owner and a due date. Click **Add action**, then fill in the editor:"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Answers finding**", "Which finding this action addresses (pick from your findings).", "The backup radio net took 41 minutes…"],
+          ["**Corrective action**", "The specific fix.", "Test the backup repeater's power quarterly."],
+          ["**Responsible organization**", "Who owns the fix (from your organizations).", "ESV RACES/ARES"],
+          ["**Point of contact**", "The named person accountable.", "Radio Officer"],
+          ["**Status**", "Not Started, In Progress, Completed, or Cancelled.", "In Progress"],
+          ["**Due date**", "The target date. Pick from the calendar.", "December 31, 2026"],
+          ["**Completed on**", "The date it was finished — set automatically in spirit when you mark it Completed; fill it in when done.", "(blank until done)"],
+          ["**Notes**", "Any extra detail.", "First test scheduled for October."]
+        ],
+        "widths": [1.7, 3.4, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "TRACKED TO CLOSURE — ACROSS EXERCISES",
+        "text": "Corrective actions outlive the exercise that raised them. The app can track them across every exercise you build, so an action from last quarter's tabletop stays visible until it is Completed or Cancelled."
+      }
+    },
+    {
+      "h1": "The tracker summary"
+    },
+    {
+      "p": "Between the two sections is a one-line **tracker summary** — for example “3 action(s): 2 open, 1 completed, 0 cancelled — 1 overdue.” Click **Refresh tracker** to recompute it after you add or change actions. “Overdue” means an open action whose due date has passed as of today."
+    },
+    {
+      "table": {
+        "headers": ["Status", "Counts as", "Means"],
+        "rows": [
+          ["**Not Started**", "Open", "Accepted but not begun."],
+          ["**In Progress**", "Open", "Being worked."],
+          ["**Completed**", "Closed", "Done — best paired with a Completed-on date."],
+          ["**Cancelled**", "Closed", "Closed without completing."]
+        ],
+        "widths": [1.6, 1.4, 3.5]
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["A strength appeared in the Improvement Plan matrix", "It shouldn't — only **Area for Improvement** findings feed the matrix. Check the finding's **Kind**."],
+          ["The tracker summary looks stale", "Click **Refresh tracker** after adding or editing actions."],
+          ["Generate warns “completed but has no completion date”", "Set the **Completed on** date for any action marked **Completed**."],
+          ["The “Answers finding” dropdown is empty", "Add at least one **finding** first; corrective actions attach to findings."],
+          ["An action shows as overdue unexpectedly", "“Overdue” = open and past its **Due date** as of today. Update the status or the due date."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

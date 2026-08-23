@@ -1,0 +1,138 @@
+{
+  "order": 4,
+  "title": "The Organizations & People Step",
+  "subtitle": "List the participating organizations and the roster, and reuse people across exercises.",
+  "in_this_chapter": [
+    "In a nutshell: who is taking part",
+    "Adding organizations and what each field means",
+    "Building the roster, including exercise positions and venues",
+    "Saving people to your library and reusing them"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "List the **organizations** taking part, then the **people** on the roster. Roles, positions, and venues you set here feed the participant lists and the controller/evaluator assignments in the documents. Save people to your **library** once, and add them to any future exercise without retyping."
+      }
+    },
+    {
+      "h1": "The layout of the step"
+    },
+    {
+      "p": "The step has three areas, stacked: **Participating organizations** at the top, the **Roster** in the middle, and **My people library** at the bottom. Organizations and Roster each work the same way — a list on the left with **Add** and **Remove** buttons, and an editor on the right for the selected item."
+    },
+    {
+      "screenshot": "The Organizations & People step showing the organizations list, the roster list with a selected person's editor, and the people library panel at the bottom."
+    },
+    {
+      "h1": "Participating organizations"
+    },
+    {
+      "p": "Click **Add** under the organizations list to create one, then fill in its editor:"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Name**", "The organization's full name.", "McHenry County Emergency Management Agency"],
+          ["**Acronym**", "Its short form, if any. Used in the acronym appendix and in parentheses after the name.", "MCEMA"],
+          ["**Level**", "Which level of government or sector it belongs to (see below). Groups the participant appendix.", "Local"],
+          ["**Jurisdiction**", "For a **Local** organization, the named jurisdiction it belongs to. This fills FEMA's “Jurisdiction A/B” headings.", "McHenry County"]
+        ],
+        "widths": [1.4, 3.7, 1.4]
+      }
+    },
+    {
+      "p": "The **Level** dropdown offers: Federal, State, Tribal, Territorial, Local, Non-Governmental, Private Sector, and Unspecified. In the generated participant appendix, organizations are grouped by level, and **Local** ones are gathered under their named **Jurisdiction** — so setting the level and jurisdiction produces a properly organized list automatically."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "ACRONYMS FILL THEMSELVES",
+        "text": "You do not maintain an acronym list. The app builds each document's acronym appendix from the organization acronyms you enter here (plus the exercise type's abbreviation), skipping any FEMA already seeds."
+      }
+    },
+    {
+      "h1": "The roster"
+    },
+    {
+      "p": "Click **Add** under the roster list to add a person, then fill in the editor. The roster feeds participant lists, the controller/evaluator directories, and the assignment matrix in the Controller/Evaluator Handbook."
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Name**", "The person's name.", "Sam Okafor"],
+          ["**Role**", "Their HSEEP role in the exercise (see below).", "Controller"],
+          ["**Organization**", "Which participating organization they belong to (pick from the ones you added above).", "McHenry County EMA"],
+          ["**Exercise position**", "The position they fill *in the exercise*, distinct from their day job — fills the C/E assignment matrix.", "Lead Controller"],
+          ["**Assigned venue**", "Where they are assigned during the exercise.", "County EOC"],
+          ["**Job title**", "Their normal day-job title.", "Communications Manager"],
+          ["**Email / Phone**", "Contact details — used in the staff directories.", "controller@example.org"]
+        ],
+        "widths": [1.5, 3.6, 1.4]
+      }
+    },
+    {
+      "p": "The **Role** dropdown offers the HSEEP roles: Player, Controller, Evaluator, Facilitator, Observer, Actor, Simulator, Exercise Director, Planning Team, Senior Leader, and VIP. Roles decide where a person appears: for example, controllers and the exercise director fill the **Controller Directory** and the assignment matrix, evaluators fill the **Evaluator Directory**, simulators fill the **Simulation Cell Directory**, and players never appear among the control/evaluation staff."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "POSITIONS DRIVE THE ASSIGNMENT MATRIX",
+        "text": "The **Exercise position** and **Assigned venue** are what fill the Controller/Evaluator Handbook's assignment matrix (Name · Role · Position · Venue). If you leave the position blank, the app falls back to the person's job title."
+      }
+    },
+    {
+      "h1": "Your people library"
+    },
+    {
+      "p": "The **My people library** panel at the bottom is a reusable address book that persists across exercises, so you never retype the same people. It is stored privately on your own computer."
+    },
+    {
+      "h2": "Saving a person to the library"
+    },
+    {
+      "steps": [
+        "Select a person in the roster so their editor is showing.",
+        "Click **Save this person to my library** beneath the editor.",
+        "They appear in the **My people library** panel. Saving the same person again updates their saved entry rather than duplicating it."
+      ]
+    },
+    {
+      "h2": "Adding a library person to this exercise"
+    },
+    {
+      "steps": [
+        "Find the person in the **My people library** list.",
+        "Click **Add to roster** next to their name. They are copied into this exercise's roster, and the app matches them to an existing organization by name if it can.",
+        "Set their **Role**, **Exercise position**, and **Assigned venue** for *this* exercise — those are specific to each exercise and are not stored in the library.",
+        "To remove someone from the library permanently, click **Remove** next to their name (this does not affect any exercise that already used them)."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "COPIED IN, NOT LINKED",
+        "text": "Adding from the library **copies** the person into your exercise, so each exercise file stays self-contained. Editing them in one exercise does not change the library entry or any other exercise; update the library with **Save this person to my library** when you want the change kept for next time."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["A person isn't showing in the participant appendix", "The appendix lists **organizations**, not individuals. Make sure the person's organization is added and has a **Level** set; add people to the roster for the staff directories."],
+          ["A controller/evaluator isn't in the C/E directory or matrix", "Check their **Role** — only control/evaluation roles appear in those tables. Players and observers do not."],
+          ["The assignment matrix shows a job title, not a position", "Set the person's **Exercise position**; the matrix uses it, falling back to the job title when it is blank."],
+          ["“Add to roster” didn't set the organization", "The app matches by organization **name**. Add the matching organization first (same spelling), or set the person's Organization by hand after adding them."],
+          ["My library looks empty on a new computer", "The library lives on each computer. Copy your **people-library.json** file across (its location is in the Installation Guide), or save people again on the new machine."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

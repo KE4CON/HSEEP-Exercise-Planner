@@ -1,0 +1,57 @@
+{
+  "order": 13,
+  "title": "Glossary",
+  "subtitle": "Every HSEEP term the app uses, in plain language.",
+  "in_this_chapter": [
+    "Plain-language definitions of every term",
+    "The same glossary is built into the app (the Help step)"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "ALSO IN THE APP",
+        "text": "This same glossary is built into the app as the **Help & glossary** step, so a definition is always one click away while you work."
+      }
+    },
+    {
+      "h1": "Terms"
+    },
+    {
+      "table": {
+        "headers": ["Term", "Plain-language meaning"],
+        "rows": [
+          ["**HSEEP**", "Homeland Security Exercise and Evaluation Program — FEMA's standard way to plan, run, and learn from preparedness exercises. This app follows it so your documents come out doctrine-correct."],
+          ["**Exercise type**", "How the exercise is run, simplest to most involved: Seminar, Workshop, Tabletop, Game (discussion-based), then Drill, Functional, Full-Scale (operations-based). The type decides which documents you need."],
+          ["**Discussion-based**", "An exercise that talks through a scenario — led by a facilitator, built around a Situation Manual."],
+          ["**Operations-based**", "An exercise that actually does things in real time — driven by a Master Scenario Events List."],
+          ["**Complex exercise**", "A larger exercise that needs the conditional documents (C/E Handbook, MSEL, EEGs) even when it is discussion-based. Set by a checkbox on the Basics step."],
+          ["**Objective**", "One clear thing you want the exercise to achieve, written SMART: Specific, Measurable, Achievable, Relevant, Time-bound."],
+          ["**SMART**", "The five qualities of a good objective: Specific, Measurable, Achievable, Relevant, Time-bound."],
+          ["**Core capability**", "One of the 32 national capabilities (like Operational Communications). Each objective ties to the capability it exercises; the app suggests likely ones from your wording."],
+          ["**Capability target**", "The performance standard a capability is held to during the exercise."],
+          ["**Critical task**", "A specific action an evaluator watches for under a capability. Critical tasks drive the EEGs and the MSEL."],
+          ["**Mission areas**", "The five phases of emergency management: Prevention, Protection, Mitigation, Response, Recovery."],
+          ["**SitMan (Situation Manual)**", "The participant handbook for a discussion-based exercise."],
+          ["**ExPlan (Exercise Plan)**", "The “how it runs” document for an operations-based exercise, for players and observers."],
+          ["**C/E Handbook**", "Controller/Evaluator Handbook — the control and evaluation staff's guide, with the full scenario and assignments."],
+          ["**MSEL**", "Master Scenario Events List — the timed injects that drive an operations-based exercise, in scenario-time order."],
+          ["**Inject**", "One scripted event delivered during play, with who delivers it and the response you expect."],
+          ["**EEG**", "Exercise Evaluation Guide — an evaluator's data-collection form for one capability."],
+          ["**AAR/IP**", "After-Action Report / Improvement Plan — what happened, what to improve, and the corrective actions to fix each gap."],
+          ["**Finding**", "An observation from the exercise: a strength or an area for improvement."],
+          ["**Corrective action**", "A specific fix for an area for improvement, with an owner and a due date, tracked to closure."],
+          ["**Extent of Play Agreement**", "A short agreement with a participating organization about how far it will play."],
+          ["**Facilitator Guide**", "A script for running a discussion-based exercise's slide deck."],
+          ["**Functional group**", "How the room is split for discussion (e.g. Radio Room, Public Information)."],
+          ["**Participant role**", "A person's part in the exercise: Player, Controller, Evaluator, Facilitator, Observer, Actor, Simulator, Exercise Director, Planning Team, Senior Leader, or VIP."],
+          ["**FOUO / CUI**", "Handling markings for sensitive material: For Official Use Only / Controlled Unclassified Information. The app stamps them; it never publishes or sends anything."],
+          ["**StartEx**", "The start of exercise play — scenario times in the MSEL are measured in minutes from StartEx."],
+          ["**Enter once, generate all**", "The idea behind this app: enter the exercise information one time, and it fills every HSEEP document for you."],
+          ["**.hseep file**", "The single file that holds one whole exercise — safe to copy, back up, or move."]
+        ],
+        "widths": [1.8, 4.7]
+      }
+    }
+  ]
+}

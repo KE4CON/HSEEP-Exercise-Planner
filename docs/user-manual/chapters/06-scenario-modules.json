@@ -1,0 +1,97 @@
+{
+  "order": 6,
+  "title": "The Scenario Modules Step",
+  "subtitle": "Break a discussion-based exercise into modules with key issues and discussion questions.",
+  "in_this_chapter": [
+    "In a nutshell: modules build the Situation Manual",
+    "Adding modules and what each field means",
+    "Writing key issues and discussion questions",
+    "When you can skip this step"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "For a tabletop, workshop, or seminar, break play into **modules** — each a slice of the scenario with its **key issues** and **discussion questions**. These become the module sections of the Situation Manual. Operations-based exercises use the **MSEL** instead and can skip this step."
+      }
+    },
+    {
+      "h1": "What a module is"
+    },
+    {
+      "p": "A discussion-based exercise usually moves through the scenario in stages — for example “The lights go out,” then “Warning the public.” Each stage is a **module**: a short slice of the scenario, the **key issues** it raises, and the **discussion questions** the facilitator puts to the room. The app turns each module into its own section in the Situation Manual."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IS THIS STEP FOR ME?",
+        "text": "Modules are for **discussion-based** exercises (Seminar, Workshop, Tabletop, Game). If you are running an operations-based exercise (Drill, Functional, Full-Scale), skip this step and use the **MSEL (injects)** step instead."
+      }
+    },
+    {
+      "h1": "The layout of the step"
+    },
+    {
+      "p": "A **list of modules** on the left, with **Add module** and **Remove** buttons, and an editor on the right for the selected module."
+    },
+    {
+      "screenshot": "The Scenario Modules step with the module list on the left and the title, key issues, and discussion questions boxes on the right."
+    },
+    {
+      "h1": "Adding a module"
+    },
+    {
+      "steps": [
+        "Click **Add module**. A new module appears in the list and opens in the editor.",
+        "Give it a **Module title** — a short name for this stage of the scenario.",
+        "Fill in **Key issues**, one per line.",
+        "Fill in **Discussion questions**, one per line.",
+        "Add more modules with **Add module**, in the order you want them to run. Remove the selected one with **Remove** (no undo)."
+      ]
+    },
+    {
+      "h1": "The fields"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / how to fill it", "Example"],
+        "rows": [
+          ["**Module title**", "A short name for this stage of the scenario.", "The lights go out"],
+          ["**Key issues (one per line)**", "The short points that summarize what just happened and what players must grapple with. Put each on its own line.", "The EOC is on generator power.\\nCellular service cannot be relied on."],
+          ["**Discussion questions (one per line)**", "The questions the facilitator asks the room during this module. One per line.", "What is the backup path to each agency?\\nWho staffs the radio room?"]
+        ],
+        "widths": [1.9, 3.2, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "ONE PER LINE",
+        "text": "In the **Key issues** and **Discussion questions** boxes, press Enter between items — each line becomes its own bullet or numbered question in the Situation Manual. Blank lines are ignored."
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "KEEPING IT SIMPLE",
+        "text": "The step keeps discussion questions as one shared set per module (asked of everyone). Grouping questions by functional group, and per-module timed scenario events, are handled in the generated template's prompts — the app preserves any such detail already in an exercise you opened, and leaves FEMA's prompts where you have not filled them in."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["My Situation Manual has empty module sections", "Add modules here and give each key issues and questions. Empty modules leave FEMA's prompts in place so the document is still a usable draft."],
+          ["Questions all ran together on one line", "Put each question on its **own line** (press Enter between them) in the Discussion questions box."],
+          ["I don't see this step's output in my documents", "Modules feed the **Situation Manual**, which is a discussion-based document. Operations-based exercise types don't generate a SitMan — that is expected."],
+          ["I removed a module by mistake", "There is no undo. Re-add it, or if unsaved, reopen your last save. Save frequently."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "order": 8,
+  "title": "The MSEL (Injects) Step",
+  "subtitle": "The timed injects that drive an operations-based exercise, in scenario-time order.",
+  "in_this_chapter": [
+    "In a nutshell: the scripted events that drive play",
+    "Adding injects and what each field means",
+    "Scenario time, and how injects are ordered",
+    "Linking an inject to its controller and objective"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "The **Master Scenario Events List (MSEL)** is the ordered list of **injects** — scripted events delivered during play. Each inject has a scenario time, a synopsis, and can name the controller who delivers it and the objective it exercises. The app writes them, sorted by time, into a spreadsheet MSEL. Discussion-based exercises use **Scenario modules** instead and can skip this step."
+      }
+    },
+    {
+      "h1": "What the MSEL is"
+    },
+    {
+      "p": "In an operations-based exercise, play is driven by **injects**: “the primary repeater goes off the air,” “the water utility requests a boil order,” and so on. The MSEL is the master list of those events in the order they occur. Controllers work from it during the exercise. The app generates the MSEL as an **Excel spreadsheet** so control staff can sort and filter it live."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IS THIS STEP FOR ME?",
+        "text": "The MSEL is for **operations-based** exercises (Drill, Functional, Full-Scale), and for complex tabletops/games. Simple discussion-based exercises drive play through **Scenario modules** instead."
+      }
+    },
+    {
+      "h1": "The layout of the step"
+    },
+    {
+      "p": "A **list of injects** on the left — each showing its scenario time and synopsis — with **Add inject** and **Remove** buttons, and an editor on the right for the selected inject."
+    },
+    {
+      "screenshot": "The MSEL step with the inject list on the left (times and synopses) and the inject editor on the right."
+    },
+    {
+      "h1": "Adding an inject"
+    },
+    {
+      "steps": [
+        "Click **Add inject**. A new inject appears, pre-set a few minutes after the last one, and opens in the editor.",
+        "Set the **Scenario time (minutes from StartEx)** — how many minutes after the start of play this inject occurs.",
+        "Write the **Event synopsis** — what happens.",
+        "Fill in the optional fields: controller instructions, responsible controller, intended recipient, expected response, the objective it exercises, and notes.",
+        "Add more with **Add inject**. Remove the selected one with **Remove** (no undo)."
+      ]
+    },
+    {
+      "h1": "The fields"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Scenario time (minutes from StartEx)**", "Minutes after the start of play. Stored as an offset, so the MSEL survives a change of exercise date. Injects are listed and generated in time order.", "0, 25, 70"],
+          ["**Event synopsis**", "What the inject is — the event delivered to players.", "Cellular service fails countywide."],
+          ["**Controller instructions**", "What the controller does to deliver the inject.", "Call the EOC on the control line."],
+          ["**Responsible controller**", "The controller who delivers it — chosen from your roster.", "Sam Okafor"],
+          ["**Intended recipient**", "The player or position the inject is aimed at.", "Radio Room"],
+          ["**Expected response**", "What you expect players to do in response.", "Radio room activates the backup net."],
+          ["**Exercises objective**", "The objective this inject drives — chosen from your objectives. This also counts toward capability coverage.", "Establish backup communications…"],
+          ["**Notes (planned vs. actual)**", "Free notes — for example planned versus what actually happened.", "Planned."]
+        ],
+        "widths": [1.9, 3.2, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "SCENARIO TIME, NOT CLOCK TIME",
+        "text": "Enter **minutes from the start of play** (StartEx), not a clock time. Inject one is usually 0; a later event might be 25 or 70. Because these are offsets, moving the exercise to a different date needs no changes to the MSEL."
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "LINK THE OBJECTIVE",
+        "text": "Setting **Exercises objective** on your injects is what lets the app confirm each capability is actually exercised. On the Generate step, a capability that no inject drives is flagged — so linking objectives here clears those coverage warnings."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["Injects are in the wrong order", "They sort by **Scenario time**. Adjust the minutes; the list and the generated MSEL reorder automatically."],
+          ["The controller dropdown is empty", "Add people to the **roster** first (Organizations & People). Controllers you add there appear here."],
+          ["The objective dropdown is empty", "Add objectives first (Objectives step); they populate the **Exercises objective** dropdown."],
+          ["Generate warns a capability “is never exercised by an inject”", "Add an inject that drives that capability's objective, or set **Exercises objective** on an existing inject. It is a warning, not a blocker."],
+          ["My MSEL came out as a spreadsheet, not Word", "That is intentional — the MSEL is generated as an **.xlsx** so control staff can sort and filter it during play."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

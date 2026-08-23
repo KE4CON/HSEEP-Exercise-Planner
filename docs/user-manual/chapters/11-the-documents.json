@@ -1,0 +1,88 @@
+{
+  "order": 11,
+  "title": "The HSEEP Documents",
+  "subtitle": "A reference for every document the app generates — what it is, who reads it, and what feeds it.",
+  "in_this_chapter": [
+    "In a nutshell: the nine documents",
+    "What each document is and who it is for",
+    "Which steps feed each document",
+    "Why some documents keep [bracketed] prompts"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "The app fills FEMA's official templates to produce up to nine documents. Which ones your exercise gets depends on its **type** (and whether it is marked complex). This chapter is a plain-language reference for each, and points to the steps that fill it."
+      }
+    },
+    {
+      "h1": "The document set at a glance"
+    },
+    {
+      "table": {
+        "headers": ["Document", "Who reads it", "What it is"],
+        "rows": [
+          ["**Situation Manual (SitMan)**", "Players (discussion-based)", "The participant handbook for a tabletop/seminar/workshop: background, objectives, and the module discussion questions."],
+          ["**Exercise Plan (ExPlan)**", "Players & observers (operations-based)", "The “how it runs” document — roles, schedule, participants — deliberately without the detailed scenario."],
+          ["**Controller/Evaluator (C/E) Handbook**", "Control & evaluation staff", "The staff's guide: overview, detailed scenario, staff directories, and the assignment matrix."],
+          ["**Master Scenario Events List (MSEL)**", "Controllers", "The timed injects that drive an operations-based exercise — an Excel spreadsheet you can sort and filter."],
+          ["**Exercise Evaluation Guides (EEGs)**", "Evaluators", "One guide per capability, with its targets and critical tasks and space to rate performance — delivered as a zip of documents."],
+          ["**Extent of Play Agreement (XPA)**", "Each participating org", "How far an organization will play — its objectives, scenario overview, and participant list."],
+          ["**Facilitator Guide**", "The facilitator", "A script for running a discussion-based exercise's slide deck."],
+          ["**Participant Feedback Form**", "Every participant", "The form participants fill in afterward — the app stamps the identity header; participants complete the rest."],
+          ["**After-Action Report / Improvement Plan (AAR/IP)**", "Everyone, after", "What happened, the capability analysis, and the Improvement Plan matrix of corrective actions."]
+        ],
+        "widths": [2.2, 1.6, 2.7]
+      }
+    },
+    {
+      "h1": "Which steps feed which documents"
+    },
+    {
+      "p": "Because you enter each fact once, a single step often feeds many documents. This table shows where each document's content comes from:"
+    },
+    {
+      "table": {
+        "headers": ["Document", "Fed mainly by these steps"],
+        "rows": [
+          ["**SitMan**", "Basics, Objectives, Scenario (background), Scenario modules, Schedule, Organizations & People"],
+          ["**ExPlan**", "Basics, Objectives, Scenario (detailed), Schedule, Organizations & People"],
+          ["**C/E Handbook**", "Basics, Objectives, Scenario (both), Organizations & People (roles/positions/venues)"],
+          ["**MSEL**", "MSEL (injects), plus Objectives and the roster for the links"],
+          ["**EEGs**", "Objectives → capabilities (and their targets/critical tasks)"],
+          ["**Extent of Play**", "Basics, Objectives, Scenario, Organizations & People"],
+          ["**Facilitator Guide**", "Basics, Objectives"],
+          ["**Participant Feedback**", "Basics (identity only)"],
+          ["**AAR/IP**", "Basics, Objectives, Scenario (background), Findings & Improvement Plan"]
+        ],
+        "widths": [2.0, 4.5]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "ONE EDIT, MANY DOCUMENTS",
+        "text": "Change the exercise name once and it updates in every document's cover and header. Fix an objective once and it updates in the SitMan, the ExPlan, the C/E Handbook, the EEGs, and the AAR/IP. That is the whole point of the app."
+      }
+    },
+    {
+      "h1": "Why some documents keep [bracketed] prompts"
+    },
+    {
+      "p": "The app fills FEMA's official templates rather than recreating them. Anything you have not entered keeps FEMA's own **[bracketed prompt]** — the guidance text that tells a planner what belongs there. That is deliberate: a partly finished exercise still produces a usable working draft, with clear reminders of what is left to do, instead of mysterious blanks. Fill the field on the relevant step and regenerate to replace the prompt with your content."
+    },
+    {
+      "p": "Some prompts are meant to stay. FEMA's standing guidance — the standard exercise assumptions, the SimCell colour codes, the safety and briefing boilerplate, the slide-by-slide facilitator notes, and the evaluator's own narrative in the AAR — is left for you to keep or adapt, because it is guidance, not data the app can fill. So even a fully authored exercise will legitimately contain some bracketed guidance in those documents."
+    },
+    {
+      "h1": "Notes on two special formats"
+    },
+    {
+      "bullets": [
+        "**The MSEL is a spreadsheet (.xlsx).** FEMA ships the MSEL only as a spreadsheet, and control staff sort and filter it during play, so the app generates a real Excel file with the doctrinal columns — banner, frozen header, and autofilter included.",
+        "**The EEGs come as a zip.** There is one Evaluation Guide per capability, drawn from different FEMA templates by mission area, so the app packages the set into a single .zip — one Word document inside per capability your exercise exercises."
+      ]
+    }
+  ]
+}
