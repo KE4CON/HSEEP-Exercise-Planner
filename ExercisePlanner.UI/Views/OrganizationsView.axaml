@@ -139,8 +139,40 @@
                         <TextBox Text="{Binding SelectedParticipant.Phone}" />
                     </StackPanel>
                 </Grid>
+                <Button Content="Save this person to my library"
+                        Command="{Binding SaveToLibraryCommand}"
+                        CommandParameter="{Binding SelectedParticipant}" HorizontalAlignment="Left" />
             </StackPanel>
         </Grid>
+
+        <!-- People library -->
+        <TextBlock Text="My people library" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0" />
+        <TextBlock Text="People you've saved before — add them to this exercise without retyping."
+                   FontSize="11" Foreground="#777" />
+        <Border BorderBrush="#D0D7E2" BorderThickness="1" CornerRadius="4" Padding="8">
+            <StackPanel>
+                <TextBlock Text="Your library is empty. Save a roster member above to reuse them later."
+                           Foreground="#999" IsVisible="{Binding !Library.Count}" />
+                <ItemsControl ItemsSource="{Binding Library}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:CompileBindings="False">
+                            <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,3">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding OrganizationName}" FontSize="11" Foreground="#777" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="Add to roster" Margin="0,0,6,0"
+                                        Command="{Binding $parent[ItemsControl].DataContext.AddFromLibraryCommand}"
+                                        CommandParameter="{Binding}" />
+                                <Button Grid.Column="2" Content="Remove"
+                                        Command="{Binding $parent[ItemsControl].DataContext.RemoveFromLibraryCommand}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
 
     </StackPanel>
 

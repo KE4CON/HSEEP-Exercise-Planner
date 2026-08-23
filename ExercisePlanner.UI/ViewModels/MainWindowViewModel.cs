@@ -16,6 +16,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     private readonly CoreCapabilityCatalog _catalog = CoreCapabilityCatalog.Default;
     private readonly IExerciseStore _store = new ExerciseStore();
     private readonly ValidationService _validation = new();
+    private readonly PeopleLibraryStore _peopleLibrary = new();
     private readonly DocumentService? _documents;
     private readonly IStoragePrompts _prompts;
 
@@ -53,7 +54,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
         Steps.Clear();
         Steps.Add(new BasicsViewModel(Draft));
         Steps.Add(new ObjectivesViewModel(Draft, _catalog));
-        Steps.Add(new OrganizationsViewModel(Draft));
+        Steps.Add(new OrganizationsViewModel(Draft, _peopleLibrary));
         Steps.Add(new ScenarioViewModel(Draft));
         Steps.Add(new ModulesViewModel(Draft));
         Steps.Add(new ScheduleViewModel(Draft));
