@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="640"
+             x:Class="ExercisePlanner.UI.Views.ObjectivesView"
+             x:DataType="vm:ObjectivesViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <Grid ColumnDefinitions="300,16,*" MinHeight="420">
+
+            <!-- Objectives list -->
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add objective" Command="{Binding AddObjectiveCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveObjectiveCommand}"
+                            CommandParameter="{Binding SelectedObjective}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Objectives}" SelectedItem="{Binding SelectedObjective}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:ObjectiveDraft">
+                            <StackPanel Margin="2,4">
+                                <TextBlock Text="{Binding Statement}" TextWrapping="Wrap"
+                                           MaxWidth="260" HorizontalAlignment="Left" />
+                                <TextBlock Text="{Binding SelectedCapabilitiesSummary}" FontSize="11"
+                                           Foreground="#777" TextWrapping="Wrap" MaxWidth="260"
+                                           HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <!-- Selected objective editor -->
+            <StackPanel Grid.Column="2" Spacing="10"
+                        IsVisible="{Binding SelectedObjective, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Objective (one SMART sentence)" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedObjective.Statement}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="70"
+                             Watermark="By the end of the exercise, [who] will [do what], measured by [how], within [time]." />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Core capabilities this objective exercises" FontWeight="SemiBold" />
+                    <TextBlock Text="Pick in plain language — the formal name follows the dash." FontSize="11"
+                               Foreground="#777" />
+                    <Border BorderBrush="#D0D7E2" BorderThickness="1" CornerRadius="4" Padding="8" MaxHeight="360">
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding SelectedObjective.Capabilities}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:CapabilityChoice">
+                                        <CheckBox Content="{Binding Display}" IsChecked="{Binding Selected}"
+                                                  Margin="0,2" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" Text="Add an objective to get started."
+                       Foreground="#999" VerticalAlignment="Top"
+                       IsVisible="{Binding SelectedObjective, Converter={x:Static ObjectConverters.IsNull}}" />
+
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>

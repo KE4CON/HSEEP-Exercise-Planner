@@ -1,7 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- L4 UI: Avalonia app (CommunityToolkit.Mvvm). Consumes Services + Domain only.
-       Avalonia packages are added in P3 when the authoring UI starts. -->
+  <!-- L4 UI: Avalonia app (CommunityToolkit.Mvvm). Consumes Services + Domain only. -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Avalonia 11.3.x: the mature line, and the one with the debug-only Diagnostics inspector.
+         Upgrading to 12 later is a contained bump of these versions (re-add Diagnostics once it
+         ships for 12) — the app uses only core, first-party Avalonia surface. -->
+    <PackageReference Include="Avalonia" Version="11.3.7" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.7" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.7" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.7" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.7" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ExercisePlanner.Domain\ExercisePlanner.Domain.csproj" />

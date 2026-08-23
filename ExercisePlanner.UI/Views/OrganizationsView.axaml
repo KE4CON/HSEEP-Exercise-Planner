@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:infra="using:ExercisePlanner.UI.Infrastructure"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="760"
+             x:Class="ExercisePlanner.UI.Views.OrganizationsView"
+             x:DataType="vm:OrganizationsViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <!-- Organizations -->
+        <TextBlock Text="Participating organizations" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0" />
+        <Grid ColumnDefinitions="280,16,*" MinHeight="180">
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add" Command="{Binding AddOrganizationCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveOrganizationCommand}"
+                            CommandParameter="{Binding SelectedOrganization}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Organizations}" SelectedItem="{Binding SelectedOrganization}"
+                         MinHeight="140">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:OrganizationDraft">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8"
+                        IsVisible="{Binding SelectedOrganization, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Name" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedOrganization.Name}" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Acronym" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedOrganization.Acronym}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Level" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{x:Static models:OrganizationDraft.AllLevels}"
+                                  SelectedItem="{Binding SelectedOrganization.Level}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Jurisdiction (for local organizations, e.g. &quot;McHenry County&quot;)"
+                               FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedOrganization.Jurisdiction}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- People -->
+        <TextBlock Text="Roster" FontSize="16" FontWeight="SemiBold" Margin="0,10,0,0" />
+        <Grid ColumnDefinitions="280,16,*" MinHeight="240">
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add" Command="{Binding AddParticipantCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveParticipantCommand}"
+                            CommandParameter="{Binding SelectedParticipant}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Participants}" SelectedItem="{Binding SelectedParticipant}"
+                         MinHeight="200">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:ParticipantDraft">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8"
+                        IsVisible="{Binding SelectedParticipant, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Name" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedParticipant.Name}" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Role" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{x:Static models:ParticipantDraft.AllRoles}"
+                                  SelectedItem="{Binding SelectedParticipant.Role}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Organization" FontWeight="SemiBold" />
+                        <ComboBox x:CompileBindings="False"
+                                  ItemsSource="{Binding Draft.Organizations}"
+                                  SelectedValue="{Binding SelectedParticipant.OrganizationId}"
+                                  SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:OrganizationDraft">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Exercise position (e.g. Safety Controller)" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedParticipant.ExercisePosition}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Assigned venue" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedParticipant.AssignedVenue}" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Job title" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedParticipant.Title}" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Email" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedParticipant.Email}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Phone" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedParticipant.Phone}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>

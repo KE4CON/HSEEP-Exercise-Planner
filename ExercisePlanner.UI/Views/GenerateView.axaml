@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="700"
+             x:Class="ExercisePlanner.UI.Views.GenerateView"
+             x:DataType="vm:GenerateViewModel">
+
+    <StackPanel Spacing="14">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <!-- Validation -->
+        <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Checks" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <Button Content="Re-check" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+            <Border BorderBrush="#D0D7E2" BorderThickness="1" CornerRadius="4" Padding="8">
+                <StackPanel>
+                    <TextBlock Text="No issues — nice work." Foreground="#2E7D32"
+                               IsVisible="{Binding !Issues.Count}" />
+                    <ItemsControl ItemsSource="{Binding Issues}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:IssueRow">
+                                <Grid ColumnDefinitions="80,*,180" Margin="0,3">
+                                    <TextBlock Grid.Column="0" Text="{Binding Severity}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Where}" Foreground="#999"
+                                               FontSize="11" TextWrapping="Wrap" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Document plan -->
+        <StackPanel Spacing="6">
+            <TextBlock Text="Documents for this exercise" FontSize="16" FontWeight="SemiBold" />
+            <Border BorderBrush="#D0D7E2" BorderThickness="1" CornerRadius="4" Padding="8">
+                <StackPanel>
+                    <Grid ColumnDefinitions="220,140,*" Margin="0,0,0,4">
+                        <TextBlock Grid.Column="0" Text="Document" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="1" Text="Requirement" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="2" Text="Status" FontWeight="SemiBold" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Plan}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DocumentPlanRow">
+                                <Grid ColumnDefinitions="220,140,*" Margin="0,2">
+                                    <TextBlock Grid.Column="0" Text="{Binding Document}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Requirement}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Status}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Generate -->
+        <StackPanel Spacing="8">
+            <CheckBox Content="Also generate optional documents" IsChecked="{Binding IncludeOptional}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="Choose folder &amp; generate…" Command="{Binding GenerateCommand}"
+                        IsEnabled="{Binding TemplatesAvailable}"
+                        Background="#1F3864" Foreground="White" Padding="14,8" />
+                <TextBlock Text="{Binding OutputFolder}" Foreground="#666" VerticalAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="380" />
+            </StackPanel>
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#333" TextWrapping="Wrap" />
+        </StackPanel>
+
+    </StackPanel>
+
+</UserControl>
