@@ -1,0 +1,79 @@
+{
+  "order": 6,
+  "title": "Troubleshooting & Keeping It Running",
+  "subtitle": "Every common snag with its exact fix, plus updating and removing the app.",
+  "in_this_chapter": [
+    "A single symptom-to-fix table for the whole install",
+    "Updating to a newer version",
+    "Removing the app cleanly"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Almost every install problem is one of three things: the terminal was not in the app folder, .NET is not the right version, or the templates folder got separated from the app. The table below names the fix for each."
+      }
+    },
+    {
+      "h1": "Symptom → fix"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "Fix"],
+        "rows": [
+          ["**`dotnet` is not recognized / command not found**", "The .NET runtime is not installed, or the terminal was open before you installed it. Do Chapter 2, then open a **fresh** terminal and try again."],
+          ["Version check shows **8 or 9**, not 10", "Install the .NET **10** SDK (Chapter 2). Multiple versions can coexist; the app selects 10 on its own."],
+          ["**“Couldn't find a project to run”**", "The terminal is not inside the app folder. Reopen a terminal *in* the project folder (Chapter 4, first table) and run the command again."],
+          ["First run takes a long time", "Normal — the first build compiles the app and can take a minute or two, with progress lines. It is quick every time after."],
+          ["**“Windows protected your PC”** on a downloaded build", "Click **More info → Run anyway** (Chapter 4). This is the expected prompt for an unsigned download."],
+          ["macOS **“unidentified developer”**", "System Settings → **Privacy & Security → Open Anyway** (Chapter 4)."],
+          ["Window opens but **Generate** is greyed out / “template library not found”", "The **templates/hseep-2020** folder is missing or was separated from the app. Restore the whole project folder (Chapter 3). You can still author and save meanwhile."],
+          ["Closing the terminal closed the app", "Expected with `dotnet run`. Keep the terminal open, or make a double-click launcher (Chapter 4)."],
+          ["Generated documents still show **[bracketed]** text", "That is by design — anything you have not filled in keeps FEMA's own prompt so the document stays a usable draft. Fill those fields and regenerate. (See the User Manual.)"],
+          ["The app will not start and prints an error you do not recognize", "Copy the full error text. Confirm .NET 10 (Chapter 2) and that the whole project folder is intact (Chapter 3). Most start-up errors are one of those two."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    },
+    {
+      "h1": "Updating to a newer version"
+    },
+    {
+      "p": "Updating is just replacing the app folder with a newer one — your saved exercises are separate files and are never touched:"
+    },
+    {
+      "steps": [
+        "Save and close any open exercise.",
+        "Get the newer version the same way you did in Chapter 3 (download the new ZIP, or **`git pull`** if you cloned it).",
+        "If you downloaded a fresh ZIP, unzip it to a new folder and start the app from there (Chapter 4). Your **.hseep** files and your people library are untouched — just open your exercises as usual.",
+        "Once you are happy with the new version, you can delete the old app folder."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "YOUR WORK IS SAFE",
+        "text": "Your exercises live in **.hseep** files you chose the location for, and your people library lives in your user-config folder — neither is inside the app folder, so replacing the app never affects them."
+      }
+    },
+    {
+      "h1": "Removing the app"
+    },
+    {
+      "steps": [
+        "Delete the **project folder** — that removes the app and the bundled templates.",
+        "Optionally delete your **people library** at **%APPDATA%\\HSEEP Exercise Planner** (Windows) or the matching user-config folder (macOS/Linux) if you no longer want your saved roster.",
+        "Your **.hseep** exercise files and any generated documents remain wherever you saved them; delete those separately if you want them gone.",
+        ".NET can stay — it is a shared Microsoft component other apps may use. Remove it from **Add or Remove Programs** (Windows) only if nothing else needs it."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NEED MORE?",
+        "text": "For how to *use* the app once it is running, see the **User Manual**. For how it works under the hood, see the **Programming Guide**."
+      }
+    }
+  ]
+}

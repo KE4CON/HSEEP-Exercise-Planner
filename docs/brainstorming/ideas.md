@@ -3,7 +3,24 @@
 Informal back-and-forth. Newest at the top of each section. When something is settled, move it to the
 Decisions Log and mark it here as **Decided → F#/D#**.
 
-## AI assistance for HSEEP completion (2026-08-22, from Jim) — OPEN (post-v1)
+## Tracking FEMA HSEEP changes over time (2026-08-22, from Jim) — OPEN (v2)
+Jim: we'll need to check the FEMA sites regularly for HSEEP changes and fold them in — and some may
+need code changes. Good news: the app was built for this ("template drift", PLAN §8). Two kinds of
+change, each cheap to catch:
+- **Template revisions** (FEMA reissues a .docx with reworded prompts / new fields): we fill FEMA's
+  *official* templates from a **versioned folder** (`templates/hseep-2020/`). The **two-directional
+  completeness tests** on every document are the tripwire — a reworded or added prompt makes them fail
+  loudly and name the mismatch. Absorb by adding a new `templates/hseep-<year>/` folder and updating the
+  affected placeholder constants until green. Low effort; cannot silently drift.
+- **Doctrine changes** (new/renamed core capabilities, changed document matrix, a new document type):
+  touch the seeded catalog JSON, the enums, and `HseepDocumentSet` — localized, well-tested spots, but a
+  genuine code change.
+- **Process, not a crawler:** automatic website-checking fights the offline-first / no-network design.
+  Better: a **quarterly "FEMA watch" checklist** in `docs/internal/` (which fema.gov + PrepToolkit pages
+  to check; what to do for each kind of change), optionally backed by a **bundled template manifest**
+  (per-file hash + HSEEP vintage) so a maintainer can diff the committed library against a freshly
+  downloaded set and see exactly what FEMA changed. An in-app "HSEEP template vintage" indicator could
+  show which set the user is on. All v2.
 Jim asked whether AI (online or local) could improve HSEEP completion. Yes — it serves the north star
 (simplify / auto-populate / teach) well, but must stay optional and privacy-safe. v1 deliberately defers
 AI drafting; this is the post-v1 shape.

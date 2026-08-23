@@ -1,0 +1,128 @@
+{
+  "order": 2,
+  "title": "Install .NET",
+  "subtitle": "The one free Microsoft component the app runs on — install it once per computer.",
+  "in_this_chapter": [
+    "In a nutshell: install the .NET 10 SDK",
+    "Windows, macOS, and Linux — each spelled out",
+    "How to confirm it worked"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Install the **.NET 10 SDK** — a free Microsoft download. On Windows, one installer. On a Mac, one installer. On Linux, one script or package. Then type **`dotnet --version`** to confirm it prints a number starting with **`10.`**"
+      }
+    },
+    {
+      "h1": "What .NET is, in one line"
+    },
+    {
+      "p": "**.NET** (say “dot-net”) is a free framework from Microsoft that the app is built on — like the engine a car needs to run. You install it once; every .NET app on your computer then shares it. The **SDK** (Software Development Kit) is the version of .NET that can both **run** and **build** the app, which is what you want here."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "WHICH VERSION",
+        "text": "Install **.NET 10** (the current long-term-support version). If you already have it, you can skip this whole chapter — jump to Chapter 3."
+      }
+    },
+    {
+      "h1": "Windows"
+    },
+    {
+      "p": "You have two easy options. Option A is a normal installer; Option B is a single command if you like the Windows Terminal."
+    },
+    {
+      "h2": "Option A — the installer (simplest)"
+    },
+    {
+      "steps": [
+        "Open a web browser and go to **https://dotnet.microsoft.com/download** .",
+        "Click the button for the **.NET 10.0** **SDK**, **x64** (for almost all PCs). A file named something like **`dotnet-sdk-10.0.xxx-win-x64.exe`** downloads.",
+        "Double-click the downloaded file. If Windows shows a blue **“Windows protected your PC”** box, click **More info**, then **Run anyway** — this is Microsoft's own installer.",
+        "Click **Install**, approve the permission prompt, and wait for **“Installation successful.”** Click **Close**."
+      ]
+    },
+    {
+      "h2": "Option B — one command"
+    },
+    {
+      "p": "If you prefer, open **Windows Terminal** (press the Start button, type **Terminal**, press Enter) and run:"
+    },
+    {
+      "code": "winget install Microsoft.DotNet.SDK.10"
+    },
+    {
+      "h1": "macOS"
+    },
+    {
+      "steps": [
+        "Open a web browser and go to **https://dotnet.microsoft.com/download** .",
+        "Click the **.NET 10.0** **SDK** button, choosing **Arm64** for Apple-silicon Macs (M1/M2/M3 and newer) or **x64** for older Intel Macs. If you are unsure, click the Apple menu → **About This Mac**: “Apple M…” means Arm64.",
+        "Open the downloaded **`.pkg`** file and follow the prompts — **Continue**, **Agree**, **Install**, then your password.",
+        "Wait for **“The installation was successful.”** and click **Close**."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "HOMEBREW USERS",
+        "text": "If you use Homebrew, one command does it instead: **`brew install dotnet-sdk`** (then confirm it is version 10 with the check below)."
+      }
+    },
+    {
+      "h1": "Linux"
+    },
+    {
+      "p": "On most desktop Linux distributions, Microsoft's install script is the reliable path. Open a terminal and run these two lines:"
+    },
+    {
+      "code": [
+        "wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh",
+        "bash dotnet-install.sh --channel 10.0"
+      ]
+    },
+    {
+      "p": "That installs .NET into your home folder. Add it to your path so the `dotnet` command is found (paste this line, then close and reopen the terminal):"
+    },
+    {
+      "code": "echo 'export PATH=\"$HOME/.dotnet:$PATH\"' >> ~/.bashrc"
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NOTE",
+        "text": "Some distributions offer .NET through their own package manager (for example **`sudo apt install dotnet-sdk-10.0`** on recent Ubuntu). That works too — just make sure the version is **10**."
+      }
+    },
+    {
+      "h1": "Confirm it worked"
+    },
+    {
+      "p": "On any of the three systems, open a terminal (Windows Terminal, the macOS **Terminal** app, or your Linux terminal) and type:"
+    },
+    {
+      "code": "dotnet --version"
+    },
+    {
+      "p": "You should see a version number that starts with **`10.`** (for example `10.0.100`). If you do, .NET is installed and you are ready for Chapter 3."
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["**`dotnet` is not recognized / command not found**", "The terminal was open before you installed .NET, or the path is not set. Close every terminal window and open a fresh one, then try `dotnet --version` again. On Linux, make sure you ran the `echo … >> ~/.bashrc` line and reopened the terminal."],
+          ["The version starts with **8 or 9**, not 10", "An older .NET is installed. That is fine — you can have several side by side. Install the .NET **10** SDK from the steps above; the app will pick 10 automatically."],
+          ["**“Windows protected your PC”** on the installer", "That warning appears for many downloaded installers. Since this is Microsoft's own .NET installer from dotnet.microsoft.com, click **More info → Run anyway**."],
+          ["Download page looks different", "Microsoft occasionally changes the layout. Look for the newest **SDK** tile labeled **10.0** and the download that matches your system (x64, or Arm64 on Apple silicon)."]
+        ],
+        "widths": [2.4, 4.1]
+      }
+    }
+  ]
+}

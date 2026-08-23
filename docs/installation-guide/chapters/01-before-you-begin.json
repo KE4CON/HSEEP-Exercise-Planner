@@ -1,0 +1,75 @@
+{
+  "order": 1,
+  "title": "Before You Begin",
+  "subtitle": "What the HSEEP Exercise Planner is, and the short version of getting it running.",
+  "in_this_chapter": [
+    "In a nutshell: the whole install in five lines",
+    "What the app is and what it needs to run",
+    "The one free thing to install first (the .NET runtime)"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "1) Install **.NET** (a free Microsoft runtime) — one download. 2) Get the **HSEEP Exercise Planner** (a download or a copy of the project folder). 3) Start it with a **single command**, or by double-clicking the app once it is built. 4) The app opens to a guided screen. 5) Your exercises save as files **you own** — no account, no internet, nothing sent anywhere. The rest of this guide just spells out each of those steps for Windows, macOS, and Linux."
+      }
+    },
+    {
+      "h1": "What you are installing"
+    },
+    {
+      "p": "The **HSEEP Exercise Planner** is a **desktop app** for planning FEMA **Homeland Security Exercise and Evaluation Program (HSEEP)** exercises. You enter the exercise information **once**, and the app generates every required HSEEP document from it — the Situation Manual, Exercise Plan, Controller/Evaluator Handbook, Master Scenario Events List, After-Action Report / Improvement Plan, and more — instead of re-typing the same facts across a stack of Word files."
+    },
+    {
+      "p": "It runs entirely on **your own computer**. There is no account to create, no monthly fee, and no server in the cloud. Your exercises are ordinary files you keep, back up, and move around like any other document. The app never sends anything over the internet on its own."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NOT FEMA",
+        "text": "This is an independent tool that follows HSEEP doctrine. It is **not affiliated with, or endorsed by, FEMA**."
+      }
+    },
+    {
+      "h1": "What you need"
+    },
+    {
+      "p": "Almost any computer from the last decade will run it comfortably. Here is the whole checklist:"
+    },
+    {
+      "table": {
+        "headers": ["You need", "Details"],
+        "rows": [
+          ["A computer", "**Windows** 10 or 11, **macOS** 12 or newer, or a modern **Linux** desktop. Any of the three works — the app is the same on all of them."],
+          ["The **.NET** runtime", "A free Microsoft component the app runs on. Chapter 2 installs it — one download. **.NET** stands for the framework the app is written for; you do not need to know anything about it beyond installing it."],
+          ["The app itself", "Either a released download, or a copy of the project folder you build once. Chapter 3 covers getting it; Chapter 4 covers starting it."],
+          ["About 15 minutes", "Most of that is the .NET download. After the first time, starting the app takes seconds."]
+        ],
+        "widths": [1.7, 4.8]
+      }
+    },
+    {
+      "p": "You do **not** need to be technical. Every command in this guide is written out in full — you copy it, paste it, and press Enter. Wherever you would see something on screen, this guide tells you what to look for."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "TIP",
+        "text": "If you are not sure which Windows or macOS version you have, that is fine — the app runs on all supported versions and the steps are the same. Just follow the section for your kind of computer (Windows, macOS, or Linux) when the guide splits by platform."
+      }
+    },
+    {
+      "h1": "How the rest of this guide is laid out"
+    },
+    {
+      "bullets": [
+        "**Chapter 2 — Install .NET:** the one free component to install first, for each operating system.",
+        "**Chapter 3 — Get the App:** download or copy the app onto your computer.",
+        "**Chapter 4 — Start the App:** run it on Windows, macOS, or Linux — including how to get past the “unknown publisher” security prompts on a downloaded build.",
+        "**Chapter 5 — First Run & Your Files:** what you see the first time, and where your exercises and settings live.",
+        "**Chapter 6 — Troubleshooting:** the handful of things that can go wrong, and the exact fix for each."
+      ]
+    }
+  ]
+}

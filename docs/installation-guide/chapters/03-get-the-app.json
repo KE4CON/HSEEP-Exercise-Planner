@@ -1,0 +1,104 @@
+{
+  "order": 3,
+  "title": "Get the App",
+  "subtitle": "Put a copy of the app on your computer — a download or a folder copy.",
+  "in_this_chapter": [
+    "In a nutshell: get the project folder onto your computer",
+    "Downloading a ZIP, or copying the folder",
+    "What is inside, and the one folder that must travel with the app"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Get the **project folder** onto your computer — either download it as a **ZIP** and unzip it, or copy the folder from someone who has it. Keep the whole folder together: the official **FEMA templates** live inside it, and the app needs them to generate documents."
+      }
+    },
+    {
+      "h1": "What “getting the app” means"
+    },
+    {
+      "p": "The app comes as a **project folder** — a single folder containing the program and the official FEMA template library it fills in. You will start it from that folder in the next chapter. There is nothing to “install” into Windows or macOS; the folder *is* the app."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NOTE",
+        "text": "A pre-built, double-click installer is planned for a later release. Until then, running from the project folder (this chapter and the next) is the supported path, and it works the same on all three operating systems."
+      }
+    },
+    {
+      "h1": "Option A — download a ZIP"
+    },
+    {
+      "steps": [
+        "In a web browser, open the project's page (the repository or download link you were given).",
+        "Find the **green Code button** (or a **Download** link) and choose **Download ZIP**. A file such as **`HSEEP-Exercise-Planner.zip`** downloads.",
+        "Find the downloaded ZIP (usually in your **Downloads** folder). Right-click it and choose **Extract All…** (Windows) or double-click it (macOS) to unzip.",
+        "Choose a home for it you will remember — for example **Documents\\HSEEP-Exercise-Planner** on Windows, or your home folder on a Mac. The result is one folder with the app inside."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "TIP",
+        "text": "Pick a permanent location before unzipping — for example your **Documents** folder. If you unzip inside the Downloads folder and later “clean up downloads,” you could delete the app by accident."
+      }
+    },
+    {
+      "h1": "Option B — copy the folder"
+    },
+    {
+      "p": "If a colleague already has the project folder, you can simply copy it — for example from a USB drive or a shared drive — onto your own computer. Copy the **entire** folder, not just part of it (see the warning below about the templates)."
+    },
+    {
+      "h1": "Option C — clone with Git (for the technically inclined)"
+    },
+    {
+      "p": "If you use Git, one command fetches the project and makes future updates a one-line pull:"
+    },
+    {
+      "code": "git clone <the repository URL you were given>"
+    },
+    {
+      "h1": "What is inside the folder"
+    },
+    {
+      "p": "You do not need to understand every folder — but two are worth knowing:"
+    },
+    {
+      "table": {
+        "headers": ["Folder", "What it is"],
+        "rows": [
+          ["**ExercisePlanner.UI**", "The app itself — the part you start in Chapter 4."],
+          ["**templates/hseep-2020**", "The official **FEMA HSEEP templates** the app fills in to make your documents. This folder must stay with the app."],
+          ["**docs**", "This guide and the User &amp; Programming guides."],
+          ["The other **ExercisePlanner.*** folders", "The app's internal building blocks. You never touch these directly."]
+        ],
+        "widths": [2.2, 4.3]
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "KEEP THE TEMPLATES",
+        "text": "Do not move or delete the **templates/hseep-2020** folder, and do not separate it from the app. It holds FEMA's official document templates; without it, the app opens fine but cannot generate documents. If you ever copy the app somewhere else, copy the **whole** project folder."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["The ZIP will not extract", "Move the ZIP out of Downloads to your desktop first, then extract. On Windows, right-click → **Extract All…**; on a Mac, double-click the ZIP."],
+          ["I only see code files, no obvious “app”", "That is expected — you start the app with a command in Chapter 4, not by hunting for an `.exe` yet. Note where you put the folder and continue."],
+          ["I am not sure I copied everything", "Re-copy the **entire** top-level project folder. The surest sign it is complete: it contains both an **ExercisePlanner.UI** folder and a **templates** folder."]
+        ],
+        "widths": [2.4, 4.1]
+      }
+    }
+  ]
+}

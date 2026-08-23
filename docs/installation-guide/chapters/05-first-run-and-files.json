@@ -1,0 +1,101 @@
+{
+  "order": 5,
+  "title": "First Run & Your Files",
+  "subtitle": "What you see the first time, and where your exercises and settings are kept.",
+  "in_this_chapter": [
+    "In a nutshell: what the first screen offers",
+    "The one-minute “does it work?” check",
+    "Where your exercise files, people library, and templates live",
+    "Backing up — it is just files"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "The app opens on the **Basics** step with a row of buttons across the top — **New**, **New from example**, **Open**, **Save**, **Save As**. Click **New from example** to see a complete, filled-in exercise. Your work saves as **.hseep** files wherever you choose. To back up, copy those files."
+      }
+    },
+    {
+      "h1": "The first screen"
+    },
+    {
+      "p": "When the window opens you see three things: a **toolbar** across the top, a **list of steps** down the left, and the current step's form filling the rest. The app starts on **Basics**, the first step."
+    },
+    {
+      "table": {
+        "headers": ["Top button", "What it does"],
+        "rows": [
+          ["**New**", "Starts a fresh, empty exercise."],
+          ["**New from example**", "Loads a complete, worked example so you can see how a finished exercise fits together before building your own."],
+          ["**Open…**", "Opens an exercise you saved earlier (a **.hseep** file)."],
+          ["**Save** / **Save As…**", "Saves the current exercise. The first save asks where to put the file and what to name it."]
+        ],
+        "widths": [1.7, 4.8]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "START HERE",
+        "text": "For your very first look, click **New from example**. Then click through the steps on the left — Basics, Objectives, and so on — to see a real exercise. The **User Manual** walks through every step in detail."
+      }
+    },
+    {
+      "h1": "The one-minute check that everything works"
+    },
+    {
+      "steps": [
+        "Click **New from example** in the toolbar. The steps fill with the sample “Cascading Outage 2026” exercise.",
+        "Click the **Generate** step at the bottom of the step list.",
+        "You should see a list of documents this exercise needs, and (if the templates are in place) a **Choose folder & generate…** button that is clickable. If the button is greyed out with a note about the template library, revisit Chapter 3.",
+        "Click **Choose folder & generate…**, pick any folder, and confirm. The status line reports how many documents were written. Open that folder to see the generated Word and Excel files."
+      ]
+    },
+    {
+      "p": "If that worked, your installation is complete and healthy."
+    },
+    {
+      "h1": "Where your files live"
+    },
+    {
+      "table": {
+        "headers": ["File / data", "Where it is", "What it is"],
+        "rows": [
+          ["Your **exercises**", "Wherever you save them (you pick the folder). Each is one **.hseep** file.", "The whole exercise in one file — safe to copy, email, or back up."],
+          ["Generated **documents**", "The folder you choose on the Generate step.", "The Word (.docx) and Excel (.xlsx) documents, ready to use."],
+          ["Your **people library**", "On Windows: **%APPDATA%\\HSEEP Exercise Planner\\people-library.json**. On macOS/Linux: the matching user-config folder.", "The reusable roster of people you save to reuse across exercises."],
+          ["The **FEMA templates**", "Inside the app's **templates/hseep-2020** folder.", "FEMA's official templates the app fills in. Ships with the app."]
+        ],
+        "widths": [1.5, 2.8, 2.2]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "PRIVATE BY DESIGN",
+        "text": "Everything above is on **your** computer. The app has no account and no cloud, and never sends your exercises anywhere. What you back up is entirely in your hands."
+      }
+    },
+    {
+      "h1": "Backing up"
+    },
+    {
+      "p": "Because everything is ordinary files, backing up is simple:"
+    },
+    {
+      "bullets": [
+        "**Your exercises:** copy your **.hseep** files to a backup drive, network share, or cloud folder — the same way you back up any document.",
+        "**Your people library:** copy the **people-library.json** file (path in the table above) if you want to preserve or move your saved roster.",
+        "**The app and templates:** keep a copy of the original project folder; you can always re-extract it from the ZIP."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "A GOOD HABIT",
+        "text": "Keep each exercise's **.hseep** file and its generated documents in one clearly named folder per exercise (for example **Cascading Outage 2026**). Then a single folder copy backs up everything for that exercise."
+      }
+    }
+  ]
+}
