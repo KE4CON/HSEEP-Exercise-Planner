@@ -1,0 +1,125 @@
+{
+  "order": 4,
+  "title": "Start the App",
+  "subtitle": "Run it on Windows, macOS, or Linux — and get past the security prompts on a downloaded build.",
+  "in_this_chapter": [
+    "In a nutshell: one command starts it",
+    "Windows, macOS, and Linux — each spelled out",
+    "Getting past “unknown publisher” (SmartScreen) and “unidentified developer” (Gatekeeper)",
+    "Making a shortcut so you never type a command again"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Open a terminal **in the app folder** and run **one command**: **`dotnet run --project ExercisePlanner.UI`**. The first time takes a minute while it builds; after that the window opens in seconds. Prefer double-clicking? See “Make a shortcut” at the end of this chapter."
+      }
+    },
+    {
+      "h1": "Open a terminal in the app folder"
+    },
+    {
+      "p": "Every platform starts the app with the same command, run from **inside the project folder** you set up in Chapter 3. First, open a terminal already pointed at that folder:"
+    },
+    {
+      "table": {
+        "headers": ["System", "How to open a terminal in the folder"],
+        "rows": [
+          ["**Windows**", "Open **File Explorer**, go into the project folder. Click the **address bar**, type **`cmd`**, and press Enter — a command window opens already in that folder. (Or: right-click the folder → **Open in Terminal**.)"],
+          ["**macOS**", "Open **Finder**, right-click the project folder → **New Terminal at Folder**. (If you do not see it, enable it once in **System Settings → Keyboard → Keyboard Shortcuts → Services → Files and Folders → New Terminal at Folder**.)"],
+          ["**Linux**", "Open your file manager, go into the project folder, right-click in an empty area → **Open Terminal Here** (wording varies by desktop)."]
+        ],
+        "widths": [1.3, 5.2]
+      }
+    },
+    {
+      "h1": "Run the app"
+    },
+    {
+      "p": "In that terminal, type this exactly and press Enter:"
+    },
+    {
+      "code": "dotnet run --project ExercisePlanner.UI"
+    },
+    {
+      "p": "The **first** run prints a few lines while it builds — this is normal and can take a minute or two. When it finishes, the **HSEEP Exercise Planner** window opens. Leave the terminal open while you use the app; closing it closes the app."
+    },
+    {
+      "screenshot": "The HSEEP Exercise Planner main window on first launch, showing the step list on the left and the Basics step."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "AFTER THE FIRST TIME",
+        "text": "Every later start is quick — the same one command, seconds to open. Want to avoid the command entirely? Jump to **Make a shortcut** below."
+      }
+    },
+    {
+      "h1": "Getting past the security prompts (downloaded builds)"
+    },
+    {
+      "p": "When a pre-built app is downloaded from the internet, Windows and macOS show a caution because the app is not yet code-signed under a paid publisher certificate. The app is safe; these are the exact clicks to run it anyway. (You will **not** see these when running with the `dotnet run` command above — only when double-clicking a downloaded, pre-built app.)"
+    },
+    {
+      "h2": "Windows — “Windows protected your PC” (SmartScreen)"
+    },
+    {
+      "steps": [
+        "Double-click the app. A blue box titled **“Windows protected your PC”** appears.",
+        "Click the small **More info** link in that box.",
+        "A **Run anyway** button appears at the bottom. Click it. The app starts, and Windows remembers your choice for next time."
+      ]
+    },
+    {
+      "h2": "macOS — “unidentified developer” (Gatekeeper)"
+    },
+    {
+      "steps": [
+        "Double-click the app. macOS says it “cannot be opened because it is from an unidentified developer.” Click **OK** / **Done**.",
+        "Open the Apple menu → **System Settings → Privacy & Security**. Scroll down to the **Security** section.",
+        "You will see a line naming the app that was blocked. Click **Open Anyway**, then confirm with **Open** and your password.",
+        "The app opens, and macOS remembers your choice from then on."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "WHY THIS HAPPENS",
+        "text": "Code-signing (Windows) and notarization (macOS) remove these prompts, and signed builds are the planned primary path for future releases. Until then, the steps above are the normal, safe way to run a downloaded build."
+      }
+    },
+    {
+      "h1": "Make a shortcut (skip the command next time)"
+    },
+    {
+      "p": "You can save a tiny launcher so starting the app is a double-click:"
+    },
+    {
+      "table": {
+        "headers": ["System", "Make a double-click launcher"],
+        "rows": [
+          ["**Windows**", "In the project folder, right-click → **New → Text Document**. Put one line in it: **`dotnet run --project ExercisePlanner.UI`** . Save it, then rename it from **.txt** to **`Start HSEEP Planner.bat`** . Double-click that file to launch. Right-click it → **Send to → Desktop (create shortcut)** for a desktop icon."],
+          ["**macOS / Linux**", "In the folder, create a file **`start.command`** (macOS) or **`start.sh`** (Linux) containing two lines — **`cd \"$(dirname \"$0\")\"`** and **`dotnet run --project ExercisePlanner.UI`** — then make it runnable once with **`chmod +x start.command`** (or `start.sh`). Double-click it to launch."]
+        ],
+        "widths": [1.3, 5.2]
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["**“Couldn't find a project to run”** or a path error", "The terminal is not in the app folder. Make sure you opened the terminal *inside* the project folder (see the first table), then run the command again."],
+          ["**`dotnet` is not recognized**", "The .NET runtime is not installed or the terminal is stale. Revisit Chapter 2, then open a fresh terminal."],
+          ["First run seems stuck", "The first build genuinely takes a minute or two and prints progress lines. Give it time; the window opens when it finishes."],
+          ["The window opens but says the **template library was not found**", "The **templates/hseep-2020** folder is missing or was separated from the app. See Chapter 3 — keep the whole project folder together. You can still author and save; you just cannot generate documents until the templates are back."],
+          ["Closing the terminal closed the app", "That is expected when running with `dotnet run`. Keep the terminal open, or use a shortcut/launcher as above."]
+        ],
+        "widths": [2.4, 4.1]
+      }
+    }
+  ]
+}
