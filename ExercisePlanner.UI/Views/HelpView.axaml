@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="740" d:DesignHeight="640"
+             x:Class="ExercisePlanner.UI.Views.HelpView"
+             x:DataType="vm:HelpViewModel">
+
+    <StackPanel Spacing="12" MaxWidth="720" HorizontalAlignment="Left">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:GlossaryEntry">
+                    <StackPanel Spacing="2" Margin="0,6">
+                        <TextBlock Text="{Binding Term}" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="{Binding Plain}" Foreground="#444" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </StackPanel>
+
+</UserControl>
