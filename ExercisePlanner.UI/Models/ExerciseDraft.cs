@@ -52,6 +52,10 @@ public sealed partial class ExerciseDraft : ObservableObject
 
     public ObservableCollection<CorrectiveActionDraft> CorrectiveActions { get; } = [];
 
+    public ObservableCollection<ModuleDraft> Modules { get; } = [];
+
+    public ObservableCollection<ScheduleItemDraft> Schedule { get; } = [];
+
     /// <summary>All exercise types, for the type picker.</summary>
     public static IReadOnlyList<ExerciseType> AllTypes => ExerciseTypes.All;
 
@@ -108,12 +112,14 @@ public sealed partial class ExerciseDraft : ObservableObject
             Organizations = [.. Organizations.Select(o => o.ToOrganization())],
             Participants = [.. Participants.Select(p => p.ToParticipant())],
             Injects = [.. Injects.Select(i => i.ToInject())],
+            Schedule = [.. Schedule.Select(s => s.ToItem())],
             Findings = [.. findings],
             CorrectiveActions = [.. CorrectiveActions.Select(a => a.ToAction())],
             Scenario = _original.Scenario with
             {
                 Background = Blank(ScenarioBackground),
-                DetailedNarrative = Blank(ScenarioDetailedNarrative)
+                DetailedNarrative = Blank(ScenarioDetailedNarrative),
+                Modules = [.. Modules.Select(m => m.ToModule())]
             }
         };
     }
@@ -177,6 +183,16 @@ public sealed partial class ExerciseDraft : ObservableObject
         foreach (var action in exercise.CorrectiveActions)
         {
             draft.CorrectiveActions.Add(CorrectiveActionDraft.FromAction(action));
+        }
+
+        foreach (var module in exercise.Scenario.Modules)
+        {
+            draft.Modules.Add(ModuleDraft.FromModule(module));
+        }
+
+        foreach (var item in exercise.Schedule)
+        {
+            draft.Schedule.Add(ScheduleItemDraft.FromItem(item));
         }
 
         return draft;

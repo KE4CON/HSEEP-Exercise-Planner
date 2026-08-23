@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="560"
+             x:Class="ExercisePlanner.UI.Views.ScheduleView"
+             x:DataType="vm:ScheduleViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <Grid ColumnDefinitions="300,16,*" MinHeight="380">
+
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add item" Command="{Binding AddItemCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveItemCommand}"
+                            CommandParameter="{Binding SelectedItem}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Schedule}" SelectedItem="{Binding SelectedItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:ScheduleItemDraft">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,4">
+                                <TextBlock Text="{Binding StartTimeText}" FontWeight="SemiBold" Width="72" />
+                                <TextBlock Text="{Binding Activity}" TextWrapping="Wrap"
+                                           MaxWidth="180" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="10"
+                        IsVisible="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Start time" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedItem.StartTimeText}" Watermark="8:30 AM" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="End time" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedItem.EndTimeText}" Watermark="9:00 AM" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Activity" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedItem.Activity}"
+                             Watermark="e.g. Registration, Player Brief, Hotwash" />
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="…or this slot runs a module" FontWeight="SemiBold" />
+                    <ComboBox x:CompileBindings="False"
+                              ItemsSource="{Binding Draft.Modules}"
+                              SelectedValue="{Binding SelectedItem.ModuleId}"
+                              SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ModuleDraft">
+                                <TextBlock Text="{Binding Title}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="When a module is chosen, the schedule uses the module's title."
+                               FontSize="11" Foreground="#777" TextWrapping="Wrap" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" Text="Add an agenda item to get started." Foreground="#999"
+                       VerticalAlignment="Top"
+                       IsVisible="{Binding SelectedItem, Converter={x:Static ObjectConverters.IsNull}}" />
+
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>
