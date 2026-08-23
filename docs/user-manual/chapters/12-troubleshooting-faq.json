@@ -1,0 +1,69 @@
+{
+  "order": 12,
+  "title": "Troubleshooting & FAQ",
+  "subtitle": "The common questions and snags, gathered in one place, with the exact answer for each.",
+  "in_this_chapter": [
+    "Frequently asked questions",
+    "A whole-app symptom-to-fix table",
+    "Where to look when a document isn't right"
+  ],
+  "blocks": [
+    {
+      "h1": "Frequently asked questions"
+    },
+    {
+      "table": {
+        "headers": ["Question", "Answer"],
+        "rows": [
+          ["Do I need an internet connection?", "No. The app runs entirely on your computer, needs no account, and never sends anything anywhere on its own."],
+          ["Do I have to fill in every step?", "No. Fill in what fits your exercise. The app generates only the documents your **type** needs and leaves the rest; unfilled fields keep FEMA's prompts."],
+          ["Can I change the exercise type later?", "Yes, any time. Nothing is discarded — information a type doesn't use is kept and simply not generated."],
+          ["Where are my files?", "Your exercises are the **.hseep** files you saved (you chose the folder). Generated documents are in the folder you picked on the Generate step. Your people library is in your user-config folder (see the Installation Guide)."],
+          ["Is there an autosave?", "No — click **Save** as you work, like any document. Save before **New** or **Open**, which replace the current exercise."],
+          ["Why do documents still show [bracketed] text?", "Those are fields you haven't filled in (kept as FEMA's guidance) or FEMA's standing boilerplate that is meant to stay. Fill the field and regenerate to replace your own prompts."],
+          ["Can two people share a people library?", "The library is per-computer. You can copy the people-library.json file between computers (see the Installation Guide) to share it."],
+          ["Does the app send anything to FEMA or the cloud?", "Never. It is offline-first by design and has no telemetry."]
+        ],
+        "widths": [2.3, 4.2]
+      }
+    },
+    {
+      "h1": "Symptom → fix"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "Fix / where to look"],
+        "rows": [
+          ["The app won't open at all", "That's installation, not usage — see the **Installation Guide** (Start the App, and its Troubleshooting)."],
+          ["**Generate** button is greyed out", "The FEMA template library wasn't found. Keep the **templates/hseep-2020** folder with the app (Installation Guide)."],
+          ["A required document is “Not yet supported”", "It is on the roadmap but not built yet; everything else still generates."],
+          ["A capability shows a coverage warning", "Either no objective points at it, or (for operations-based) no inject exercises it. Link an objective (Objectives step) or add/point an inject (MSEL step)."],
+          ["An objective is flagged as not measurable/time-bound", "Add a number/target and a deadline to the sentence. Warnings don't block generating."],
+          ["A person isn't in a document I expected", "Check their **Role** (only staff roles appear in C/E directories) and that their organization has a **Level** (for the participant appendix)."],
+          ["Sensitive text showed in a player document", "It was in **Scenario → Background**. Move it to **detailed ground truth** and regenerate."],
+          ["I lost work after clicking New/Open", "Those replace the current exercise and there's no undo. Save first next time; reopen your last save to recover."],
+          ["A generated file wouldn't overwrite", "It was open in Word/Excel. Close it and generate again, or generate into a fresh folder."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "THE FASTEST DIAGNOSIS",
+        "text": "When a document isn't right, open the **Generate** step and read the **Checks** panel — it names errors and warnings with the exact field they point to (for example “Objectives[2].Statement”). Fix there, then regenerate."
+      }
+    },
+    {
+      "h1": "When a document still isn't right"
+    },
+    {
+      "bullets": [
+        "**A field is blank / shows a prompt:** fill it on the step that feeds that document (see the “Which steps feed which documents” table in the previous chapter), then regenerate.",
+        "**A whole section is missing:** it may be a section this exercise type doesn't use (for example, module sections on an operations-based exercise), or a document that's still on the roadmap.",
+        "**FEMA boilerplate remains:** standing guidance (assumptions, colour codes, facilitator slide notes, AAR narrative) is meant to be kept or adapted by you — that's expected even in a finished exercise.",
+        "**Formatting looks off after you edited in Word:** once you add screenshots or hand-edits in Word, don't regenerate over them — the app rebuilds the document from scratch each time."
+      ]
+    }
+  ]
+}

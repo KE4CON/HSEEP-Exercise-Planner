@@ -1,0 +1,84 @@
+{
+  "order": 7,
+  "title": "The Schedule Step",
+  "subtitle": "Build the agenda — times and activities — that fills the schedule appendix.",
+  "in_this_chapter": [
+    "In a nutshell: the running order for the day",
+    "Adding agenda items and what each field means",
+    "Linking a slot to a module",
+    "How times are entered"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "List the running order for the day — registration, briefings, modules, breaks, the hotwash — as timed **agenda items**. Each item either names its own **activity** or **runs a module** (taking that module's title). This fills the schedule appendix in the Situation Manual, Exercise Plan, and Controller/Evaluator Handbook."
+      }
+    },
+    {
+      "h1": "The layout of the step"
+    },
+    {
+      "p": "A **list of agenda items** on the left, with **Add item** and **Remove** buttons, and an editor on the right for the selected item. Items appear in the order you add them, which is the order they will read in the schedule."
+    },
+    {
+      "screenshot": "The Schedule step with the agenda list on the left and the start/end time, activity, and module fields on the right."
+    },
+    {
+      "h1": "Adding an agenda item"
+    },
+    {
+      "steps": [
+        "Click **Add item**. A new line appears in the list and opens in the editor.",
+        "Enter a **Start time** and, if you like, an **End time**.",
+        "Either type an **Activity** (like “Registration”) or, if this slot runs a scenario module, pick the module from the **…or this slot runs a module** dropdown.",
+        "Add the next item with **Add item**. Remove the selected one with **Remove** (no undo)."
+      ]
+    },
+    {
+      "h1": "The fields"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / how to fill it", "Example"],
+        "rows": [
+          ["**Start time**", "When the item begins. Type it in plain form; the app reads it leniently.", "8:30 AM (or 08:30, or 13:00)"],
+          ["**End time**", "When it ends. Optional — leave blank for a point-in-time item.", "9:00 AM"],
+          ["**Activity**", "What happens in this slot, when it is not a module.", "Registration, Player Brief, Hotwash"],
+          ["**…or this slot runs a module**", "Instead of an activity, choose a scenario module. The schedule then shows the module's title.", "The lights go out"]
+        ],
+        "widths": [1.8, 3.3, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "TYPING TIMES",
+        "text": "You can type times naturally — “**8:30 AM**”, “**8:30**”, or 24-hour “**13:00**” all work. If a time is left blank or can't be read, that slot's time simply appears empty rather than causing an error."
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "ACTIVITY OR MODULE — NOT BOTH",
+        "text": "If you choose a module for a slot, the schedule uses the **module's title** and ignores the typed Activity. Use Activity for non-module items (registration, briefings, breaks, hotwash); use the module dropdown for the slots that actually run your scenario modules."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["A schedule row shows a blank time", "The **Start time** was empty or unreadable. Re-type it (e.g. “9:00 AM”)."],
+          ["A row shows the wrong title", "If a **module** is selected for that slot, it uses the module's title, not the Activity text. Clear the module choice to use the Activity instead."],
+          ["The module dropdown is empty", "You have no scenario modules yet. Add them on the **Scenario modules** step first; they then appear here."],
+          ["Items are out of order", "Items read in the order they were added. Remove and re-add to reorder (a drag-to-reorder is a future enhancement)."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

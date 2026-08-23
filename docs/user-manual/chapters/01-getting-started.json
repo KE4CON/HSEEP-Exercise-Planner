@@ -1,0 +1,130 @@
+{
+  "order": 1,
+  "title": "Getting Started",
+  "subtitle": "The main window, how you move through the app, and the one idea that makes it all click.",
+  "in_this_chapter": [
+    "In a nutshell: enter once, generate all",
+    "The three parts of the window: toolbar, steps, form",
+    "Creating, opening, and saving exercises",
+    "The fastest way to learn: start from the example"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "You fill in the exercise **once**, moving down the list of steps on the left. When you reach **Generate**, the app writes every HSEEP document your exercise needs — filled in, formatted, ready to use. Change something and regenerate; every document updates. That is the whole idea: **enter once, generate all.**"
+      }
+    },
+    {
+      "h1": "What this app is for"
+    },
+    {
+      "p": "Planning a FEMA **HSEEP** (Homeland Security Exercise and Evaluation Program) exercise normally means typing the same facts — the exercise name, dates, objectives, organizations, scenario — into five or more separate Word documents, and keeping them all in sync by hand. This app removes that. You enter each fact in **one** place, and it generates the Situation Manual, Exercise Plan, Controller/Evaluator Handbook, Master Scenario Events List, After-Action Report / Improvement Plan, and the rest, all from that single set of information."
+    },
+    {
+      "p": "You do not have to be an HSEEP expert. The app is organized as a series of plain-language **steps**, each one explaining what it is for, and it suggests answers where it can. A built-in **Help & glossary** step (the last one) defines every term."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "NEW TO HSEEP?",
+        "text": "Read the short **Help & glossary** step first (it defines every term this manual uses), then come back here. You never have to memorize the jargon — it is always a click away."
+      }
+    },
+    {
+      "h1": "The main window"
+    },
+    {
+      "p": "When the app opens, the window has three parts:"
+    },
+    {
+      "table": {
+        "headers": ["Part of the window", "Where", "What it is"],
+        "rows": [
+          ["The **toolbar**", "Across the top (navy bar)", "Buttons for starting, opening, and saving exercises: **New**, **New from example**, **Open…**, **Save**, **Save As…**"],
+          ["The **step list**", "Down the left side", "Every step of building an exercise, in order. Click one to open it. The step you are on is highlighted."],
+          ["The **form**", "The large area in the center", "The fields for the step you are on. This is where you do your work."],
+          ["The **status line**", "Along the bottom", "Short messages — for example “Saved Cascading Outage 2026.hseep.” or “New exercise.”"]
+        ],
+        "widths": [1.5, 1.7, 3.3]
+      }
+    },
+    {
+      "screenshot": "The main window with the toolbar labeled at top, the step list on the left, the Basics form in the center, and the status line at the bottom."
+    },
+    {
+      "h1": "Moving through the steps"
+    },
+    {
+      "p": "The step list on the left is the heart of the app. Each entry shows the step name and a one-line description of what it is for. Click any step to jump to it — you can work in any order and return to earlier steps at any time. Nothing is locked, and nothing forces you to finish one step before starting another."
+    },
+    {
+      "table": {
+        "headers": ["Step", "What you do there"],
+        "rows": [
+          ["**Basics**", "Name the exercise; set its type, dates, location, sponsor, mission areas, and handling marking."],
+          ["**Objectives**", "Write each SMART objective and pick the core capabilities it exercises."],
+          ["**Organizations & People**", "List the participating organizations and the roster of people; reuse people from your library."],
+          ["**Scenario**", "Write the participant-facing background and the control-only ground truth."],
+          ["**Scenario modules**", "For discussion-based exercises: break play into modules with key issues and discussion questions."],
+          ["**Schedule**", "Build the agenda — times and activities."],
+          ["**MSEL (injects)**", "For operations-based exercises: the timed injects that drive play."],
+          ["**Findings & Improvement Plan**", "After the exercise: capture findings and track corrective actions to closure."],
+          ["**Generate**", "Review warnings, see which documents your exercise needs, and write them to a folder."],
+          ["**Help & glossary**", "A plain-language reference for every HSEEP term the app uses."]
+        ],
+        "widths": [2.0, 4.5]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "WHICH STEPS APPLY TO ME?",
+        "text": "You do not need every step for every exercise. A discussion-based tabletop uses **Scenario modules**; an operations-based exercise uses the **MSEL** instead. Fill in what fits your exercise — the app only generates the documents your type needs, and leaves the rest alone."
+      }
+    },
+    {
+      "h1": "Creating, opening, and saving"
+    },
+    {
+      "p": "Everything you do lives in a single exercise file with a **.hseep** ending — one file per exercise, which you own and can copy, back up, or email."
+    },
+    {
+      "steps": [
+        "**Start a new exercise:** click **New** for a blank start, or **New from example** to begin from a complete, worked sample you can edit.",
+        "**Open an existing one:** click **Open…**, find your **.hseep** file, and open it. Its information fills every step.",
+        "**Save your work:** click **Save**. The first time, the app asks where to put the file and what to name it (it suggests a name from the exercise). After that, **Save** writes to the same file; **Save As…** makes a copy under a new name.",
+        "**Keep saving as you go.** There is no autosave, so click **Save** after any substantial change — just as you would with any document."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "THE FASTEST WAY TO LEARN",
+        "text": "Click **New from example** now. It loads a full exercise — “Cascading Outage 2026” — with objectives, organizations, a scenario, injects, and an after-action finding already filled in. Click through the steps to see how a finished exercise looks, then use it as a template for your own by editing the fields and choosing **Save As…**."
+      }
+    },
+    {
+      "h1": "How the rest of this manual is organized"
+    },
+    {
+      "p": "There is one chapter for each step, in the order the steps appear, and each chapter names every field and explains what it does and why it matters. After the step chapters come reference chapters: the **HSEEP documents** the app generates, **Troubleshooting & FAQ**, a **Glossary**, and a **Keyboard & Navigation** reference. You can read straight through, or jump to the chapter for the step you are on."
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["The window did not open at all", "That is an installation matter, not a usage one — see the **Installation Guide** (Start the App, and its Troubleshooting)."],
+          ["I do not see a step I expected", "All ten steps are always listed on the left. If the list looks short, widen the window — the step list has a fixed width and the form area grows with the window."],
+          ["I clicked New and lost my work", "**New** starts a fresh exercise and does not save the old one. Always **Save** before starting or opening another exercise. There is no undo for **New**."],
+          ["I am not sure where my file went", "The first **Save** shows the folder and file name you chose. If unsure, use **Save As…** and deliberately pick a folder you will remember, such as your Documents folder."]
+        ],
+        "widths": [2.4, 4.1]
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "order": 3,
+  "title": "The Objectives Step",
+  "subtitle": "Write each SMART objective and pick the core capabilities it exercises — with suggestions.",
+  "in_this_chapter": [
+    "In a nutshell: objectives are what everything is built from",
+    "Adding, editing, and removing objectives",
+    "Writing a SMART objective (and the helper watermark)",
+    "Picking core capabilities — and letting the app suggest them"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "List what you want the exercise to achieve, one **SMART** objective at a time. For each objective, tick the **core capabilities** it exercises — or click **Suggest** and let the app propose them from your objective's wording. Objectives are the backbone: the scenario, injects, and evaluation all trace back to them."
+      }
+    },
+    {
+      "h1": "Why objectives come first"
+    },
+    {
+      "p": "In HSEEP, everything hangs off objectives. Each objective maps to one or more of the 32 **core capabilities**; those capabilities drive the evaluation guides and, ultimately, the After-Action Report. Get the objectives right and the rest of the exercise has a clear spine. The app surfaces coverage warnings later (on the **Generate** step) if an objective has no capability, or a capability is never exercised — so it is worth a little care here."
+    },
+    {
+      "h1": "The layout of the step"
+    },
+    {
+      "p": "The step is split in two: a **list of objectives** on the left with **Add objective** and **Remove** buttons beneath it, and, when an objective is selected, its **editor** on the right."
+    },
+    {
+      "screenshot": "The Objectives step: the objectives list on the left, and on the right the objective statement box, the suggestion chips, and the capability checkboxes."
+    },
+    {
+      "h1": "Adding and removing objectives"
+    },
+    {
+      "steps": [
+        "Click **Add objective**. A new objective appears in the list and opens in the editor on the right.",
+        "Type the objective in the large **Objective (one SMART sentence)** box (see below).",
+        "Tick the core capabilities it exercises, or click **Suggest** first.",
+        "To add another, click **Add objective** again. To delete the selected one, click **Remove** (there is no undo, so remove deliberately).",
+        "Click a different objective in the list at any time to edit it — your changes are kept as you switch."
+      ]
+    },
+    {
+      "h1": "Writing a SMART objective"
+    },
+    {
+      "p": "Write each objective as a single sentence that is **SMART**: Specific, Measurable, Achievable, Relevant, and Time-bound. The box shows a faint template to follow when it is empty:"
+    },
+    {
+      "code": "By the end of the exercise, [who] will [do what], measured by [how], within [time]."
+    },
+    {
+      "table": {
+        "headers": ["SMART part", "Ask yourself", "In the example"],
+        "rows": [
+          ["**Specific**", "Who does what?", "“the radio room will establish backup communications with all participating agencies”"],
+          ["**Measurable**", "How will you know it happened?", "“all participating agencies” (a countable target)"],
+          ["**Achievable**", "Is it realistic for this exercise?", "one radio room, one outage — yes"],
+          ["**Relevant**", "Does it tie to a capability?", "maps to Operational Communications"],
+          ["**Time-bound**", "By when?", "“within 30 minutes of the outage”"]
+        ],
+        "widths": [1.2, 2.3, 3.0]
+      }
+    },
+    {
+      "p": "A strong example: **“By the end of the exercise, the radio room will establish backup communications with all participating agencies within 30 minutes of the outage.”** The **Generate** step gently flags objectives that look like they might not be measurable or time-bound — as guidance, never as a blocker."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "MEASURABLE AND TIME-BOUND",
+        "text": "Two quick wins make almost any objective stronger: include a **number or target** (“all agencies”, “within 15 minutes”, “100%”) and a **deadline** (“within 30 minutes”, “by the end of the exercise”). Those two are what the app's SMART checks look for."
+      }
+    },
+    {
+      "h1": "Picking core capabilities"
+    },
+    {
+      "p": "Below the objective box is the list of the 32 core capabilities, each with a checkbox. Every capability is shown in **plain language first, then its formal name** — for example “Warning the public — Public Information and Warning” — so you never have to decode doctrine vocabulary. Tick every capability this objective exercises (usually one, sometimes two)."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "NO SEPARATE CAPABILITIES STEP",
+        "text": "You do not manage a separate list of capabilities. The app builds the exercise's capability list automatically from the ones you tick here, so the mapping chain always stays consistent."
+      }
+    },
+    {
+      "h2": "Letting the app suggest capabilities"
+    },
+    {
+      "p": "You do not have to scan all 32. Write the objective, then use the suggestion helper:"
+    },
+    {
+      "steps": [
+        "With an objective written and selected, look at the **Suggested from your objective** line above the capability list.",
+        "Click **Suggest**. The app reads your objective's wording and offers a short row of likely capabilities as clickable chips.",
+        "Click a chip to tick that capability instantly — the chip disappears once it is added.",
+        "Adjust by hand if you like: tick or untick any capability in the full list below. Click **Suggest** again after editing the objective to refresh the chips."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "SUGGEST, YOU CONFIRM",
+        "text": "The suggestions are a starting point, not a decision — you always confirm. If the objective mentions “communications,” expect **Operational Communications**; if it mentions “warn the public,” expect **Public Information and Warning**."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["**Suggest** offers nothing", "The objective may be too short or vague, or already covered. Write a fuller sentence naming what is done (e.g. “communications”, “public warning”), then click **Suggest** again."],
+          ["Generate warns “this objective isn't linked to a core capability”", "Tick at least one capability for that objective (or use **Suggest**). The link is what lets the exercise be evaluated."],
+          ["Generate warns an objective “may not be measurable / time-bound”", "Add a number/target and a deadline to the sentence. These are warnings only — you can generate anyway."],
+          ["I removed the wrong objective", "There is no undo. If you have not saved, close without saving and reopen your last save; otherwise re-add it. Save often to make this painless."],
+          ["A capability I want isn't in the chips", "The chips are only the top matches. Scroll the full capability list below and tick it directly."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

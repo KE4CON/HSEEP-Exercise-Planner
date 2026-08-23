@@ -1,0 +1,81 @@
+{
+  "order": 5,
+  "title": "The Scenario Step",
+  "subtitle": "The participant-facing background and the control-only ground truth — kept deliberately apart.",
+  "in_this_chapter": [
+    "In a nutshell: two scenario fields, two audiences",
+    "Background vs. detailed ground truth, and which documents each feeds",
+    "Writing each one well"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Write two things: a short **Background** that is safe for participants to read, and a fuller **detailed ground truth** meant only for control and evaluation staff. The app keeps them apart so the detailed version never leaks into a player-facing document."
+      }
+    },
+    {
+      "h1": "Why the scenario is split in two"
+    },
+    {
+      "p": "A scenario has two audiences with different needs. Players should know just enough background to react realistically; controllers and evaluators need the full picture — what really happens, when, and how it unfolds. If both lived in one block of text, every document would have to be hand-redacted. Instead, the app stores them separately and sends each to the right documents automatically."
+    },
+    {
+      "screenshot": "The Scenario step with the Background box above and the detailed ground truth box below."
+    },
+    {
+      "h1": "The two fields"
+    },
+    {
+      "table": {
+        "headers": ["Field", "Audience", "Goes into", "What to write"],
+        "rows": [
+          ["**Background (participant-facing)**", "Players & observers", "Situation Manual, Exercise Plan — and the overview of most documents", "A short, plain overview (a few sentences): what has happened and its impact, safe for anyone to read."],
+          ["**Detailed ground truth (control & evaluation staff only)**", "Controllers & evaluators", "Controller/Evaluator Handbook, and the scenario appendices of the operations documents", "The full scenario: the complete sequence, timings, and details controllers and evaluators need — never shown to players."]
+        ],
+        "widths": [1.9, 1.3, 1.7, 1.6]
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "KEEP GROUND TRUTH OUT OF PLAYER DOCUMENTS",
+        "text": "Put anything players should **not** see in **detailed ground truth**, never in **Background**. The Background text appears in participant-facing documents such as the Situation Manual and Exercise Plan; the detailed ground truth does not."
+      }
+    },
+    {
+      "h1": "Writing the background"
+    },
+    {
+      "p": "Keep it to two or three sentences that set the scene and the impact — for example: **“A derecho crosses the county and takes down the commercial power grid.”** This is the overview a participant reads to understand the situation; save the blow-by-blow for the ground truth or, for a discussion-based exercise, for the individual **scenario modules** (next chapter)."
+    },
+    {
+      "h1": "Writing the detailed ground truth"
+    },
+    {
+      "p": "Here you can be thorough. Describe the full sequence and the facts control staff must know to run and evaluate the exercise — for example: **“Control staff only: the outage lasts six hours and the primary repeater fails 90 minutes in.”** For operations-based exercises, the specific timed events belong in the **MSEL** step; for discussion-based exercises, the per-module events belong in **Scenario modules**. Use this field for the overall ground truth that ties them together."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "WHERE DETAIL LIVES",
+        "text": "Think in layers: **Background** = the short public setup; **detailed ground truth** = the full picture for staff; **Scenario modules** or the **MSEL** = the specific timed events. Each layer feeds the documents that need it."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["Player documents are missing scenario text", "The **Background** field is empty. Participant-facing documents draw their scenario overview from Background, not from the ground truth."],
+          ["Sensitive detail appeared in a player document", "It was typed into **Background**. Move it to **detailed ground truth**, which only reaches control/evaluation documents, and regenerate."],
+          ["I have lots of timed events to capture", "Don't cram them into these boxes. Use **Scenario modules** (discussion-based) or the **MSEL** step (operations-based) for timed, itemized events."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

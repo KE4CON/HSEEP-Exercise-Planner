@@ -1,0 +1,114 @@
+{
+  "order": 10,
+  "title": "The Generate Step",
+  "subtitle": "Review the checks, see which documents your exercise needs, and write them to a folder.",
+  "in_this_chapter": [
+    "In a nutshell: review, then generate",
+    "Reading the Checks list (errors vs. warnings)",
+    "The document plan: what your exercise needs and what the app can produce",
+    "Generating the documents to a folder"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "The Generate step shows two things: the **Checks** (any errors and gentle warnings) and the **document plan** (which documents your exercise type needs). Tick **Also generate optional documents** if you want them too, click **Choose folder & generate…**, pick a folder, and the app writes every document it can — filled in and formatted."
+      }
+    },
+    {
+      "h1": "Opening the step"
+    },
+    {
+      "p": "Click **Generate** — the last authoring step. The app re-checks your exercise and lists the documents each time you open the step, so what you see is always current."
+    },
+    {
+      "screenshot": "The Generate step showing the Checks panel at top, the document plan table in the middle, and the generate controls at the bottom."
+    },
+    {
+      "h1": "The Checks"
+    },
+    {
+      "p": "The top panel lists anything worth your attention, from two sources: **structural errors** (the exercise contradicts itself — a dangling reference, an end date before the start) and **quality warnings** (SMART and coverage advice). If there is nothing to report, it simply says so."
+    },
+    {
+      "table": {
+        "headers": ["Severity", "Meaning", "Does it block generating?"],
+        "rows": [
+          ["**Error**", "The model contradicts itself — for example the exercise has no name, or a finding points at an objective that no longer exists.", "No — but fix these; they usually indicate a real mistake."],
+          ["**Warning**", "Guidance — an objective that may not be measurable, a capability no inject exercises, no objectives yet.", "No. Warnings never block you; they teach."]
+        ],
+        "widths": [1.2, 4.0, 1.3]
+      }
+    },
+    {
+      "p": "Each row shows the severity, a plain-language message, and where it is (for example “Objectives[2].Statement”). Click **Re-check** any time to refresh the list after making changes on other steps."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "WARNINGS NEVER STOP YOU",
+        "text": "You can generate a working draft at any point, even with warnings — a half-finished exercise still produces useful documents, with FEMA's prompts left where you haven't filled something in. The checks are there to guide you toward a stronger exercise, not to gatekeep."
+      }
+    },
+    {
+      "h1": "The document plan"
+    },
+    {
+      "p": "The middle panel lists every document your exercise **type** calls for, with three columns:"
+    },
+    {
+      "table": {
+        "headers": ["Column", "What it tells you"],
+        "rows": [
+          ["**Document**", "The document's short name — SitMan, ExPlan, C-E Handbook, MSEL, EEGs, Extent of Play, Facilitator Guide, Participant Feedback, AAR-IP."],
+          ["**Requirement**", "How strongly your type needs it: **Required**, **Optional**, or a conditional note (for example required once the exercise is marked complex)."],
+          ["**Status**", "**Will generate** (required and the app can produce it), **Optional** (produced only if you ask), or **Not yet supported** (on the roadmap but not built yet)."]
+        ],
+        "widths": [1.5, 5.0]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "WHY SOME DOCUMENTS AREN'T LISTED",
+        "text": "The plan reflects your **exercise type** from the Basics step. A discussion-based tabletop lists the Situation Manual; an operations-based exercise lists the Exercise Plan and MSEL instead. Change the type on Basics and the plan updates."
+      }
+    },
+    {
+      "h1": "Generating the documents"
+    },
+    {
+      "steps": [
+        "If you want the optional documents as well as the required ones, tick **Also generate optional documents**.",
+        "Click **Choose folder & generate…**.",
+        "Pick the folder where you want the documents written (a fresh folder named for the exercise works well), and confirm.",
+        "Watch the status line: it reports how many documents were written and where — for example “Generated 5 document(s) into …”.",
+        "Open that folder to find your Word (.docx) documents and the Excel (.xlsx) MSEL, each filled in and formatted."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "WHAT “FILLED IN” MEANS",
+        "text": "Every fact you entered lands in the right place in every document. Anything you left blank keeps FEMA's own prompt text (often shown in [brackets]) so the document is still a usable working draft — fill the field and regenerate to replace the prompt."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["**Choose folder & generate…** is greyed out", "The FEMA template library wasn't found. See the Installation Guide (keep the templates folder with the app). You can still author and save meanwhile."],
+          ["A required document shows **Not yet supported**", "That document is on the roadmap but not built yet; everything else still generates. Nothing is hidden — the plan shows the whole set honestly."],
+          ["Documents still contain **[bracketed]** prompts", "Those are fields you haven't filled in yet, left as FEMA's guidance. Fill them on the relevant step and regenerate."],
+          ["The status line says a generation error", "Read the message — it names the problem. Most often it is a locked file (close the document in Word) or a folder you can't write to (pick another)."],
+          ["Nothing generated / “Nothing to generate yet”", "Add objectives and details first — an empty exercise has little to produce. Fill in the earlier steps, then generate."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "order": 2,
+  "title": "The Basics Step",
+  "subtitle": "Name the exercise and set its type, dates, location, sponsor, mission areas, and handling.",
+  "in_this_chapter": [
+    "In a nutshell: the identity of your exercise",
+    "Every field on the Basics form, and what each one means",
+    "Choosing the exercise type — and what “complex” changes",
+    "Setting the handling / protective marking (FOUO/CUI)"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN A NUTSHELL",
+        "text": "Basics is the identity of your exercise: its name, type, when and where it happens, who sponsors it, which mission areas it covers, and how sensitive it is. Only the **name** and **type** are truly required — fill in the rest as you know it. Everything here flows into the top of every generated document."
+      }
+    },
+    {
+      "h1": "Opening the step"
+    },
+    {
+      "p": "Click **Basics** at the top of the step list on the left. The form appears in the center. You can change anything here later — the app never locks a field, and a reminder on the step says so."
+    },
+    {
+      "screenshot": "The Basics step with the Exercise name field at the top and the type, dates, and handling fields below."
+    },
+    {
+      "h1": "The fields, one by one"
+    },
+    {
+      "p": "Fill in what you know; leave the rest for later. Here is every field on the form:"
+    },
+    {
+      "table": {
+        "headers": ["Field", "What it means / what to enter", "Example"],
+        "rows": [
+          ["**Exercise name**", "The formal name of the exercise. Required. This appears on the cover and in the header of every document.", "Cascading Outage 2026"],
+          ["**Exercise type**", "How the exercise is run, chosen from the seven HSEEP types (see below). Required.", "Tabletop Exercise"],
+          ["**This is a complex exercise**", "A checkbox. Tick it when the exercise is large enough to need the conditional documents (see “complex,” below).", "(ticked for a complex tabletop)"],
+          ["**Purpose**", "One plain sentence: what is this exercise about? It frames the objectives and seeds intro text.", "Practise keeping the county connected when the power and phones go down."],
+          ["**Scope**", "The formal scope statement: who plays, what is covered, what is not.", "A half-day tabletop at the county EOC with EMA and ESV RACES/ARES."],
+          ["**Start date / End date**", "Pick the dates from the calendar buttons. A single-day exercise uses the same date, or leave End blank.", "September 12, 2026"],
+          ["**Location**", "Where the exercise is held.", "McHenry County EOC, Woodstock, IL"],
+          ["**Sponsor organization**", "The organization hosting or sponsoring the exercise. Appears on the cover banner and footer.", "McHenry County Emergency Management Agency"],
+          ["**Threat or hazard**", "The threat or hazard the exercise is built around.", "Technological / long-duration power outage"],
+          ["**Mission areas**", "Tick the National Preparedness Goal mission areas the exercise addresses (one or more).", "Response, Recovery"],
+          ["**Handling / protective marking**", "How sensitive the documents are (see below). The app stamps this on every document.", "For Official Use Only"],
+          ["**Custom marking wording**", "Only used when the handling is set to **Custom** — the exact wording to place on the documents.", "LAW ENFORCEMENT SENSITIVE"]
+        ],
+        "widths": [1.7, 3.4, 1.4]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "WRITE A PURPOSE FIRST",
+        "text": "A one-sentence **Purpose** — “what is this exercise about?” — makes every later step easier. It is the north star your objectives, scenario, and injects all point back to."
+      }
+    },
+    {
+      "h1": "Choosing the exercise type"
+    },
+    {
+      "p": "Click the **Exercise type** dropdown and pick one of the seven HSEEP types. They run from the simplest, discussion-based formats to the most involved, operations-based ones:"
+    },
+    {
+      "table": {
+        "headers": ["Type", "Family", "In brief"],
+        "rows": [
+          ["**Seminar**", "Discussion-based", "Orient people to plans, authorities, or concepts."],
+          ["**Workshop**", "Discussion-based", "Like a seminar, but produces a tangible product (a plan, an SOP)."],
+          ["**Tabletop Exercise**", "Discussion-based", "A facilitated, no-fault discussion of a scenario. Built around a Situation Manual."],
+          ["**Game**", "Discussion-based", "A simulation of operations, often with competing teams."],
+          ["**Drill**", "Operations-based", "Validate one function or capability in one organization."],
+          ["**Functional Exercise**", "Operations-based", "Validate multiple functions at the command/EOC level; driven by an MSEL."],
+          ["**Full-Scale Exercise**", "Operations-based", "Multi-agency, real-time, with actual mobilization under ICS."]
+        ],
+        "widths": [1.9, 1.7, 2.9]
+      }
+    },
+    {
+      "p": "The type matters because it decides **which documents your exercise needs**. Discussion-based exercises center on a Situation Manual and scenario modules; operations-based exercises center on an Exercise Plan and the MSEL. The **Generate** step shows exactly which documents your chosen type calls for."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "YOU CAN CHANGE THE TYPE ANY TIME",
+        "text": "Switching the type never discards your work. Information a type does not use (say, injects on a seminar) is simply kept and not generated — switch back and it is all still there."
+      }
+    },
+    {
+      "h2": "What “complex” changes"
+    },
+    {
+      "p": "Ticking **This is a complex exercise** tells the app the exercise is involved enough to need the *conditional* documents — for a discussion-based exercise, that means the Controller/Evaluator Handbook, the MSEL, and the Exercise Evaluation Guides become required rather than optional. For operations-based exercises those are already required, so the checkbox mainly affects tabletops and games. The **Generate** step reflects your choice in the “Requirement” column."
+    },
+    {
+      "h1": "Setting the handling / protective marking"
+    },
+    {
+      "p": "The **Handling / protective marking** dropdown controls the sensitivity banner stamped on your documents. Choose the one that matches your material:"
+    },
+    {
+      "table": {
+        "headers": ["Choice", "What appears on the documents"],
+        "rows": [
+          ["**None**", "No marking is filled in — FEMA's own “[PROTECTIVE MARKING, AS APPROPRIATE]” prompt is left in place, so an unmarked document is a visible, deliberate choice rather than a silent omission."],
+          ["**For Official Use Only**", "“FOR OFFICIAL USE ONLY” is stamped on the cover, header, and footer as appropriate."],
+          ["**Controlled Unclassified Information**", "“CONTROLLED UNCLASSIFIED INFORMATION” is stamped in the same places."],
+          ["**Custom**", "Your exact wording from the **Custom marking wording** box is used — for a marking your jurisdiction requires."]
+        ],
+        "widths": [2.2, 4.3]
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "SENSITIVITY IS YOURS TO CONTROL",
+        "text": "The app stamps the marking you choose, but it never publishes, emails, or transmits anything. Handling generated documents appropriately — who receives them, how they are stored — is up to you."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "table": {
+        "headers": ["Symptom", "What to do"],
+        "rows": [
+          ["The **Generate** step later flags “the exercise needs a name”", "Basics **Exercise name** is blank. It is the one always-required field; fill it in."],
+          ["A document shows **[PROTECTIVE MARKING, AS APPROPRIATE]**", "Handling is set to **None**. Choose a marking (or leave it, deliberately, if the document is unmarked)."],
+          ["I chose **Custom** but no marking appears", "Type the wording into the **Custom marking wording** box — Custom uses that text."],
+          ["The end date is before the start date", "The Generate step will warn about this. Fix the dates on the calendar buttons."],
+          ["The type dropdown shows odd names", "The dropdown uses the official HSEEP names (for example “Full-Scale Exercise”). That is intentional — those are the doctrine names printed in the documents."]
+        ],
+        "widths": [2.6, 3.9]
+      }
+    }
+  ]
+}
