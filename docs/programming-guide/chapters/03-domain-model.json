@@ -1,0 +1,85 @@
+{
+  "order": 3,
+  "title": "The Domain Model",
+  "subtitle": "The immutable Exercise record and its parts — the single source of truth.",
+  "in_this_chapter": [
+    "The Exercise record and the graph hanging off it",
+    "Why the model is immutable, and how EquatableList keeps value equality",
+    "What is required vs. optional, and where validation lives"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "`Exercise` is one immutable C# record holding the whole exercise as a graph of smaller records; every collection uses `EquatableList<T>` so two exercises compare equal by value, which is what makes save/load round-trips and change detection reliable."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "The Domain layer is the heart of the product: the plain data types that represent an exercise, plus the structural rules that keep the graph coherent. Everything else reads from here. There is no I/O and no UI in this layer — just types and pure logic — so it is small, fast to test, and easy to reason about."
+    },
+    {
+      "h1": "The Exercise record"
+    },
+    {
+      "p": "`Exercise` (in `Exercise.cs`) is a `sealed record`. It carries the metadata (name, type, dates, location, sponsor, handling, mission areas, purpose, scope, threat/hazard) and the collections that make up the exercise: `Objectives`, `Capabilities`, `Organizations`, `Participants`, `FunctionalGroups`, `Schedule`, `Acronyms`, a `Scenario`, `Injects`, `EvaluationGuides`, `Findings`, and `CorrectiveActions`. Each element is itself a small record — `ExerciseObjective`, `ExerciseCapability`, `ParticipatingOrganization`, `Participant`, `Inject`, `Finding`, `CorrectiveAction`, and so on."
+    },
+    {
+      "p": "Only two properties are `required`: `Name` and `Type`. Everything else is optional, so a planner can start with what they know and fill in the rest. Completeness is *reported* by validation, never *enforced* by the constructor — the app must never block progress on a field the user has not thought about yet."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **record** is a C# type built for immutable data: you create it, you don't change it. To make an edited copy you use a **with-expression** — `exercise with { Name = \"…\" }` — which returns a new record, leaving the original untouched."
+      }
+    },
+    {
+      "h1": "Why immutable"
+    },
+    {
+      "p": "Immutability is a direct consequence of the thesis. If documents are read-only views of the model, the model should not change under them. Records give value semantics for free: two `Exercise` values with the same contents are equal, and a `with` edit produces a new value rather than mutating shared state. That makes the save → load → equal round-trip trustworthy and makes it safe to hand the same `Exercise` to several generators at once."
+    },
+    {
+      "h1": "EquatableList: the one catch, solved"
+    },
+    {
+      "p": "Records compare their properties by value — but a plain `List<T>` compares by **reference**, which would silently break record equality the moment a collection was involved. So every collection on every domain record uses `EquatableList<T>` (in `EquatableList.cs`), a `List<T>` subclass that implements `IEquatable<EquatableList<T>>` to compare element by element. This is what keeps the whole model genuinely value-comparable, which the persistence round-trip test relies on."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "**Value equality** means two objects are equal when their contents match. **Reference equality** means they are equal only if they are literally the same object in memory. `EquatableList<T>` exists to give lists the former."
+      }
+    },
+    {
+      "h1": "The mapping chain, in the types"
+    },
+    {
+      "p": "HSEEP's mapping chain — Program Priorities → Objectives → Core Capabilities → Capability Targets → Critical Tasks — is expressed directly in the records. An `ExerciseObjective` holds `CoreCapabilityIds`; an `ExerciseCapability` holds `Targets`; a `CapabilityTarget` holds `CriticalTasks`. Critical tasks are the leaf everything downstream (the EEGs, the MSEL) points at. Cross-references between parts are stored as ids (`Guid` or capability-id strings), never by copying the referenced object — so nothing is stored twice."
+    },
+    {
+      "p": "`Exercise` also exposes small helpers that walk this graph, such as `FindCriticalTask(Guid)`, which searches every capability's targets for a task by id. These keep graph-walking logic in one tested place instead of scattered across generators."
+    },
+    {
+      "h1": "Where validation lives"
+    },
+    {
+      "p": "The Domain owns **structural** validation only — the checks that are pure facts about the model: required text is present, dates are sane, and every cross-reference resolves to something that exists. `ExerciseValidator.Validate(exercise)` returns a list of `ValidationIssue`s, each with a `ValidationSeverity` (`Error` or `Warning`) and a stable `Code` from `ValidationCodes` so tests and the UI never match on message text. `ExerciseValidator.IsCoherent(exercise)` is true when there are no errors."
+    },
+    {
+      "p": "**Judgement** checks — is an objective really SMART? is a capability exercised by any inject? — are deliberately *not* here. They are advice, not invariants, and they live one layer up in the services' `ValidationService` (see the Services chapter). Keeping the two apart means the Domain answers only questions with a definite yes/no."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "New collection on a domain record? Use `EquatableList<T>`, not `List<T>` — or you silently break value equality and the persistence round-trip. New cross-reference? Store an **id**, never a copy of the referenced object. New rule? If it is a definite fact about the model it belongs in `ExerciseValidator` (with a new `ValidationCodes` entry); if it is advice, it belongs in `ValidationService`."
+      }
+    }
+  ]
+}

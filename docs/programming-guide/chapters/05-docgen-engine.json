@@ -1,0 +1,86 @@
+{
+  "order": 5,
+  "title": "The Generation Engine",
+  "subtitle": "How DocGen fills FEMA's official templates — placeholders, run-spanning replacement, and repeating regions.",
+  "in_this_chapter": [
+    "Template-fill, not recreate — and why",
+    "DocxPlaceholderFiller: replacing bracketed prompts across runs, headers, and footers",
+    "DocxRepeater: growing and shrinking repeating regions by cloning FEMA's own slots",
+    "The shared building blocks: ExerciseText and CommonRegions"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "DocGen fills FEMA's official `.docx` templates in place: `DocxPlaceholderFiller` replaces bracketed prompts even when Word has split them across runs, and `DocxRepeater` grows or shrinks repeating sections by cloning the template's own slots — so output stays doctrine-faithful."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "DocGen is the layer that turns an `Exercise` plus an official template into a finished document. Its guiding rule is **template-fill, not recreate**: rather than rebuilding FEMA's layouts in code, it opens FEMA's own `.docx` and fills the blanks. That keeps every document matching FEMA's formatting exactly and makes tracking a template revision a matter of swapping a file, not rewriting layout code."
+    },
+    {
+      "h1": "The template source seam"
+    },
+    {
+      "p": "All template access goes through the `ITemplateSource` interface, so generation can be tested against fixtures without touching the real library. `FileSystemTemplateSource` is the production implementation, reading from the committed `templates/hseep-2020` folder. It resolves a document type to a file via `HseepTemplateLibrary` (which maps each `HseepDocumentType` to its FEMA file name, kept verbatim so a newer library revision is a copy rather than a rename). It also offers a by-path overload used by the EEGs, which are one file per capability rather than one per document type."
+    },
+    {
+      "p": "Every generator implements `IDocumentGenerator`: a `DocumentType` property and `GenerateAsync(exercise, output, cancellationToken)`. The universal pattern inside is: copy the template into a `MemoryStream` (never touch the file on disk), open it with `WordprocessingDocument`, fill it, save, and copy the result to the caller's stream."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **run** is Word's unit of text with uniform formatting; a single visible word can be split across several runs. A **placeholder** here is FEMA's bracketed prompt text, like `[Exercise Name]`. The templates have no form fields — the fill-in points are ordinary prose — so matching happens on text."
+      }
+    },
+    {
+      "h1": "DocxPlaceholderFiller: the substitution engine"
+    },
+    {
+      "p": "`DocxPlaceholderFiller.Fill(document, values)` replaces every bracketed placeholder the `values` map covers, and it solves two problems that trip up naïve string replacement:"
+    },
+    {
+      "bullets": [
+        "**Word splits placeholders across runs.** `[Exercise Name]` may be stored as `[Exer` + `cise Name]`. So matching is done on the paragraph's *whole* text, and the replacement is written back across exactly the runs the match covered — preserving surrounding formatting instead of flattening the paragraph.",
+        "**Placeholders live in headers and footers too**, not just the body — the sponsor and the protective marking sit in footers — so `AllParagraphs` walks the body, every header part, and every footer part."
+      ]
+    },
+    {
+      "p": "Along the way it also handles the details that make output look finished: `ClearFillHighlight` removes FEMA's yellow “replace me” highlight from anything actually filled (prompts left alone keep theirs); `LeftAlignJustifiedTableValue` stops a long value stretching across a justified table cell; and `SplitOnNewlines` turns a multi-line value into one paragraph per line (so each line is a “last line” and is not stretched). A companion method, `FindPlaceholders(document)`, lists every bracketed prompt still present — the basis of the completeness tests."
+    },
+    {
+      "h1": "DocxRepeater: repeating regions"
+    },
+    {
+      "p": "FEMA's templates hard-code a fixed number of slots — five objective rows, three module sections, five acronym rows. Substitution alone can only fill what is there. `DocxRepeater` grows and shrinks these to fit the real data using one approach everywhere: take the template's first slot as a **prototype**, deep-clone it once per item, fill each clone, then delete the originals. Cloning rather than building elements from scratch is what preserves FEMA's styling, numbering, and borders."
+    },
+    {
+      "p": "`Repeat(prototype, items, fill)` does this for a single repeated element (a table row, a bullet); `RepeatBlock(prototypeBlock, extraBlocks, items, fill)` does it for a multi-element slot (a whole module section is a heading plus everything under it). Helpers like `RowsContaining`, `ParagraphsContaining`, `CellParagraphs`, and `SetText` locate and fill the slots. If an exercise has nothing for a region, the slots are simply removed — or, where a section break must stay for page layout, the prompt text is cleared but the paragraph is kept."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **prototype** is the one template slot we copy. **Deep clone** means copying an element and everything inside it, so the copy carries all of FEMA's formatting. A **section break** controls page layout; deleting one would reflow the document, so those paragraphs are emptied rather than removed."
+      }
+    },
+    {
+      "h1": "Shared building blocks"
+    },
+    {
+      "p": "Two helpers keep the individual generators from repeating themselves. `ExerciseText` holds the single-value formatters shared across documents — date ranges, duration, handling marking, mission areas, the objective and capability lists, the participant summary, the point-of-contact block, and the role display names — each returning `null` (never an empty string) when there is nothing to say, so the caller leaves FEMA's prompt in place. `CommonRegions` holds the tables FEMA reuses verbatim across templates — the objectives table, the schedule, the participant appendix, and the acronyms — each parameterized by the calling document's own placeholder strings so every document keeps its own completeness test honest."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Fill FEMA's template; never recreate its layout. Match placeholders on whole-paragraph text (they split across runs), and grow repeating regions by **cloning the template's own slot**, not by constructing elements — that is what keeps the output byte-faithful to FEMA. And leave a prompt in place whenever the model has nothing for it: a blank is worse than FEMA's own guidance."
+      }
+    }
+  ]
+}

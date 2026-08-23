@@ -1,0 +1,86 @@
+{
+  "order": 7,
+  "title": "The Services Layer",
+  "subtitle": "Orchestration, validation, improvement tracking, persistence, and suggestions — the seam the UI calls.",
+  "in_this_chapter": [
+    "DocumentService: mapping an exercise to its document set and producing it",
+    "ValidationService: the judgement layer (SMART + coverage)",
+    "ImprovementService: the corrective-action lifecycle",
+    "The stores and the capability suggester"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "The Services layer is the set of peer services the UI calls — `DocumentService`, `ValidationService`, `ImprovementService`, `ExerciseStore`, `PeopleLibraryStore`, `CapabilitySuggester` — each consuming the Domain (and, for generation, DocGen) and each independently testable."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "Services sit above the Domain and DocGen and below the UI. They are where cross-cutting operations live so the UI can stay thin and the Domain can stay pure. The UI never touches a generator or the Open XML SDK directly — it calls a service."
+    },
+    {
+      "h1": "DocumentService — orchestration"
+    },
+    {
+      "p": "`DocumentService` is the seam the UI calls to turn an exercise into documents. It owns the set of generators in a `FrozenDictionary<HseepDocumentType, IDocumentGenerator>`, wiring each to the template source and to the capability catalog (via a private `CatalogCapabilityNames` adapter that implements DocGen's `ICapabilityNameLookup` — the layering trick from Chapter 2). Its key methods:"
+    },
+    {
+      "bullets": [
+        "`PlanFor(exercise)` maps the HSEEP document matrix (`HseepDocumentSet`) onto what is implemented, returning a `DocumentPlanItem` per document with its requirement, whether it is required at this complexity, and whether the app can generate it yet. Not-yet-built documents surface as `IsSupported = false` rather than being hidden.",
+        "`GenerateAsync(exercise, type, stream)` dispatches to the right generator, or throws `NotSupportedException` for one not built.",
+        "`GenerateToDirectoryAsync(exercise, dir, includeOptional)` writes the required (optionally also optional) supported documents to files, using `SuggestedFileName` and `FileExtension` (`.xlsx` for the MSEL, `.zip` for the EEGs, `.docx` otherwise)."
+      ]
+    },
+    {
+      "h1": "ValidationService — the judgement layer"
+    },
+    {
+      "p": "`ValidationService` is the counterpart to the Domain's `ExerciseValidator`: it holds the checks that are *advice*, not invariants, and everything it raises is a `Warning` — it guides, never blocks. `Review(exercise)` returns the judgement warnings alone; `Validate(exercise)` returns the Domain's structural errors followed by those warnings, so the UI can present both together. Its codes are in `QualityValidationCodes`."
+    },
+    {
+      "p": "It does two things. **SMART advice**, per objective: heuristics flag statements that look not-measurable (no number/quantifier), not-time-bound (no deadline/duration), too vague (very short), or not linked to a capability. **Coverage**, across the mapping chain: no objectives at all; a capability the exercise carries that no objective points at; and — only once the MSEL has injects, so an exercise with none is not spammed — a capability that no inject exercises. A well-formed exercise raises nothing, which is asserted against the fully-populated sample."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **heuristic** is a rule of thumb that is usually right, not a proof — here, simple word checks that suggest whether an objective reads as measurable or time-bound. It is guidance the planner can ignore."
+      }
+    },
+    {
+      "h1": "ImprovementService — the corrective-action lifecycle"
+    },
+    {
+      "p": "`ImprovementService` tracks Improvement Plan corrective actions to closure. Because actions are immutable records, its lifecycle methods return a *new* action: `Start`, `Complete(on)`, `Cancel`, `Reopen`, and a general `Transition` guarded by an allowed-transitions matrix so an impossible move throws rather than corrupting the tracker. Completing always records a date; every non-completed state clears it. `Apply(exercise, actionId, change)` returns a new exercise with one action swapped, leaving the original untouched."
+    },
+    {
+      "p": "For reporting it offers `IsOpen`, `IsOverdue(asOf)` (always against a supplied date, never the wall clock, so it stays deterministic), the `Open` / `Overdue` / `DueThrough` filters, and a by-state `Summarize`. `Track(exercises)` flattens the corrective actions of many exercises into one register, each tagged with its source exercise and the finding it answers — the persist-across-exercises view."
+    },
+    {
+      "h1": "The stores"
+    },
+    {
+      "p": "`ExerciseStore` (implementing `IExerciseStore`) loads and saves an exercise as a local file — a versioned JSON envelope (`ExerciseFile`) written to a `.hseep` file with `System.Text.Json`. Saving is **atomic**: it writes to a sibling temp file and moves it into place, so an interrupted save can never leave a half-written exercise where the planner's work used to be. Saving is unconditional — an exercise that does not yet validate is still the planner's work and must be saveable; validation reports, it does not gate."
+    },
+    {
+      "p": "`PeopleLibraryStore` persists the reusable people library (`LibraryPerson` records) as one local JSON file under the user's application-data folder. It is small and forgiving: a missing or corrupt file reads as an empty library rather than throwing, and it saves atomically like the exercise store."
+    },
+    {
+      "h1": "CapabilitySuggester"
+    },
+    {
+      "p": "`CapabilitySuggester.Suggest(objectiveText)` powers the objective step's F18 suggestions. It scores each catalog capability by how many of its own distinctive words appear in the objective, with a strong boost when the capability's name (formal or plain-language) appears verbatim, and returns the top matches. It is deliberately simple and explainable — guidance the planner confirms — and it is unit-tested with representative objectives."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Put orchestration and judgement here, not in the UI or the Domain. A new kind of *advice* is a `ValidationService` check with a `QualityValidationCodes` entry (a `Warning`); a new *invariant* belongs in the Domain's `ExerciseValidator`. Keep time-dependent logic testable by passing the date in (as `IsOverdue(asOf)` does) rather than reading the clock."
+      }
+    }
+  ]
+}

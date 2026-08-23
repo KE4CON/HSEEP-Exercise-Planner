@@ -1,0 +1,84 @@
+{
+  "order": 6,
+  "title": "The Document Generators",
+  "subtitle": "One generator per document, the placeholder-constant discipline, and the two special formats.",
+  "in_this_chapter": [
+    "The three-part pattern every Word generator follows",
+    "Why placeholders are named constants, tested both ways",
+    "The MSEL (native .xlsx) and the EEGs (a per-capability zip)",
+    "What is filled and what is deliberately left"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "Each Word document has a generator, a class of placeholder-string constants, and (if it has repeating tables) a regions helper; the MSEL is built from scratch as a native `.xlsx` and the EEGs are produced as a per-capability set zipped together."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "This chapter is the map of the individual generators. Each produces one HSEEP document by filling FEMA's official template with the engine from the previous chapter. Learn the pattern once and every generator reads the same way."
+    },
+    {
+      "h1": "The three-part pattern"
+    },
+    {
+      "table": {
+        "headers": ["Part", "Example", "Job"],
+        "rows": [
+          ["A **placeholders** class", "`SitManPlaceholders`, `ExPlanPlaceholders`, `CehbPlaceholders`, `AarPlaceholders`, `XpaPlaceholders`, `FacilitatorGuidePlaceholders`, `FeedbackFormPlaceholders`, `EegPlaceholders`", "Verbatim bracketed strings from the template, as named constants."],
+          ["A **generator**", "`SitManGenerator`, `ExPlanGenerator`, `CehbGenerator`, `AarGenerator`, `XpaGenerator`, `FacilitatorGuideGenerator`, `FeedbackFormGenerator`, `MselGenerator`, `EegGenerator`", "Implements `IDocumentGenerator`; builds the single-value map and calls the regions."],
+          ["A **regions** helper", "`SitManRegions`, `ExPlanRegions`, `CehbRegions`, `AarRegions`, `XpaRegions` (plus shared `CommonRegions`)", "Grows and fills the document's repeating tables/sections."]
+        ],
+        "widths": [1.3, 3.4, 1.8]
+      }
+    },
+    {
+      "p": "A generator's `GenerateAsync` grows the repeating regions first (so any single-value placeholder that survives inside a cloned row still gets filled), then calls `DocxPlaceholderFiller.Fill` with a `BuildValues` map of the single-value placeholders. `BuildValues` only adds an entry when the model actually has a value, which is how unfilled fields keep FEMA's prompt."
+    },
+    {
+      "h1": "Why placeholders are named constants"
+    },
+    {
+      "p": "FEMA's templates carry no stable keys — the fill-in points are prose, brackets included, sometimes with FEMA's own inconsistencies (near-duplicate prompts that differ only by a trailing period, or different capitalisation in a heading than in body text). So each placeholder is a **named constant** quoting the template verbatim. That means a template revision that rewords a prompt shows up as one edit in one place, and the mapping can be tested for completeness."
+    },
+    {
+      "p": "Every Word document has two reflection-based tests that pair the constants against the real template: one asserts **every declared constant exists in FEMA's template**, the other asserts **every placeholder in the template is declared by a constant**. Together they guarantee nothing drifts — if FEMA rewords or adds a prompt, a test fails and names it. This is also the tripwire for absorbing future FEMA revisions (see the maintainer's playbook)."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "**Reflection** is code inspecting itself at runtime — here, listing all the `public const string` fields on a placeholders class so a test can check them against the template without anyone maintaining a second list."
+      }
+    },
+    {
+      "h1": "The MSEL: a native .xlsx built from scratch"
+    },
+    {
+      "p": "The MSEL is the one document that is **built**, not template-filled. FEMA ships it only as a legacy binary `.xls`, which the Open XML SDK cannot read — so there is no file to fill. But the MSEL is a data grid, not a prose layout, so reproducing it faithfully means reproducing its **columns**, which HSEEP doctrine standardizes. `MselGenerator` writes a modern `.xlsx` with `SpreadsheetDocument`: the doctrinal columns (scenario time, synopsis, responsible controller, instructions, recipient, expected response, objective, capability/critical task, notes), a handling banner, a bold header, sensible column widths, frozen panes, and an autofilter. It uses only the already-approved Open XML SDK, so no new dependency was added, and it includes the `Normal` cell style so Excel never offers to “repair” the file."
+    },
+    {
+      "h1": "The EEGs: a per-capability set, zipped"
+    },
+    {
+      "p": "The Exercise Evaluation Guides are not one file: FEMA ships one guide per capability per mission area — 48 files. `EegGenerator` produces one filled guide per capability the exercise carries, choosing the template by mission area, and returns the set as a single `.zip` so the one-document-one-stream shape holds. Template selection is an **explicit map** in `EegTemplateLibrary` (all 48 `(mission area, capability id) → path` entries), because FEMA's file names abbreviate capability names inconsistently (“Operational Communication” without the s, “Fatality Management Systems” where the catalog says “Services”), so name-matching is unreliable. Each guide is filled from the exercise's own capability targets and critical tasks — the page-1 definitions positionally, the rating table by its numbered back-references — with the evaluator's rating fields left as prompts."
+    },
+    {
+      "h1": "What is filled, and what is left"
+    },
+    {
+      "p": "Generators fill only what the model holds. FEMA's standing boilerplate — the exercise assumptions, SimCell colour codes, safety and briefing procedures, sample agendas, the facilitator's slide notes, and the evaluator's Analysis-of-Capabilities narrative — is deliberately left in place, because it is guidance the planner keeps or adapts, not data the app can fill. The completeness tests still require every such prompt to be *declared*; leaving it unfilled is a choice, not an oversight. Two sections that need data the model does not richly carry — parts of the C/E assignment matrix beyond position/venue, and the AAR narrative — are also left by design."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Adding or changing a filled field means changing three things in step: the **placeholders** constant (verbatim from the template), the generator's `BuildValues` (or the regions helper), and — if the template itself changed — re-running the two completeness tests until green. Never fill a field with an empty string to “clear” a prompt; omit it from the map and let FEMA's guidance stand."
+      }
+    }
+  ]
+}

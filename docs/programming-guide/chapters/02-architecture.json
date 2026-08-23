@@ -1,0 +1,84 @@
+{
+  "order": 2,
+  "title": "Architecture & Layers",
+  "subtitle": "Four projects, one direction of dependency, boundaries the compiler enforces.",
+  "in_this_chapter": [
+    "The four layers and what each may depend on",
+    "How the boundaries are enforced (not just documented)",
+    "Where a new piece of code belongs"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "The solution is four projects — Domain, DocGen, Services, UI — that depend only downward, and the dependencies are wired so the compiler refuses to let a lower layer reach up."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "The code is split into four separate projects (`.csproj`), one per layer. Each has a single responsibility, and each may reference only the layers beneath it. This keeps concerns from bleeding together — the rules of HSEEP stay out of the UI, the Open XML plumbing stays out of the services, and so on — and it means a change in one layer has a small, predictable blast radius."
+    },
+    {
+      "h1": "The four layers"
+    },
+    {
+      "table": {
+        "headers": ["Layer", "Project", "Responsibility", "May reference"],
+        "rows": [
+          ["**L1 Domain**", "`ExercisePlanner.Domain`", "Pure model types (records) + structural validation. No I/O, no UI.", "nothing (only the framework)"],
+          ["**L2 DocGen**", "`ExercisePlanner.DocGen`", "Turn an `Exercise` + an official template into a `.docx`/`.xlsx`. Knows Open XML; nothing about the UI.", "Domain"],
+          ["**L3 Services**", "`ExercisePlanner.Services`", "Peer services over the domain: store, catalog, document orchestration, validation, improvement tracking, suggestions.", "Domain, DocGen"],
+          ["**L4 UI**", "`ExercisePlanner.UI`", "Avalonia views and view models (the authoring app).", "Services, Domain"]
+        ],
+        "widths": [1.1, 1.7, 2.5, 1.2]
+      }
+    },
+    {
+      "p": "Each layer except the UI has a matching test project (`*.Tests`). The UI has none by deliberate choice — its logic lives in the services it calls, which are tested, so the UI stays thin."
+    },
+    {
+      "h1": "Why this way"
+    },
+    {
+      "p": "The layering mirrors the thesis. The **Domain** is the single source of truth, so it depends on nothing and can be reasoned about in isolation. **DocGen** only ever reads the domain to produce documents, so it sits just above and never reaches sideways into services. **Services** orchestrate — they are the seam the UI calls — so they sit above DocGen. The **UI** is the outermost shell and depends on everything below but is depended on by nothing."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **layer** here is just a project with a defined job. A **dependency** is “project A uses code from project B,” declared as a `ProjectReference` in A's `.csproj`. **Downward-only** means references point from outer layers toward the Domain, never the reverse."
+      }
+    },
+    {
+      "h1": "How the boundaries are enforced"
+    },
+    {
+      "p": "The boundaries are not merely a convention in a document — they are compiled in. Each project's `.csproj` lists exactly the `ProjectReference`s its layer is allowed. `ExercisePlanner.DocGen.csproj` references only Domain; `ExercisePlanner.Services.csproj` references Domain and DocGen; `ExercisePlanner.UI.csproj` references Services and Domain. Because Domain references nothing, a type in Domain literally cannot see a type in Services — the code would not compile. That turns an architectural rule into a guarantee."
+    },
+    {
+      "p": "A concrete example of the discipline this forces: DocGen needs a capability's display name, which lives in the Services catalog — but DocGen may not reference Services. So DocGen declares an interface, `ICapabilityNameLookup`, stating what it needs, and lets the caller supply it. Services implements that interface (see the `DocumentService` adapter) and passes it down. The dependency points the right way, and the layering holds."
+    },
+    {
+      "h1": "Where new code belongs"
+    },
+    {
+      "bullets": [
+        "A new **data type** describing part of an exercise → Domain (a record), plus any structural checks in `ExerciseValidator`.",
+        "A new **document** or a change to how one is filled → DocGen.",
+        "A new **cross-cutting operation** (orchestration, a new kind of validation, a new store) → Services.",
+        "A new **screen or field** → UI, editing the bindable draft and projecting it back to the domain.",
+        "Something DocGen or the UI needs from a higher layer → declare an **interface** in the lower layer and implement it above (as with `ICapabilityNameLookup`)."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Never add an upward `ProjectReference` to make something convenient. If a lower layer needs something from a higher one, express the need as an interface in the lower layer and implement it above. The day the layers can reference each other freely is the day the architecture stops protecting you."
+      }
+    }
+  ]
+}

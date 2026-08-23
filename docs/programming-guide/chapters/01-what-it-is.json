@@ -1,0 +1,82 @@
+{
+  "order": 1,
+  "title": "What It Is",
+  "subtitle": "The product thesis, the tech stack, and how to read this guide.",
+  "in_this_chapter": [
+    "What the app does and the one idea it is built around",
+    "The technology choices and why they were made",
+    "How each chapter is structured"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "The HSEEP Exercise Planner stores one exercise in a single immutable domain model and **projects** it into every FEMA HSEEP document, so a planner enters each fact once and the app fills all the documents."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "This is the maintainer's book for the HSEEP Exercise Planner. It explains **how** the code works and, just as importantly, **why** it is shaped the way it is, so the next person to touch it can change it confidently. It is written to be readable by a curious non-specialist and precise enough for a maintainer, and every claim is grounded in the real source — class and method names are quoted as they appear in the code."
+    },
+    {
+      "p": "The product itself is a cross-platform desktop app that makes FEMA **HSEEP** (Homeland Security Exercise and Evaluation Program) exercise planning fast and consistent. The operator enters the exercise information once, and the app generates every required HSEEP document from that single source instead of re-typing the same facts across five or more Word files."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "**HSEEP** is FEMA's standard method for planning and evaluating exercises. A **domain model** is the set of plain data types that represent the problem (here, an exercise and its parts). To **project** the model means to read it and produce something else from it (here, Word/Excel documents) without changing it."
+      }
+    },
+    {
+      "h1": "The thesis: enter once, generate all"
+    },
+    {
+      "p": "The same facts — name, dates, scope, objectives, core capabilities, organizations, roster, scenario, injects — appear across the SitMan, ExPlan, C/E Handbook, MSEL, and AAR/IP. The design decision that drives the whole codebase is to store them in **one** place, the `Exercise` record, and to treat every document as a read-only **view** of that record. One edit repopulates every document; no field is stored twice."
+    },
+    {
+      "p": "That single decision explains most of the architecture that follows: an immutable domain model at the center, a generation layer that only ever reads it, services that orchestrate, and a UI that edits a bindable copy and projects it back."
+    },
+    {
+      "h1": "The technology stack, and why"
+    },
+    {
+      "table": {
+        "headers": ["Choice", "What", "Why"],
+        "rows": [
+          ["Language / runtime", "C# on **.NET 10** (current LTS), nullable reference types on, `LangVersion` latest — set once in `Directory.Build.props`", "One modern, memory-safe, cross-platform runtime; shared build settings keep each project file tiny."],
+          ["UI", "**Avalonia** with **CommunityToolkit.Mvvm**", "One UI codebase for Windows, macOS, and Linux; a lightweight MVVM toolkit (source-generated `ObservableObject`/`RelayCommand`) rather than a heavier framework."],
+          ["Document generation", "**DocumentFormat.OpenXml** (the Open XML SDK)", "Fills FEMA's official `.docx` templates and writes the `.xlsx` MSEL, with no dependency on Word/Excel being installed."],
+          ["Persistence", "**System.Text.Json**", "An exercise is a local JSON file the planner owns — no database, no account, no network."]
+        ],
+        "widths": [1.4, 2.5, 2.6]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "**MVVM** (Model-View-ViewModel) is a UI pattern that keeps the screen (View) separate from the data and logic behind it (ViewModel). **Open XML** is the file format inside a modern `.docx`/`.xlsx` — really a zip of XML — which the SDK lets us read and edit directly."
+      }
+    },
+    {
+      "h1": "How to read this guide"
+    },
+    {
+      "p": "Each chapter follows the same rhythm: it opens with a one-sentence version and a “What This Is / What It Is For,” then answers **What it does → Why it was built this way → How it works**, with jargon explained inline in callouts like the ones above. Each chapter closes with **Why It Matters / Design Takeaways** and a **maintainer's rule** — the one thing to remember when changing that part."
+    },
+    {
+      "p": "The chapters, in order: the layered architecture; the domain model; the core-capability catalog and the mapping chain; the document-generation engine; the individual document generators; the services layer; the UI; testing; and finally a maintainer's playbook for the changes you are most likely to make."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Before changing anything, keep the thesis intact: **no field is stored twice, and documents only ever read the model.** If a change would store the same fact in two places, or make a generator mutate the exercise, stop and rethink — that is the invariant the whole design rests on."
+      }
+    }
+  ]
+}

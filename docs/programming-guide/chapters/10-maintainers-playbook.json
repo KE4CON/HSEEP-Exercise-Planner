@@ -1,0 +1,108 @@
+{
+  "order": 10,
+  "title": "Extending It — a Maintainer's Playbook",
+  "subtitle": "Recipes for the changes you are most likely to make, and the standards to keep.",
+  "in_this_chapter": [
+    "Absorbing a FEMA template revision",
+    "Adding a new document generator",
+    "Adding a field or a wizard step",
+    "Changing a capability, and the house coding standards"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "Most changes follow a fixed recipe — the completeness tests tell you when a template change is fully absorbed, the three-part pattern tells you what a new document needs, and the layering tells you where each piece goes."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "This closing chapter is the how-to for real maintenance. Each recipe names the files you touch and the test that tells you when you are done."
+    },
+    {
+      "h1": "Recipe: absorb a FEMA template revision"
+    },
+    {
+      "p": "When FEMA reissues a template (reworded prompts, a new field), the completeness tests turn this into a guided task:"
+    },
+    {
+      "steps": [
+        "Drop the new template files into a new versioned folder, for example `templates/hseep-<year>/`, keeping FEMA's file names verbatim, and point `HseepTemplateLibrary` (and `EegTemplateLibrary` for EEGs) at them.",
+        "Run the document's two completeness tests. **“Every placeholder in FEMA's template is declared”** fails and names any prompt FEMA added or reworded.",
+        "Update that document's placeholders constants to match the template verbatim, and add mappings in the generator/regions for any genuinely new field.",
+        "Run the tests again until both pass. Green means the mapping matches the new template exactly — nothing dropped, nothing stale."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "WHY THIS IS SAFE",
+        "text": "You cannot forget a changed prompt: the reverse completeness test fails until every template prompt has a constant, and the forward test fails if a constant no longer matches. The compiler and the tests, not your memory, guarantee the absorption is complete."
+      }
+    },
+    {
+      "h1": "Recipe: add a new document generator"
+    },
+    {
+      "steps": [
+        "Add the template to the library folder and map it in `HseepTemplateLibrary` (or resolve it by path for a multi-file document like the EEGs).",
+        "Create a **placeholders** class of `public const string` constants quoting every bracketed prompt in the template verbatim.",
+        "Create a **generator** implementing `IDocumentGenerator`: copy the template to a `MemoryStream`, grow repeating regions (reuse `CommonRegions` where the tables are FEMA's shared ones), then `DocxPlaceholderFiller.Fill` with a `BuildValues` map. Reuse `ExerciseText` for shared single values.",
+        "If it has repeating tables of its own, add a **regions** helper.",
+        "Register the generator in `DocumentService`'s generator array (and set its `FileExtension` if it is not a `.docx`).",
+        "Add the two completeness tests plus content tests, mirroring an existing document's test file."
+      ]
+    },
+    {
+      "h1": "Recipe: add a field or a wizard step"
+    },
+    {
+      "p": "Adding a **field** to an existing concept:"
+    },
+    {
+      "steps": [
+        "Add the property to the Domain record (immutable; keep collections `EquatableList<T>`).",
+        "If it can dangle or contradict, add a structural check in `ExerciseValidator` with a new `ValidationCodes` entry; if it is advice, add a `ValidationService` check instead.",
+        "Handle it in the UI's matching sub-draft in **both** `ToExercise` and `FromExercise`.",
+        "Map it into any document that should show it (placeholders + generator), and extend the persistence round-trip fixture so the save/load test covers it."
+      ]
+    },
+    {
+      "p": "Adding a whole **step**: create a `StepViewModel` subclass and its `…View`, register it in `MainWindowViewModel.BuildSteps()` in the right order, and (if it edits new data) wire that data through `ExerciseDraft`. The `ViewLocator` finds the view automatically by name."
+    },
+    {
+      "h1": "Recipe: change a capability"
+    },
+    {
+      "steps": [
+        "Edit `Catalog/core-capabilities.json` (the embedded resource).",
+        "Keep the `CoreCapabilityIds` constants in step — the ids are the contract between the exercise and the catalog.",
+        "Run the Domain and Services tests; the catalog and suggester tests confirm the change is consistent."
+      ]
+    },
+    {
+      "h1": "The house coding standards"
+    },
+    {
+      "bullets": [
+        "C# 12 on the current .NET LTS; nullable reference types on everywhere.",
+        "`async`/`await` for all I/O, with a `CancellationToken` threaded through async paths.",
+        "**Records** for immutable domain data; **CommunityToolkit.Mvvm** (`[ObservableProperty]`, `[RelayCommand]`) for the UI — not ReactiveUI.",
+        "No magic strings: HSEEP field names, template placeholder keys, and capability ids live in dedicated constants/catalog files, not scattered literals.",
+        "Do not swallow exceptions silently.",
+        "Do not add a NuGet package without listing it in the approved set first.",
+        "Keep DocGen (Open XML) logic out of view models and services; keep UI code out of Domain and DocGen."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Whatever you change, protect the two invariants everything rests on: **no field is stored twice**, and **documents only read the model**. Let the completeness tests, the layering, and value equality do their jobs — when a change fights them, the change is usually wrong, not the guardrail."
+      }
+    }
+  ]
+}
