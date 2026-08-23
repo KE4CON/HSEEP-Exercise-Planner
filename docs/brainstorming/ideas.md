@@ -3,6 +3,27 @@
 Informal back-and-forth. Newest at the top of each section. When something is settled, move it to the
 Decisions Log and mark it here as **Decided → F#/D#**.
 
+## AI assistance for HSEEP completion (2026-08-22, from Jim) — OPEN (post-v1)
+Jim asked whether AI (online or local) could improve HSEEP completion. Yes — it serves the north star
+(simplify / auto-populate / teach) well, but must stay optional and privacy-safe. v1 deliberately defers
+AI drafting; this is the post-v1 shape.
+- **Highest-value uses:** draft SMART objectives from a plain-language goal; capability suggestions
+  *with a rationale* (supersedes the keyword `CapabilitySuggester`); draft scenario background +
+  control-only ground truth; draft the MSEL injects from scenario+objectives; draft discussion
+  questions / EEG critical tasks; AAR help (cluster observations → findings → corrective actions);
+  coaching (rewrite a weak objective to be SMART; "explain this HSEEP term").
+- **Online vs local (matters because we are offline-first + handle FOUO/CUI):**
+  - *Local* (Ollama/ONNX on-device): private, offline, no per-use cost, safe for sensitive content;
+    needs a capable machine + model download; quality below frontier models.
+  - *Online* (Claude API etc.): higher quality, no local compute; but sends exercise content off the
+    machine — unacceptable for FOUO/CUI, needs network + key + cost.
+- **Posture to keep our principles:** off by default and fully optional; one `IAiAssistant` interface in
+  Services with local + online implementations the user chooses, so the offline core stays untouched and
+  testable; **prefer local for sensitive content; gate online behind explicit consent and disable it for
+  FOUO/CUI-marked exercises;** everything AI produces is a **draft the planner confirms**, never
+  auto-committed (same "suggest, you confirm" pattern as the capability chips). Ties to the deferred-scope
+  note in CLAUDE.md ("AI drafting … deferred").
+
 ## Reusable roster / people library (2026-08-22, from Jim) — PARTLY DECIDED → D17
 **Update (2026-08-22):** the **per-exercise assignment slice is done (D17)** — `Participant` now carries
 `ExercisePosition` and `AssignedVenue`, and the C/E Handbook's controller/evaluator assignment matrix is
