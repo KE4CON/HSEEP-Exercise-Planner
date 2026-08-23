@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="600"
+             x:Class="ExercisePlanner.UI.Views.ModulesView"
+             x:DataType="vm:ModulesViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <Grid ColumnDefinitions="260,16,*" MinHeight="420">
+
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add module" Command="{Binding AddModuleCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveModuleCommand}"
+                            CommandParameter="{Binding SelectedModule}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Modules}" SelectedItem="{Binding SelectedModule}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:ModuleDraft">
+                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap"
+                                       MaxWidth="220" HorizontalAlignment="Left" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="10"
+                        IsVisible="{Binding SelectedModule, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Module title" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedModule.Title}" Watermark="e.g. The lights go out" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Key issues (one per line)" FontWeight="SemiBold" />
+                    <TextBlock Text="The short points that summarize what just happened and what players must grapple with."
+                               FontSize="11" Foreground="#777" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding SelectedModule.KeyIssuesText}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="90" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Discussion questions (one per line)" FontWeight="SemiBold" />
+                    <TextBlock Text="What the facilitator asks the room during this module."
+                               FontSize="11" Foreground="#777" TextWrapping="Wrap" />
+                    <TextBox Text="{Binding SelectedModule.QuestionsText}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="140" />
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" Text="Add a module to get started." Foreground="#999"
+                       VerticalAlignment="Top"
+                       IsVisible="{Binding SelectedModule, Converter={x:Static ObjectConverters.IsNull}}" />
+
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>
