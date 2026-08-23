@@ -1,0 +1,82 @@
+{
+  "order": 8,
+  "title": "The UI",
+  "subtitle": "Avalonia MVVM, the bindable draft that bridges immutable records, and how steps are wired.",
+  "in_this_chapter": [
+    "How the app boots and how views are located",
+    "The shell and the step view models",
+    "ExerciseDraft: editing an immutable model",
+    "Storage prompts, converters, and compiled bindings"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "The UI is an Avalonia MVVM app whose shell (`MainWindowViewModel`) owns a bindable `ExerciseDraft` and a list of step view models; the draft projects to and from the immutable `Exercise`, and a `ViewLocator` maps each step view model to its view by naming convention."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "The UI is the authoring app the planner uses. It consumes only Services and Domain, holds no HSEEP rules of its own, and stays deliberately thin — its logic is in the services it calls, which is why the layer has no test project. It runs on Windows, macOS, and Linux from one codebase."
+    },
+    {
+      "h1": "Boot and view location"
+    },
+    {
+      "p": "`Program.Main` builds the Avalonia app (`BuildAvaloniaApp` with `UsePlatformDetect().WithInterFont()`). `App.OnFrameworkInitializationCompleted` creates the `MainWindow`, then builds the `MainWindowViewModel` around it — the window is created first because the storage prompts need a top-level window. Views are matched to view models by `ViewLocator`, an `IDataTemplate` that turns `…ViewModels.FooViewModel` into `…Views.FooView` by naming convention. That is what lets the shell swap the current step just by changing which view model is showing."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "In **MVVM**, a **view** is the XAML screen and a **view model** is the plain C# object behind it holding its data and commands. A **data template** tells the UI which view to draw for a given view-model type; the `ViewLocator` is a data template that picks the view by name."
+      }
+    },
+    {
+      "h1": "The shell and the steps"
+    },
+    {
+      "p": "`MainWindowViewModel` is the shell. It holds the current `Draft`, an observable `Steps` collection, and the `CurrentStep` bound to the content area. It builds the services it needs — `CoreCapabilityCatalog`, `ExerciseStore`, `ValidationService`, `PeopleLibraryStore`, and (if the template library is found via `TemplateLibraryLocator`) a `DocumentService`. Its commands are `New`, `NewFromExample`, `Open`, `Save`, and `SaveAs`. `BuildSteps()` recreates the step view models around the current draft, so `New`/`Open` simply build a fresh draft and fresh steps."
+    },
+    {
+      "p": "Every step derives from `StepViewModel`, which carries the shared `Draft`, a `Title`, and a `Description`. The steps, in order, are `BasicsViewModel`, `ObjectivesViewModel`, `OrganizationsViewModel`, `ScenarioViewModel`, `ModulesViewModel`, `ScheduleViewModel`, `InjectsViewModel`, `FindingsViewModel`, `GenerateViewModel`, and `HelpViewModel`. When the Generate step becomes current, the shell calls its `Refresh()` so the checks and document plan are always up to date."
+    },
+    {
+      "h1": "ExerciseDraft: editing an immutable model"
+    },
+    {
+      "p": "The domain `Exercise` is immutable, which is right for the model but awkward to two-way bind. So the UI edits `ExerciseDraft` — a bindable working copy built from CommunityToolkit.Mvvm's `[ObservableProperty]` — and projects it back. `ToExercise()` builds an immutable `Exercise` from the draft; `FromExercise(exercise, catalog)` loads one in for editing. Sub-drafts (`ObjectiveDraft`, `OrganizationDraft`, `ParticipantDraft`, `InjectDraft`, `FindingDraft`, `CorrectiveActionDraft`, `ModuleDraft`, `ScheduleItemDraft`) mirror the domain records the same way."
+    },
+    {
+      "p": "Two design points matter. First, **capabilities are derived**: `ToExercise` builds the exercise's capability list from the union of the objectives' and findings' selected capability ids, so the mapping chain is always coherent without a separate capabilities screen. Second, the draft **preserves what it does not edit**: `ToExercise` starts from the original exercise (`_original with { … }`), so parts the UI has no form for — evaluation guides, and any richer detail on a loaded exercise — survive an open → edit → save round-trip rather than being silently dropped."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "`[ObservableProperty]` is a source generator: you write a private field and it generates a public property that notifies the UI when it changes. **Two-way binding** means edits in the screen flow into the object and vice versa — easy with a mutable draft, hard with an immutable record, which is why the draft exists."
+      }
+    },
+    {
+      "h1": "Prompts, converters, and compiled bindings"
+    },
+    {
+      "bullets": [
+        "**Storage prompts** are abstracted behind `IStoragePrompts` so view models stay free of Avalonia storage types; `AvaloniaStoragePrompts` drives the real file/folder pickers, and `NullStoragePrompts` backs the design-time view model.",
+        "**Plain-language enums**: `EnumDisplayConverter` shows the exercise type by its doctrine name and other enums as humanized words, so dropdowns never read like code identifiers.",
+        "**Compiled bindings** are on by default (`AvaloniaUseCompiledBindingsByDefault` with `x:DataType` on every view), so binding paths are type-checked at **build** time — a strong safety net given the UI has no automated tests.",
+        "**Teaching built in**: `HelpViewModel` carries a plain-language glossary, and `CapabilitySuggester` powers the objective suggestions, both serving the simplify/teach mandate."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Keep the UI thin: put logic in a service, not a view model, so it can be tested. Edit through `ExerciseDraft`, and when you add a draft field remember to handle it in **both** `ToExercise` and `FromExercise` — and preserve anything the UI does not edit via `_original with { … }`, or an open→save will quietly drop it. Keep `x:DataType` on every view so the compiler keeps checking your bindings."
+      }
+    }
+  ]
+}

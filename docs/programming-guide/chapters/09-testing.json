@@ -1,0 +1,84 @@
+{
+  "order": 9,
+  "title": "Testing",
+  "subtitle": "What is tested, why the completeness tests matter most, and how the suite is organized.",
+  "in_this_chapter": [
+    "The test projects and what each covers",
+    "The two-directional completeness tests — the FEMA tripwire",
+    "Round-trips, validation, and lifecycle tests",
+    "Why the UI has no test project"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "Each layer except the UI has an xUnit test project; the most important tests are the two-directional completeness tests that prove every document's placeholder mapping matches FEMA's real template exactly, so a FEMA revision fails loudly instead of shipping a broken document."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "The suite exists to make change safe. It runs against the real committed FEMA templates and the real catalog, not mocks of them, so it catches the failure that matters most for this product: a document that silently stops matching FEMA. There are three test projects — `ExercisePlanner.Domain.Tests`, `ExercisePlanner.Services.Tests`, and `ExercisePlanner.DocGen.Tests` — using xUnit."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "**xUnit** is the test framework; a `[Fact]` is one test case. A **round-trip** test saves something and loads it back to prove the two match. A **fixture** is shared test data or setup."
+      }
+    },
+    {
+      "h1": "The completeness tests — the FEMA tripwire"
+    },
+    {
+      "p": "Every Word document has a pair of reflection-based tests, and they are the backbone of the suite:"
+    },
+    {
+      "bullets": [
+        "**Every declared constant exists in FEMA's template** — opens the real template, calls `DocxPlaceholderFiller.FindPlaceholders`, and asserts each `public const string` on the placeholders class is present.",
+        "**Every placeholder in the template is declared** — the reverse: asserts the template contains no bracketed prompt that the placeholders class has not declared."
+      ]
+    },
+    {
+      "p": "Together they mean the mapping cannot drift. If FEMA reissues a template with a reworded or new prompt, one of these tests fails and names the exact mismatch — turning “track FEMA template revisions” from a vague chore into a concrete, guided task. `TestTemplates` locates the committed `templates/hseep-2020` library by walking up to the solution folder, so the tests read the same files the app ships."
+    },
+    {
+      "h1": "The rest of the suite"
+    },
+    {
+      "table": {
+        "headers": ["Area", "What it checks"],
+        "rows": [
+          ["**Generation** (DocGen.Tests)", "For each document: it produces a readable package; details entered once appear in the output; filled placeholders are gone; the committed template is never modified; repeating regions grow/shrink; and the completeness pair above. The MSEL tests read the generated `.xlsx` back; the EEG tests verify the 48-entry map resolves and every capability has a guide."],
+          ["**Domain** (Domain.Tests)", "Structural/referential validation, value equality (including `EquatableList`), and the mapping-chain helpers."],
+          ["**Persistence** (Services.Tests)", "Save → load → equal for a fully-populated exercise, and the atomic-write behavior; the same for the people library store."],
+          ["**Validation** (Services.Tests)", "SMART and coverage warnings fire on weak exercises and stay silent on a well-formed one; everything is a warning, never an error."],
+          ["**Improvement** (Services.Tests)", "The corrective-action lifecycle transitions (allowed and disallowed), overdue/summary reporting against a fixed date, and cross-exercise `Track`."],
+          ["**Orchestration** (Services.Tests)", "`DocumentService` supports the right document types, `PlanFor` marks required/supported correctly, and generating to a directory writes the expected files."]
+        ],
+        "widths": [1.7, 4.8]
+      }
+    },
+    {
+      "h1": "A representative sample: SampleExercise"
+    },
+    {
+      "p": "The Services tests share a `SampleExercise.FullyPopulated()` fixture — every collection non-empty and every cross-reference wired — so a round-trip actually exercises the whole model, and the validation baseline test can assert that a genuinely complete exercise raises *no* quality warnings (proving the heuristics do not false-positive)."
+    },
+    {
+      "h1": "Why the UI has no test project"
+    },
+    {
+      "p": "By deliberate choice, the UI layer has no automated tests. Its logic lives in the services it calls, which are tested; the UI itself is kept thin, and its bindings are type-checked at build time by compiled bindings. Manual smoke-launching confirms the app starts and the views resolve. Pushing logic down into a testable service, rather than into a view model, is the pattern that keeps this honest."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "Run the whole suite before every commit; treat a red completeness test as a FEMA-drift alarm, not a nuisance to silence. New document → add both completeness tests. New service logic → test it in the service, not through the UI. Keep the tests reading the **real** committed templates and catalog, so they keep catching the failure that matters."
+      }
+    }
+  ]
+}

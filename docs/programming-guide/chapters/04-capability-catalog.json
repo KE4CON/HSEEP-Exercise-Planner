@@ -1,0 +1,73 @@
+{
+  "order": 4,
+  "title": "The Core-Capability Catalog",
+  "subtitle": "The seeded 32 capabilities, why they are an embedded resource, and how they are looked up.",
+  "in_this_chapter": [
+    "What the catalog is and where the data lives",
+    "Why it is an embedded resource, loaded once",
+    "How ids connect the exercise to the catalog"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "IN ONE SENTENCE",
+        "text": "`CoreCapabilityCatalog` is read-only reference data — the 32 National Preparedness Goal core capabilities — bundled as an embedded JSON resource and loaded once into a frozen dictionary keyed by id; the exercise stores capability **ids**, and everything else is looked up here."
+      }
+    },
+    {
+      "h1": "What This Is / What It Is For"
+    },
+    {
+      "p": "HSEEP is built on the 32 core capabilities across the five mission areas. The app needs their official names, plain-language names, descriptions, and mission-area membership in order to suggest capabilities, show them in plain language, and print their names in documents. That reference data is the `CoreCapabilityCatalog`, in the Services layer."
+    },
+    {
+      "h1": "Where the data lives"
+    },
+    {
+      "p": "The 32 capabilities are defined in `Catalog/core-capabilities.json` and marked as an **embedded resource** in `ExercisePlanner.Services.csproj` (`<EmbeddedResource Include=\"Catalog\\core-capabilities.json\" />`). `CoreCapabilityCatalog.Load()` reads that resource stream at startup and deserializes it into `CoreCapability` records. Each `CoreCapability` has an `Id`, a formal `Name`, a `PlainLanguageName`, a `Description`, and its `MissionAreas`."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "An **embedded resource** is a file compiled *into* the program's DLL rather than sitting loose on disk. That means it is always present, has no path to get wrong, and cannot be deleted by accident — exactly what you want for read-only reference data."
+      }
+    },
+    {
+      "h1": "Why an embedded resource, loaded once"
+    },
+    {
+      "p": "Two reasons. First, offline-first reliability: the catalog is part of the binary, so it is available with no file paths and nothing for a user to misplace. Second, performance and safety: the catalog is loaded a single time behind a thread-safe `Lazy<CoreCapabilityCatalog>` exposed as `CoreCapabilityCatalog.Default`, and stored in a `FrozenDictionary<string, CoreCapability>` keyed by id. It is immutable, so it is safe to share across the whole app."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "JARGON, IN PLAIN WORDS",
+        "text": "A **FrozenDictionary** is a dictionary optimized for the “build once, read many times” case — a little slower to create, faster to look up, and impossible to modify afterward. `Lazy<T>` means the value is computed the first time it is asked for, then reused."
+      }
+    },
+    {
+      "h1": "How ids connect everything"
+    },
+    {
+      "p": "The catalog's ids are stable slug strings (for example `operational-communications`), and they are also declared as constants in the Domain's `CoreCapabilityIds` — so code refers to `CoreCapabilityIds.OperationalCommunications` rather than a bare string literal. `CoreCapabilityIds.All` lists all 32. Across the model, an objective, a finding, or an evaluation guide references a capability by that id; the catalog resolves the id to its names and description with `Find(id)`, `Get(id)`, `Contains(id)`, and `InMissionArea(area)`."
+    },
+    {
+      "p": "This is the same “store an id, look up the rest” rule from the domain chapter, applied to reference data: the exercise never copies a capability's name, so if the catalog's wording is ever corrected, every document picks up the change with no edits to any exercise."
+    },
+    {
+      "h1": "The derived acronym list"
+    },
+    {
+      "p": "A small related helper, `ExerciseAcronyms.For(exercise)` (in the Domain), builds each document's acronym appendix from the exercise itself — the organizations' acronyms plus the exercise type's doctrine abbreviation — with the planner's own entries taking precedence. It is another instance of deriving output from the model rather than asking the user to retype."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "MAINTAINER'S RULE",
+        "text": "To change capabilities, edit `Catalog/core-capabilities.json` **and** keep the `CoreCapabilityIds` constants in step — the ids are the contract between the exercise and the catalog. Never hard-code a capability name in code or a template mapping; resolve it through the catalog so a wording fix is a one-line data change, not a code hunt."
+      }
+    }
+  ]
+}
