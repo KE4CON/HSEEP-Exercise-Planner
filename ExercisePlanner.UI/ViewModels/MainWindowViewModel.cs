@@ -80,6 +80,17 @@ public sealed partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void NewFromExample()
+    {
+        // Start from a complete, worked example so a newcomer learns by seeing a finished exercise
+        // rather than a blank page (F16).
+        Draft = ExerciseDraft.FromExercise(ExampleExercise.Build(), _catalog);
+        CurrentFilePath = null;
+        BuildSteps();
+        StatusMessage = "Loaded the worked example — edit it into your own exercise, or explore how it fits together.";
+    }
+
+    [RelayCommand]
     private async Task Open()
     {
         var path = await _prompts.OpenExercisePathAsync();

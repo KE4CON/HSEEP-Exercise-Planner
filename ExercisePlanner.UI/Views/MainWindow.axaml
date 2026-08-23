@@ -17,6 +17,7 @@
                 <TextBlock Text="HSEEP Exercise Planner" Foreground="White" FontSize="16"
                            FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0" />
                 <Button Content="New" Command="{Binding NewCommand}" />
+                <Button Content="New from example" Command="{Binding NewFromExampleCommand}" />
                 <Button Content="Open…" Command="{Binding OpenCommand}" />
                 <Button Content="Save" Command="{Binding SaveCommand}" />
                 <Button Content="Save As…" Command="{Binding SaveAsCommand}" />
