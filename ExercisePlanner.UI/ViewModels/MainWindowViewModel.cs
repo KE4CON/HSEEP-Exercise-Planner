@@ -55,6 +55,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase
         Steps.Add(new ObjectivesViewModel(Draft, _catalog));
         Steps.Add(new OrganizationsViewModel(Draft));
         Steps.Add(new ScenarioViewModel(Draft));
+        Steps.Add(new InjectsViewModel(Draft));
+        Steps.Add(new FindingsViewModel(Draft, _catalog));
         Steps.Add(new GenerateViewModel(Draft, _documents, _validation, _prompts));
         CurrentStep = Steps[0];
     }

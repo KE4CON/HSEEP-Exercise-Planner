@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:models="using:ExercisePlanner.UI.Models"
+             xmlns:infra="using:ExercisePlanner.UI.Infrastructure"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="820"
+             x:Class="ExercisePlanner.UI.Views.FindingsView"
+             x:DataType="vm:FindingsViewModel">
+
+    <StackPanel Spacing="12">
+
+        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding Description}" Foreground="#555" TextWrapping="Wrap" />
+
+        <!-- Findings -->
+        <TextBlock Text="Findings" FontSize="16" FontWeight="SemiBold" Margin="0,6,0,0" />
+        <Grid ColumnDefinitions="280,16,*" MinHeight="200">
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add finding" Command="{Binding AddFindingCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveFindingCommand}"
+                            CommandParameter="{Binding SelectedFinding}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.Findings}" SelectedItem="{Binding SelectedFinding}"
+                         MinHeight="160">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:FindingDraft">
+                            <TextBlock Text="{Binding ListLabel}" TextWrapping="Wrap"
+                                       MaxWidth="240" HorizontalAlignment="Left" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8"
+                        IsVisible="{Binding SelectedFinding, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Kind" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{x:Static models:FindingDraft.AllKinds}"
+                              SelectedItem="{Binding SelectedFinding.Kind}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:CompileBindings="False">
+                                <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Observation (state the problem or the strength; no recommendation)"
+                               FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedFinding.Description}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="52" />
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Analysis / root cause (optional)" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedFinding.Analysis}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="44" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Objective" FontWeight="SemiBold" />
+                        <ComboBox x:CompileBindings="False"
+                                  ItemsSource="{Binding Draft.Objectives}"
+                                  SelectedValue="{Binding SelectedFinding.ObjectiveId}"
+                                  SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:ObjectiveDraft">
+                                    <TextBlock Text="{Binding Statement}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Core capability" FontWeight="SemiBold" />
+                        <ComboBox x:CompileBindings="False"
+                                  ItemsSource="{Binding Capabilities}"
+                                  SelectedValue="{Binding SelectedFinding.CoreCapabilityId}"
+                                  SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:CapabilityRef">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Reference (plan, policy, procedure)" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedFinding.Reference}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- Corrective actions -->
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,10,0,0">
+            <TextBlock Text="Improvement Plan (corrective actions)" FontSize="16" FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <Button Content="Refresh tracker" Command="{Binding RefreshTrackerCommand}" />
+            <TextBlock Text="{Binding TrackerSummary}" Foreground="#555" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid ColumnDefinitions="280,16,*" MinHeight="240">
+            <DockPanel Grid.Column="0">
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Add action" Command="{Binding AddCorrectiveActionCommand}" />
+                    <Button Content="Remove" Command="{Binding RemoveCorrectiveActionCommand}"
+                            CommandParameter="{Binding SelectedAction}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Draft.CorrectiveActions}" SelectedItem="{Binding SelectedAction}"
+                         MinHeight="200">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:CorrectiveActionDraft">
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"
+                                       MaxWidth="240" HorizontalAlignment="Left" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8"
+                        IsVisible="{Binding SelectedAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Answers finding" FontWeight="SemiBold" />
+                    <ComboBox x:CompileBindings="False"
+                              ItemsSource="{Binding Draft.Findings}"
+                              SelectedValue="{Binding SelectedAction.FindingId}"
+                              SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:FindingDraft">
+                                <TextBlock Text="{Binding ListLabel}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Corrective action" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedAction.Description}" AcceptsReturn="True"
+                             TextWrapping="Wrap" MinHeight="44" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Responsible organization" FontWeight="SemiBold" />
+                        <ComboBox x:CompileBindings="False"
+                                  ItemsSource="{Binding Draft.Organizations}"
+                                  SelectedValue="{Binding SelectedAction.ResponsibleOrganizationId}"
+                                  SelectedValueBinding="{Binding Id}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:OrganizationDraft">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Point of contact" FontWeight="SemiBold" />
+                        <TextBox Text="{Binding SelectedAction.PointOfContact}" />
+                    </StackPanel>
+                </Grid>
+                <Grid ColumnDefinitions="*,12,*,12,*">
+                    <StackPanel Grid.Column="0" Spacing="3">
+                        <TextBlock Text="Status" FontWeight="SemiBold" />
+                        <ComboBox ItemsSource="{x:Static models:CorrectiveActionDraft.AllStatuses}"
+                                  SelectedItem="{Binding SelectedAction.Status}" HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <TextBlock Text="{Binding Converter={x:Static infra:EnumDisplayConverter.Instance}}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="3">
+                        <TextBlock Text="Due date" FontWeight="SemiBold" />
+                        <DatePicker SelectedDate="{Binding SelectedAction.DueDate}" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" Spacing="3">
+                        <TextBlock Text="Completed on" FontWeight="SemiBold" />
+                        <DatePicker SelectedDate="{Binding SelectedAction.CompletedOn}" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock Text="Notes" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding SelectedAction.Notes}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+    </StackPanel>
+
+</UserControl>
