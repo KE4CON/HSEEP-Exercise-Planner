@@ -232,8 +232,7 @@ public sealed class EegGenerator : IDocumentGenerator
         return candidate;
     }
 
-    private static string Sanitize(string name)
-        => string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)).Trim();
+    private static string Sanitize(string name) => SafeFileName.Clean(name);
 
     private static void Add(Dictionary<string, string> values, string placeholder, string? value)
     {

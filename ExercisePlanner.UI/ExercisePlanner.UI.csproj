@@ -15,6 +15,9 @@
          ships for 12) — the app uses only core, first-party Avalonia surface. -->
     <PackageReference Include="Avalonia" Version="11.3.7" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.7" />
+    <!-- Security pin: Avalonia 11.3.7 brings Tmds.DBus.Protocol 0.21.2 (GHSA-xrw6-gwf8-vvr9, high, Linux D-Bus);
+         0.21.3 is the first fixed release on the same line. Remove when Avalonia brings a fixed version itself. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.7" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.7" />
     <PackageReference Include="Avalonia.Diagnostics" Version="11.3.7" Condition="'$(Configuration)' == 'Debug'" />
