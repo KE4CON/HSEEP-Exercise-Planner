@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
-### Automatic checks, a security update, and safe file names on every computer (PR #N)
+### Automatic checks, a security update, and safe file names on every computer (PR #21)
 
 - **File names:** documents created on a Mac or Linux computer could get names with characters Windows
   doesn't allow (for example the colon in "Tabletop: Winter Storm - SitMan.docx"), so they couldn't be copied
