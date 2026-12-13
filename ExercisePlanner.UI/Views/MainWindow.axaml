@@ -11,8 +11,31 @@
 
     <DockPanel>
 
-        <!-- Toolbar -->
+        <!-- Toolbar. Its buttons get their own look: the Fluent theme's default (dark text on a see-through
+             grey) is unreadable on this navy bar. White text on a faint white panel, brighter on mouse-over
+             and when pressed; a disabled button fades but stays legible. -->
         <Border DockPanel.Dock="Top" Background="#1F3864" Padding="12,8">
+            <Border.Styles>
+                <Style Selector="Button">
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="Background" Value="#26FFFFFF" />
+                    <Setter Property="BorderBrush" Value="#59FFFFFF" />
+                    <Setter Property="BorderThickness" Value="1" />
+                </Style>
+                <Style Selector="Button:pointerover /template/ ContentPresenter">
+                    <Setter Property="Background" Value="#47FFFFFF" />
+                    <Setter Property="BorderBrush" Value="#99FFFFFF" />
+                    <Setter Property="Foreground" Value="White" />
+                </Style>
+                <Style Selector="Button:pressed /template/ ContentPresenter">
+                    <Setter Property="Background" Value="#66FFFFFF" />
+                    <Setter Property="Foreground" Value="White" />
+                </Style>
+                <Style Selector="Button:disabled /template/ ContentPresenter">
+                    <Setter Property="Background" Value="#14FFFFFF" />
+                    <Setter Property="Foreground" Value="#8CFFFFFF" />
+                </Style>
+            </Border.Styles>
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <TextBlock Text="HSEEP Exercise Planner" Foreground="White" FontSize="16"
                            FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0" />

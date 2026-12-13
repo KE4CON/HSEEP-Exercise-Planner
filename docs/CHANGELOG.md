@@ -8,6 +8,12 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-13
 
+### The buttons along the top are easy to read again (PR #23)
+
+- **New**, **New from example**, **Open…**, **Save** and **Save As…** were dark gray on the dark blue bar and hard
+  to read. They now have white lettering on a light panel, brighten when the mouse is over them, and darken a
+  little when clicked.
+
 ### Moved to Avalonia 12, the same version as SDS Studio (PR #22)
 
 - The program now runs on Avalonia 12 (the toolkit that draws its windows), like SDS Studio, IcomRigControl and
