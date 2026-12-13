@@ -184,11 +184,7 @@ public sealed class DocumentService
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown document type.")
     };
 
-    private static string Sanitize(string name)
-    {
-        var cleaned = string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
-        return cleaned.Trim();
-    }
+    private static string Sanitize(string name) => ExercisePlanner.DocGen.SafeFileName.Clean(name);
 
     /// <summary>Adapts the capability catalog to the name lookup the generators ask for.</summary>
     private sealed class CatalogCapabilityNames(CoreCapabilityCatalog catalog) : ICapabilityNameLookup

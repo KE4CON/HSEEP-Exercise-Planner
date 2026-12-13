@@ -8,6 +8,17 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
+### Automatic checks, a security update, and safe file names on every computer (PR #21)
+
+- **File names:** documents created on a Mac or Linux computer could get names with characters Windows
+  doesn't allow (for example the colon in "Tabletop: Winter Storm - SitMan.docx"), so they couldn't be copied
+  to a Windows computer or many USB sticks. Names are now cleaned the same way on every computer.
+- **Security:** a part the user interface uses on Linux (Tmds.DBus.Protocol) had a published high-severity
+  security advisory; it is updated to the fixed version.
+- Every proposed change is now built and tested on Windows, macOS and Linux, and any compiler warning
+  stops it.
+- The engineering standard copy is updated to 1.3.2.
+
 ### Adopted the KE4CON Engineering Standard 1.2.2 — registration (Pass 1)
 
 This project now follows the KE4CON Engineering Standard: a copy is in `standards/`, CLAUDE.md imports its one-page summary, and a weekly check warns when the copy falls behind. Nothing in the project's code or documents changed. The adoption audit (comparing the project with every part of the standard and fixing the gaps) follows in later pull requests; its findings go in `docs/internal/audit/FINDINGS.md`.

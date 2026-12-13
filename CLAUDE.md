@@ -78,6 +78,8 @@ Separate `.csproj` per layer, each with a `.Tests` project except the UI:
 - **Avalonia** (UI) + `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`; `Avalonia.Diagnostics` (Debug only)
 - **CommunityToolkit.Mvvm** (UI MVVM)
 - **DocumentFormat.OpenXml** (DocGen — `.docx` generation by filling official HSEEP templates)
+- **Tmds.DBus.Protocol** 0.21.3 (UI — security pin only, added 2026-12-12: Avalonia 11.3.7 brings 0.21.2,
+  GHSA-xrw6-gwf8-vvr9 (high). Remove when Avalonia itself brings a fixed version.)
 - **xUnit** + `xunit.runner.visualstudio` + `Microsoft.NET.Test.Sdk` (test projects only)
 - Persistence uses framework **`System.Text.Json`** — no package needed.
 - PDF export approach is TBD (candidates: convert generated `.docx`, or a separate renderer) — decide before adding a PDF package.
