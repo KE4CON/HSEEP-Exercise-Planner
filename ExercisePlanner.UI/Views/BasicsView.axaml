@@ -16,7 +16,7 @@
 
         <StackPanel Spacing="4">
             <TextBlock Text="Exercise name" FontWeight="SemiBold" />
-            <TextBox Text="{Binding Draft.Name}" Watermark="e.g. Cascading Outage 2026" />
+            <TextBox Text="{Binding Draft.Name}" PlaceholderText="e.g. Cascading Outage 2026" />
         </StackPanel>
 
         <StackPanel Spacing="4">
@@ -29,8 +29,23 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-            <CheckBox Content="This is a complex exercise (needs the conditional documents)"
-                      IsChecked="{Binding Draft.IsComplex}" />
+            <ToggleButton IsChecked="{Binding Draft.IsComplex}" Padding="10,5">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding Draft.IsComplex, Converter={x:Static infra:ComplexExerciseToggleTextConverter.Instance}}" MinWidth="10" FontWeight="Bold" />
+                    <TextBlock Text="This is a complex exercise (needs the conditional documents)" TextWrapping="Wrap" />
+                </StackPanel>
+                <ToggleButton.Styles>
+                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#1F3864" /><Setter Property="TextBlock.Foreground" Value="White" />
+                    </Style>
+                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#D7E3F0" />
+                    </Style>
+                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#2C4A80" /><Setter Property="TextBlock.Foreground" Value="White" />
+                    </Style>
+                </ToggleButton.Styles>
+            </ToggleButton>
         </StackPanel>
 
         <StackPanel Spacing="4">
@@ -56,7 +71,7 @@
 
         <StackPanel Spacing="4">
             <TextBlock Text="Location" FontWeight="SemiBold" />
-            <TextBox Text="{Binding Draft.Location}" Watermark="e.g. McHenry County EOC, Woodstock, IL" />
+            <TextBox Text="{Binding Draft.Location}" PlaceholderText="e.g. McHenry County EOC, Woodstock, IL" />
         </StackPanel>
 
         <StackPanel Spacing="4">
@@ -67,7 +82,7 @@
         <StackPanel Spacing="4">
             <TextBlock Text="Threat or hazard" FontWeight="SemiBold" />
             <TextBox Text="{Binding Draft.ThreatOrHazard}"
-                     Watermark="e.g. Technological / long-duration power outage" />
+                     PlaceholderText="e.g. Technological / long-duration power outage" />
         </StackPanel>
 
         <StackPanel Spacing="4">
@@ -80,7 +95,23 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="models:MissionAreaChoice">
-                        <CheckBox Content="{Binding Name}" IsChecked="{Binding Selected}" Margin="0,0,16,0" />
+                        <ToggleButton IsChecked="{Binding Selected}" Margin="0,0,8,6" Padding="10,5">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="{Binding Selected, Converter={x:Static infra:MissionAreaToggleTextConverter.Instance}}" MinWidth="10" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#1F3864" /><Setter Property="TextBlock.Foreground" Value="White" />
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#D7E3F0" />
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#2C4A80" /><Setter Property="TextBlock.Foreground" Value="White" />
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
@@ -97,7 +128,7 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
             <TextBox Text="{Binding Draft.CustomHandlingText}"
-                     Watermark="Custom marking wording (only used when handling is Custom)" />
+                     PlaceholderText="Custom marking wording (only used when handling is Custom)" />
         </StackPanel>
 
     </StackPanel>

@@ -13,7 +13,7 @@
       "callout": {
         "kind": "note",
         "label": "IN A NUTSHELL",
-        "text": "The Generate step shows two things: the **Checks** (any errors and gentle warnings) and the **document plan** (which documents your exercise type needs). Tick **Also generate optional documents** if you want them too, click **Choose folder & generate…**, pick a folder, and the app writes every document it can — filled in and formatted."
+        "text": "The Generate step shows two things: the **Checks** (any errors and gentle warnings) and the **document plan** (which documents your exercise type needs). Turn on **Also generate optional documents** if you want them too, click **Choose folder & generate…**, pick a folder, and the app writes every document it can — filled in and formatted."
       }
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "steps": [
-        "If you want the optional documents as well as the required ones, tick **Also generate optional documents**.",
+        "If you want the optional documents as well as the required ones, click **Also generate optional documents** so it turns navy with a ✓.",
         "Click **Choose folder & generate…**.",
         "Pick the folder where you want the documents written (a fresh folder named for the exercise works well), and confirm.",
         "Watch the status line: it reports how many documents were written and where — for example “Generated 5 document(s) into …”.",

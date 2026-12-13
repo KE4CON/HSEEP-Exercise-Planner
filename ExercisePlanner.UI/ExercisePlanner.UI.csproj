@@ -10,17 +10,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Avalonia 11.3.x: the mature line, and the one with the debug-only Diagnostics inspector.
-         Upgrading to 12 later is a contained bump of these versions (re-add Diagnostics once it
-         ships for 12) — the app uses only core, first-party Avalonia surface. -->
-    <PackageReference Include="Avalonia" Version="11.3.7" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.7" />
-    <!-- Security pin: Avalonia 11.3.7 brings Tmds.DBus.Protocol 0.21.2 (GHSA-xrw6-gwf8-vvr9, high, Linux D-Bus);
-         0.21.3 is the first fixed release on the same line. Remove when Avalonia brings a fixed version itself. -->
-    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.7" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.7" />
-    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.7" Condition="'$(Configuration)' == 'Debug'" />
+    <!-- Avalonia 12.1.4, the same version as SDS Studio (decided 2026-12-13, owner). The 11.3 debug-only
+         Avalonia.Diagnostics package has no 12.x release and was not used in code, so it is dropped.
+         Avalonia 12 rules (KE4CON Engineering Standard, STACK-DOTNET): no CheckBox — ToggleButton with the
+         three style selectors and its own text converter. -->
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 

@@ -39,17 +39,17 @@
                 <Grid ColumnDefinitions="*,12,*">
                     <StackPanel Grid.Column="0" Spacing="3">
                         <TextBlock Text="Start time" FontWeight="SemiBold" />
-                        <TextBox Text="{Binding SelectedItem.StartTimeText}" Watermark="8:30 AM" />
+                        <TextBox Text="{Binding SelectedItem.StartTimeText}" PlaceholderText="8:30 AM" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Spacing="3">
                         <TextBlock Text="End time" FontWeight="SemiBold" />
-                        <TextBox Text="{Binding SelectedItem.EndTimeText}" Watermark="9:00 AM" />
+                        <TextBox Text="{Binding SelectedItem.EndTimeText}" PlaceholderText="9:00 AM" />
                     </StackPanel>
                 </Grid>
                 <StackPanel Spacing="3">
                     <TextBlock Text="Activity" FontWeight="SemiBold" />
                     <TextBox Text="{Binding SelectedItem.Activity}"
-                             Watermark="e.g. Registration, Player Brief, Hotwash" />
+                             PlaceholderText="e.g. Registration, Player Brief, Hotwash" />
                 </StackPanel>
                 <StackPanel Spacing="3">
                     <TextBlock Text="…or this slot runs a module" FontWeight="SemiBold" />

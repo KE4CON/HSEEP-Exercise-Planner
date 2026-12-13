@@ -6,6 +6,20 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ---
 
+## 2026-12-13
+
+### Moved to Avalonia 12, the same version as SDS Studio (PR #22)
+
+- The program now runs on Avalonia 12 (the toolkit that draws its windows), like SDS Studio, IcomRigControl and
+  ActivationPlanner.
+- The four tick boxes — **This is a complex exercise**, each **mission area**, each **core capability**, and
+  **Also generate optional documents** — are now buttons you click on and off: when on, they turn navy and show
+  a ✓. (Avalonia 12's tick box can stay invisible until clicked, so all KE4CON programs use these buttons
+  instead.) **Space** still switches the selected one on and off. The User Manual is updated to match.
+- The separate security fix from yesterday is no longer needed: Avalonia 12 itself brings the fixed part.
+
+---
+
 ## 2026-12-12
 
 ### Automatic checks, a security update, and safe file names on every computer (PR #21)
