@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-13
 
-### Moved to Avalonia 12, the same version as SDS Studio (PR #N)
+### Moved to Avalonia 12, the same version as SDS Studio (PR #22)
 
 - The program now runs on Avalonia 12 (the toolkit that draws its windows), like SDS Studio, IcomRigControl and
   ActivationPlanner.
