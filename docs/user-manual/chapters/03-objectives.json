@@ -13,7 +13,7 @@
       "callout": {
         "kind": "note",
         "label": "IN A NUTSHELL",
-        "text": "List what you want the exercise to achieve, one **SMART** objective at a time. For each objective, tick the **core capabilities** it exercises — or click **Suggest** and let the app propose them from your objective's wording. Objectives are the backbone: the scenario, injects, and evaluation all trace back to them."
+        "text": "List what you want the exercise to achieve, one **SMART** objective at a time. For each objective, click the **core capabilities** it exercises — or click **Suggest** and let the app propose them from your objective's wording. Objectives are the backbone: the scenario, injects, and evaluation all trace back to them."
       }
     },
     {
@@ -29,7 +29,7 @@
       "p": "The step is split in two: a **list of objectives** on the left with **Add objective** and **Remove** buttons beneath it, and, when an objective is selected, its **editor** on the right."
     },
     {
-      "screenshot": "The Objectives step: the objectives list on the left, and on the right the objective statement box, the suggestion chips, and the capability checkboxes."
+      "screenshot": "The Objectives step: the objectives list on the left, and on the right the objective statement box, the suggestion chips, and the capability buttons."
     },
     {
       "h1": "Adding and removing objectives"
@@ -38,7 +38,7 @@
       "steps": [
         "Click **Add objective**. A new objective appears in the list and opens in the editor on the right.",
         "Type the objective in the large **Objective (one SMART sentence)** box (see below).",
-        "Tick the core capabilities it exercises, or click **Suggest** first.",
+        "Click the core capabilities it exercises (each one you choose turns navy with a ✓), or click **Suggest** first.",
         "To add another, click **Add objective** again. To delete the selected one, click **Remove** (there is no undo, so remove deliberately).",
         "Click a different objective in the list at any time to edit it — your changes are kept as you switch."
       ]
@@ -79,13 +79,13 @@
       "h1": "Picking core capabilities"
     },
     {
-      "p": "Below the objective box is the list of the 32 core capabilities, each with a checkbox. Every capability is shown in **plain language first, then its formal name** — for example “Warning the public — Public Information and Warning” — so you never have to decode doctrine vocabulary. Tick every capability this objective exercises (usually one, sometimes two)."
+      "p": "Below the objective box is the list of the 32 core capabilities, each a button you click to choose it (it turns navy with a ✓; click again to unchoose). Every capability is shown in **plain language first, then its formal name** — for example “Warning the public — Public Information and Warning” — so you never have to decode doctrine vocabulary. Choose every capability this objective exercises (usually one, sometimes two)."
     },
     {
       "callout": {
         "kind": "note",
         "label": "NO SEPARATE CAPABILITIES STEP",
-        "text": "You do not manage a separate list of capabilities. The app builds the exercise's capability list automatically from the ones you tick here, so the mapping chain always stays consistent."
+        "text": "You do not manage a separate list of capabilities. The app builds the exercise's capability list automatically from the ones you choose here, so the mapping chain always stays consistent."
       }
     },
     {
@@ -98,8 +98,8 @@
       "steps": [
         "With an objective written and selected, look at the **Suggested from your objective** line above the capability list.",
         "Click **Suggest**. The app reads your objective's wording and offers a short row of likely capabilities as clickable chips.",
-        "Click a chip to tick that capability instantly — the chip disappears once it is added.",
-        "Adjust by hand if you like: tick or untick any capability in the full list below. Click **Suggest** again after editing the objective to refresh the chips."
+        "Click a chip to choose that capability instantly — the chip disappears once it is added.",
+        "Adjust by hand if you like: click any capability in the full list below to choose or unchoose it. Click **Suggest** again after editing the objective to refresh the chips."
       ]
     },
     {
@@ -117,10 +117,10 @@
         "headers": ["Symptom", "What to do"],
         "rows": [
           ["**Suggest** offers nothing", "The objective may be too short or vague, or already covered. Write a fuller sentence naming what is done (e.g. “communications”, “public warning”), then click **Suggest** again."],
-          ["Generate warns “this objective isn't linked to a core capability”", "Tick at least one capability for that objective (or use **Suggest**). The link is what lets the exercise be evaluated."],
+          ["Generate warns “this objective isn't linked to a core capability”", "Choose at least one capability for that objective (or use **Suggest**). The link is what lets the exercise be evaluated."],
           ["Generate warns an objective “may not be measurable / time-bound”", "Add a number/target and a deadline to the sentence. These are warnings only — you can generate anyway."],
           ["I removed the wrong objective", "There is no undo. If you have not saved, close without saving and reopen your last save; otherwise re-add it. Save often to make this painless."],
-          ["A capability I want isn't in the chips", "The chips are only the top matches. Scroll the full capability list below and tick it directly."]
+          ["A capability I want isn't in the chips", "The chips are only the top matches. Scroll the full capability list below and click it directly."]
         ],
         "widths": [2.6, 3.9]
       }

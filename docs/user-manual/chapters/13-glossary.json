@@ -25,7 +25,7 @@
           ["**Exercise type**", "How the exercise is run, simplest to most involved: Seminar, Workshop, Tabletop, Game (discussion-based), then Drill, Functional, Full-Scale (operations-based). The type decides which documents you need."],
           ["**Discussion-based**", "An exercise that talks through a scenario — led by a facilitator, built around a Situation Manual."],
           ["**Operations-based**", "An exercise that actually does things in real time — driven by a Master Scenario Events List."],
-          ["**Complex exercise**", "A larger exercise that needs the conditional documents (C/E Handbook, MSEL, EEGs) even when it is discussion-based. Set by a checkbox on the Basics step."],
+          ["**Complex exercise**", "A larger exercise that needs the conditional documents (C/E Handbook, MSEL, EEGs) even when it is discussion-based. Set by a toggle button on the Basics step."],
           ["**Objective**", "One clear thing you want the exercise to achieve, written SMART: Specific, Measurable, Achievable, Relevant, Time-bound."],
           ["**SMART**", "The five qualities of a good objective: Specific, Measurable, Achievable, Relevant, Time-bound."],
           ["**Core capability**", "One of the 32 national capabilities (like Operational Communications). Each objective ties to the capability it exercises; the app suggests likely ones from your wording."],

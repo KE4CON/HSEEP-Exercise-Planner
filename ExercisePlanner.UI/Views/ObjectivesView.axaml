@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:infra="using:ExercisePlanner.UI.Infrastructure"
              xmlns:models="using:ExercisePlanner.UI.Models"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -44,7 +45,7 @@
                     <TextBlock Text="Objective (one SMART sentence)" FontWeight="SemiBold" />
                     <TextBox Text="{Binding SelectedObjective.Statement}" AcceptsReturn="True"
                              TextWrapping="Wrap" MinHeight="70"
-                             Watermark="By the end of the exercise, [who] will [do what], measured by [how], within [time]." />
+                             PlaceholderText="By the end of the exercise, [who] will [do what], measured by [how], within [time]." />
                 </StackPanel>
                 <StackPanel Spacing="4">
                     <StackPanel Orientation="Horizontal" Spacing="8">
@@ -81,8 +82,23 @@
                             <ItemsControl ItemsSource="{Binding SelectedObjective.Capabilities}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="models:CapabilityChoice">
-                                        <CheckBox Content="{Binding Display}" IsChecked="{Binding Selected}"
-                                                  Margin="0,2" />
+                                        <ToggleButton IsChecked="{Binding Selected}" Margin="0,2" Padding="10,5">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <TextBlock Text="{Binding Selected, Converter={x:Static infra:CapabilityToggleTextConverter.Instance}}" MinWidth="10" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding Display}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <ToggleButton.Styles>
+                                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                                    <Setter Property="Background" Value="#1F3864" /><Setter Property="TextBlock.Foreground" Value="White" />
+                                                </Style>
+                                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                                    <Setter Property="Background" Value="#D7E3F0" />
+                                                </Style>
+                                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                                    <Setter Property="Background" Value="#2C4A80" /><Setter Property="TextBlock.Foreground" Value="White" />
+                                                </Style>
+                                            </ToggleButton.Styles>
+                                        </ToggleButton>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

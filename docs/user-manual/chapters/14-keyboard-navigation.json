@@ -12,7 +12,7 @@
       "callout": {
         "kind": "note",
         "label": "IN A NUTSHELL",
-        "text": "Everything is reachable by mouse and by the standard keys your operating system already uses — **Tab** to move between fields, **Space** to toggle a checkbox, **Enter** for a new line in the multi-line boxes, and the usual copy/paste. There are no special shortcuts to memorize."
+        "text": "Everything is reachable by mouse and by the standard keys your operating system already uses — **Tab** to move between fields, **Space** to switch a toggle button on or off, **Enter** for a new line in the multi-line boxes, and the usual copy/paste. There are no special shortcuts to memorize."
       }
     },
     {
@@ -40,7 +40,7 @@
         "headers": ["Key", "What it does"],
         "rows": [
           ["**Tab** / **Shift+Tab**", "Move to the next / previous field or control."],
-          ["**Space**", "Toggle the focused checkbox (for example a mission area, or “This is a complex exercise”); open a focused dropdown."],
+          ["**Space**", "Switch the focused toggle button on or off (for example a mission area, or “This is a complex exercise”); open a focused dropdown."],
           ["**Up / Down arrows**", "Move the selection in a list (steps, objectives, roster, injects, …) or a dropdown."],
           ["**Enter**", "In a multi-line box (Purpose, Scope, key issues, questions, synopsis, …), start a new line — one item per line where the field expects a list."],
           ["**Ctrl+C / Ctrl+V / Ctrl+X**", "Copy / paste / cut in any text field (⌘C / ⌘V / ⌘X on a Mac)."],

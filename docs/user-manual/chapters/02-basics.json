@@ -37,14 +37,14 @@
         "rows": [
           ["**Exercise name**", "The formal name of the exercise. Required. This appears on the cover and in the header of every document.", "Cascading Outage 2026"],
           ["**Exercise type**", "How the exercise is run, chosen from the seven HSEEP types (see below). Required.", "Tabletop Exercise"],
-          ["**This is a complex exercise**", "A checkbox. Tick it when the exercise is large enough to need the conditional documents (see “complex,” below).", "(ticked for a complex tabletop)"],
+          ["**This is a complex exercise**", "A toggle button. Click it when the exercise is large enough to need the conditional documents (see “complex,” below); when it is on it turns navy and shows a ✓.", "(on for a complex tabletop)"],
           ["**Purpose**", "One plain sentence: what is this exercise about? It frames the objectives and seeds intro text.", "Practise keeping the county connected when the power and phones go down."],
           ["**Scope**", "The formal scope statement: who plays, what is covered, what is not.", "A half-day tabletop at the county EOC with EMA and ESV RACES/ARES."],
           ["**Start date / End date**", "Pick the dates from the calendar buttons. A single-day exercise uses the same date, or leave End blank.", "September 12, 2026"],
           ["**Location**", "Where the exercise is held.", "McHenry County EOC, Woodstock, IL"],
           ["**Sponsor organization**", "The organization hosting or sponsoring the exercise. Appears on the cover banner and footer.", "McHenry County Emergency Management Agency"],
           ["**Threat or hazard**", "The threat or hazard the exercise is built around.", "Technological / long-duration power outage"],
-          ["**Mission areas**", "Tick the National Preparedness Goal mission areas the exercise addresses (one or more).", "Response, Recovery"],
+          ["**Mission areas**", "Click each National Preparedness Goal mission area the exercise addresses (one or more); a chosen area turns navy and shows a ✓. Click it again to unchoose it.", "Response, Recovery"],
           ["**Handling / protective marking**", "How sensitive the documents are (see below). The app stamps this on every document.", "For Official Use Only"],
           ["**Custom marking wording**", "Only used when the handling is set to **Custom** — the exact wording to place on the documents.", "LAW ENFORCEMENT SENSITIVE"]
         ],
@@ -93,7 +93,7 @@
       "h2": "What “complex” changes"
     },
     {
-      "p": "Ticking **This is a complex exercise** tells the app the exercise is involved enough to need the *conditional* documents — for a discussion-based exercise, that means the Controller/Evaluator Handbook, the MSEL, and the Exercise Evaluation Guides become required rather than optional. For operations-based exercises those are already required, so the checkbox mainly affects tabletops and games. The **Generate** step reflects your choice in the “Requirement” column."
+      "p": "Turning on **This is a complex exercise** tells the app the exercise is involved enough to need the *conditional* documents — for a discussion-based exercise, that means the Controller/Evaluator Handbook, the MSEL, and the Exercise Evaluation Guides become required rather than optional. For operations-based exercises those are already required, so this setting mainly affects tabletops and games. The **Generate** step reflects your choice in the “Requirement” column."
     },
     {
       "h1": "Setting the handling / protective marking"

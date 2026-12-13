@@ -2,7 +2,7 @@
 
 *How to use every part of the app, step by step — enter the exercise once, generate every document.*
 
-*Generated August 22, 2026 · Markdown is the living source of truth.*
+*Generated December 13, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -107,14 +107,14 @@ Fill in what you know; leave the rest for later. Here is every field on the form
 | --- | --- | --- |
 | **Exercise name** | The formal name of the exercise. Required. This appears on the cover and in the header of every document. | Cascading Outage 2026 |
 | **Exercise type** | How the exercise is run, chosen from the seven HSEEP types (see below). Required. | Tabletop Exercise |
-| **This is a complex exercise** | A checkbox. Tick it when the exercise is large enough to need the conditional documents (see “complex,” below). | (ticked for a complex tabletop) |
+| **This is a complex exercise** | A toggle button. Click it when the exercise is large enough to need the conditional documents (see “complex,” below); when it is on it turns navy and shows a ✓. | (on for a complex tabletop) |
 | **Purpose** | One plain sentence: what is this exercise about? It frames the objectives and seeds intro text. | Practise keeping the county connected when the power and phones go down. |
 | **Scope** | The formal scope statement: who plays, what is covered, what is not. | A half-day tabletop at the county EOC with EMA and ESV RACES/ARES. |
 | **Start date / End date** | Pick the dates from the calendar buttons. A single-day exercise uses the same date, or leave End blank. | September 12, 2026 |
 | **Location** | Where the exercise is held. | McHenry County EOC, Woodstock, IL |
 | **Sponsor organization** | The organization hosting or sponsoring the exercise. Appears on the cover banner and footer. | McHenry County Emergency Management Agency |
 | **Threat or hazard** | The threat or hazard the exercise is built around. | Technological / long-duration power outage |
-| **Mission areas** | Tick the National Preparedness Goal mission areas the exercise addresses (one or more). | Response, Recovery |
+| **Mission areas** | Click each National Preparedness Goal mission area the exercise addresses (one or more); a chosen area turns navy and shows a ✓. Click it again to unchoose it. | Response, Recovery |
 | **Handling / protective marking** | How sensitive the documents are (see below). The app stamps this on every document. | For Official Use Only |
 | **Custom marking wording** | Only used when the handling is set to **Custom** — the exact wording to place on the documents. | LAW ENFORCEMENT SENSITIVE |
 
@@ -142,7 +142,7 @@ The type matters because it decides **which documents your exercise needs**. Dis
 
 ### What “complex” changes
 
-Ticking **This is a complex exercise** tells the app the exercise is involved enough to need the *conditional* documents — for a discussion-based exercise, that means the Controller/Evaluator Handbook, the MSEL, and the Exercise Evaluation Guides become required rather than optional. For operations-based exercises those are already required, so the checkbox mainly affects tabletops and games. The **Generate** step reflects your choice in the “Requirement” column.
+Turning on **This is a complex exercise** tells the app the exercise is involved enough to need the *conditional* documents — for a discussion-based exercise, that means the Controller/Evaluator Handbook, the MSEL, and the Exercise Evaluation Guides become required rather than optional. For operations-based exercises those are already required, so this setting mainly affects tabletops and games. The **Generate** step reflects your choice in the “Requirement” column.
 
 
 ## Setting the handling / protective marking
@@ -174,7 +174,7 @@ The **Handling / protective marking** dropdown controls the sensitivity banner s
 
 *Write each SMART objective and pick the core capabilities it exercises — with suggestions.*
 
-> **IN A NUTSHELL** — List what you want the exercise to achieve, one **SMART** objective at a time. For each objective, tick the **core capabilities** it exercises — or click **Suggest** and let the app propose them from your objective's wording. Objectives are the backbone: the scenario, injects, and evaluation all trace back to them.
+> **IN A NUTSHELL** — List what you want the exercise to achieve, one **SMART** objective at a time. For each objective, click the **core capabilities** it exercises — or click **Suggest** and let the app propose them from your objective's wording. Objectives are the backbone: the scenario, injects, and evaluation all trace back to them.
 
 
 ## Why objectives come first
@@ -186,14 +186,14 @@ In HSEEP, everything hangs off objectives. Each objective maps to one or more of
 
 The step is split in two: a **list of objectives** on the left with **Add objective** and **Remove** buttons beneath it, and, when an objective is selected, its **editor** on the right.
 
-> _[Figure: The Objectives step: the objectives list on the left, and on the right the objective statement box, the suggestion chips, and the capability checkboxes.]_
+> _[Figure: The Objectives step: the objectives list on the left, and on the right the objective statement box, the suggestion chips, and the capability buttons.]_
 
 
 ## Adding and removing objectives
 
 1. Click **Add objective**. A new objective appears in the list and opens in the editor on the right.
 2. Type the objective in the large **Objective (one SMART sentence)** box (see below).
-3. Tick the core capabilities it exercises, or click **Suggest** first.
+3. Click the core capabilities it exercises (each one you choose turns navy with a ✓), or click **Suggest** first.
 4. To add another, click **Add objective** again. To delete the selected one, click **Remove** (there is no undo, so remove deliberately).
 5. Click a different objective in the list at any time to edit it — your changes are kept as you switch.
 
@@ -221,9 +221,9 @@ A strong example: **“By the end of the exercise, the radio room will establish
 
 ## Picking core capabilities
 
-Below the objective box is the list of the 32 core capabilities, each with a checkbox. Every capability is shown in **plain language first, then its formal name** — for example “Warning the public — Public Information and Warning” — so you never have to decode doctrine vocabulary. Tick every capability this objective exercises (usually one, sometimes two).
+Below the objective box is the list of the 32 core capabilities, each a button you click to choose it (it turns navy with a ✓; click again to unchoose). Every capability is shown in **plain language first, then its formal name** — for example “Warning the public — Public Information and Warning” — so you never have to decode doctrine vocabulary. Choose every capability this objective exercises (usually one, sometimes two).
 
-> **NO SEPARATE CAPABILITIES STEP** — You do not manage a separate list of capabilities. The app builds the exercise's capability list automatically from the ones you tick here, so the mapping chain always stays consistent.
+> **NO SEPARATE CAPABILITIES STEP** — You do not manage a separate list of capabilities. The app builds the exercise's capability list automatically from the ones you choose here, so the mapping chain always stays consistent.
 
 
 ### Letting the app suggest capabilities
@@ -232,8 +232,8 @@ You do not have to scan all 32. Write the objective, then use the suggestion hel
 
 1. With an objective written and selected, look at the **Suggested from your objective** line above the capability list.
 2. Click **Suggest**. The app reads your objective's wording and offers a short row of likely capabilities as clickable chips.
-3. Click a chip to tick that capability instantly — the chip disappears once it is added.
-4. Adjust by hand if you like: tick or untick any capability in the full list below. Click **Suggest** again after editing the objective to refresh the chips.
+3. Click a chip to choose that capability instantly — the chip disappears once it is added.
+4. Adjust by hand if you like: click any capability in the full list below to choose or unchoose it. Click **Suggest** again after editing the objective to refresh the chips.
 
 > **SUGGEST, YOU CONFIRM** — The suggestions are a starting point, not a decision — you always confirm. If the objective mentions “communications,” expect **Operational Communications**; if it mentions “warn the public,” expect **Public Information and Warning**.
 
@@ -243,10 +243,10 @@ You do not have to scan all 32. Write the objective, then use the suggestion hel
 | Symptom | What to do |
 | --- | --- |
 | **Suggest** offers nothing | The objective may be too short or vague, or already covered. Write a fuller sentence naming what is done (e.g. “communications”, “public warning”), then click **Suggest** again. |
-| Generate warns “this objective isn't linked to a core capability” | Tick at least one capability for that objective (or use **Suggest**). The link is what lets the exercise be evaluated. |
+| Generate warns “this objective isn't linked to a core capability” | Choose at least one capability for that objective (or use **Suggest**). The link is what lets the exercise be evaluated. |
 | Generate warns an objective “may not be measurable / time-bound” | Add a number/target and a deadline to the sentence. These are warnings only — you can generate anyway. |
 | I removed the wrong objective | There is no undo. If you have not saved, close without saving and reopen your last save; otherwise re-add it. Save often to make this painless. |
-| A capability I want isn't in the chips | The chips are only the top matches. Scroll the full capability list below and tick it directly. |
+| A capability I want isn't in the chips | The chips are only the top matches. Scroll the full capability list below and click it directly. |
 
 
 # 4. The Organizations & People Step
@@ -609,7 +609,7 @@ Between the two sections is a one-line **tracker summary** — for example “3 
 
 *Review the checks, see which documents your exercise needs, and write them to a folder.*
 
-> **IN A NUTSHELL** — The Generate step shows two things: the **Checks** (any errors and gentle warnings) and the **document plan** (which documents your exercise type needs). Tick **Also generate optional documents** if you want them too, click **Choose folder & generate…**, pick a folder, and the app writes every document it can — filled in and formatted.
+> **IN A NUTSHELL** — The Generate step shows two things: the **Checks** (any errors and gentle warnings) and the **document plan** (which documents your exercise type needs). Turn on **Also generate optional documents** if you want them too, click **Choose folder & generate…**, pick a folder, and the app writes every document it can — filled in and formatted.
 
 
 ## Opening the step
@@ -648,7 +648,7 @@ The middle panel lists every document your exercise **type** calls for, with thr
 
 ## Generating the documents
 
-1. If you want the optional documents as well as the required ones, tick **Also generate optional documents**.
+1. If you want the optional documents as well as the required ones, click **Also generate optional documents** so it turns navy with a ✓.
 2. Click **Choose folder & generate…**.
 3. Pick the folder where you want the documents written (a fresh folder named for the exercise works well), and confirm.
 4. Watch the status line: it reports how many documents were written and where — for example “Generated 5 document(s) into …”.
@@ -781,7 +781,7 @@ Some prompts are meant to stay. FEMA's standing guidance — the standard exerci
 | **Exercise type** | How the exercise is run, simplest to most involved: Seminar, Workshop, Tabletop, Game (discussion-based), then Drill, Functional, Full-Scale (operations-based). The type decides which documents you need. |
 | **Discussion-based** | An exercise that talks through a scenario — led by a facilitator, built around a Situation Manual. |
 | **Operations-based** | An exercise that actually does things in real time — driven by a Master Scenario Events List. |
-| **Complex exercise** | A larger exercise that needs the conditional documents (C/E Handbook, MSEL, EEGs) even when it is discussion-based. Set by a checkbox on the Basics step. |
+| **Complex exercise** | A larger exercise that needs the conditional documents (C/E Handbook, MSEL, EEGs) even when it is discussion-based. Set by a toggle button on the Basics step. |
 | **Objective** | One clear thing you want the exercise to achieve, written SMART: Specific, Measurable, Achievable, Relevant, Time-bound. |
 | **SMART** | The five qualities of a good objective: Specific, Measurable, Achievable, Relevant, Time-bound. |
 | **Core capability** | One of the 32 national capabilities (like Operational Communications). Each objective ties to the capability it exercises; the app suggests likely ones from your wording. |
@@ -811,7 +811,7 @@ Some prompts are meant to stay. FEMA's standing guidance — the standard exerci
 
 *How to move around the app, and the standard keys that work in every form.*
 
-> **IN A NUTSHELL** — Everything is reachable by mouse and by the standard keys your operating system already uses — **Tab** to move between fields, **Space** to toggle a checkbox, **Enter** for a new line in the multi-line boxes, and the usual copy/paste. There are no special shortcuts to memorize.
+> **IN A NUTSHELL** — Everything is reachable by mouse and by the standard keys your operating system already uses — **Tab** to move between fields, **Space** to switch a toggle button on or off, **Enter** for a new line in the multi-line boxes, and the usual copy/paste. There are no special shortcuts to memorize.
 
 
 ## The navigation model
@@ -830,7 +830,7 @@ The app has one window and three interactive regions. You never leave the window
 | Key | What it does |
 | --- | --- |
 | **Tab** / **Shift+Tab** | Move to the next / previous field or control. |
-| **Space** | Toggle the focused checkbox (for example a mission area, or “This is a complex exercise”); open a focused dropdown. |
+| **Space** | Switch the focused toggle button on or off (for example a mission area, or “This is a complex exercise”); open a focused dropdown. |
 | **Up / Down arrows** | Move the selection in a list (steps, objectives, roster, injects, …) or a dropdown. |
 | **Enter** | In a multi-line box (Purpose, Scope, key issues, questions, synopsis, …), start a new line — one item per line where the field expects a list. |
 | **Ctrl+C / Ctrl+V / Ctrl+X** | Copy / paste / cut in any text field (⌘C / ⌘V / ⌘X on a Mac). |

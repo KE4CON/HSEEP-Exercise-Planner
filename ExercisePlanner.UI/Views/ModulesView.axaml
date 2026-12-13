@@ -35,7 +35,7 @@
                         IsVisible="{Binding SelectedModule, Converter={x:Static ObjectConverters.IsNotNull}}">
                 <StackPanel Spacing="4">
                     <TextBlock Text="Module title" FontWeight="SemiBold" />
-                    <TextBox Text="{Binding SelectedModule.Title}" Watermark="e.g. The lights go out" />
+                    <TextBox Text="{Binding SelectedModule.Title}" PlaceholderText="e.g. The lights go out" />
                 </StackPanel>
                 <StackPanel Spacing="4">
                     <TextBlock Text="Key issues (one per line)" FontWeight="SemiBold" />

@@ -75,11 +75,12 @@ Separate `.csproj` per layer, each with a `.Tests` project except the UI:
 - Do not swallow exceptions silently.
 
 ## Approved NuGet Packages (list here before adding)
-- **Avalonia** (UI) + `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter`; `Avalonia.Diagnostics` (Debug only)
+- **Avalonia 12.1.4** (UI) + `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` — moved from 11.3.7
+  on 2026-12-13 (owner's decision), the same version as SDS Studio. Avalonia 12 rules apply (standards/STACK-DOTNET.md):
+  no `CheckBox` — a `ToggleButton` with the three style selectors and its own text converter. `Avalonia.Diagnostics`
+  was dropped (no 12.x release; it was not used in code).
 - **CommunityToolkit.Mvvm** (UI MVVM)
 - **DocumentFormat.OpenXml** (DocGen — `.docx` generation by filling official HSEEP templates)
-- **Tmds.DBus.Protocol** 0.21.3 (UI — security pin only, added 2026-12-12: Avalonia 11.3.7 brings 0.21.2,
-  GHSA-xrw6-gwf8-vvr9 (high). Remove when Avalonia itself brings a fixed version.)
 - **xUnit** + `xunit.runner.visualstudio` + `Microsoft.NET.Test.Sdk` (test projects only)
 - Persistence uses framework **`System.Text.Json`** — no package needed.
 - PDF export approach is TBD (candidates: convert generated `.docx`, or a separate renderer) — decide before adding a PDF package.

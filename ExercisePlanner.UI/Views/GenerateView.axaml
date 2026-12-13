@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:ExercisePlanner.UI.ViewModels"
+             xmlns:infra="using:ExercisePlanner.UI.Infrastructure"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="700"
@@ -65,7 +66,23 @@
 
         <!-- Generate -->
         <StackPanel Spacing="8">
-            <CheckBox Content="Also generate optional documents" IsChecked="{Binding IncludeOptional}" />
+            <ToggleButton IsChecked="{Binding IncludeOptional}" Padding="10,5">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="{Binding IncludeOptional, Converter={x:Static infra:IncludeOptionalToggleTextConverter.Instance}}" MinWidth="10" FontWeight="Bold" />
+                    <TextBlock Text="Also generate optional documents" TextWrapping="Wrap" />
+                </StackPanel>
+                <ToggleButton.Styles>
+                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#1F3864" /><Setter Property="TextBlock.Foreground" Value="White" />
+                    </Style>
+                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#D7E3F0" />
+                    </Style>
+                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#2C4A80" /><Setter Property="TextBlock.Foreground" Value="White" />
+                    </Style>
+                </ToggleButton.Styles>
+            </ToggleButton>
             <StackPanel Orientation="Horizontal" Spacing="10">
                 <Button Content="Choose folder &amp; generate…" Command="{Binding GenerateCommand}"
                         IsEnabled="{Binding TemplatesAvailable}"
