@@ -45,3 +45,9 @@ dotnet test
 - License is **undecided (all rights reserved)** — do not add an open-source license or invite outside
   contributions until the author decides.
 - Not affiliated with or endorsed by FEMA.
+
+## Shared emergency operations doctrine
+
+Read CLAUDE.md and standards/ESSENTIALS.md at session start. Apply P17 in standards/PRINCIPLES.md. Keep frequent tasks consistent across supported platforms. Guide setup and recovery without commands or operating system expertise. Preserve safety checks. Record test evidence and gaps for the next assistant.
+
+Proposed operator check. Reopen a saved exercise, correct one shared field and verify the affected documents without overwriting the original.
